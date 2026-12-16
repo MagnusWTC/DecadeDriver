@@ -1,0 +1,654 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+
+import { DecadriverModel } from './DecadriverModel';
+import { HologramFX } from './HologramFX';
+import { CameraPreset, DriverEdition, DriverPhase, RiderCard } from '../types/rider';
+import { getCardBackTexture, getCardFrontTexture } from '../textures/cardTexture';
+import { soundEngine } from '../audio/soundEngine';
+
+export interface SceneCallbacks {
+  onPhaseChange: (phase: DriverPhase) => void;
+  onCardChange: (card: RiderCard | null) => void;
+  onEditionChange: (edition: DriverEdition) => void;
+  onCsmBgmClick: () => void;
+  onCsmVoiceClick: () => void;
+  onAnnouncement: (title: string, subtitle: string, color: string) => void;
+}
+
+const CAMERA_PRESETS: Record<CameraPreset, { pos: [number, number, number]; target: [number, number, number] }> = {
+  HERO: { pos: [1.55, 0.55, 6.15], target: [-0.22, -0.16, 0] },
+  FRONT: { pos: [0, 0.05, 5.85], target: [-0.15, -0.16, 0] },
+  SLOT: { pos: [0.35, 2.7, 3.6], target: [0, 0.55, 0] },
+  SIDE: { pos: [4.6, 0.55, 2.75], target: [0, -0.1, -0.5] },
+  WIDE: { pos: [2.8, 1.35, 8.2], target: [-0.15, 0.05, 1.5] }
+};
+
+export class DecadeScene {
+  private container: HTMLElement;
+  private callbacks: SceneCallbacks;
+
+  private renderer!: THREE.WebGLRenderer;
+  private scene!: THREE.Scene;
+  private camera!: THREE.PerspectiveCamera;
+  private controls!: OrbitControls;
+  private composer!: EffectComposer;
+
+  private driver!: DecadriverModel;
+  private fx!: HologramFX;
+  private accentRimLight!: THREE.PointLight;
+
+  // 3D Physical Card Mesh currently loaded/inserting
+  private activeCardMesh: THREE.Mesh | null = null;
+  private activeCard: RiderCard | null = null;
+
+  // Animation states
+  private phase: DriverPhase = 'CLOSED';
+  private targetOpen = 0;
+  private currentOpen = 0;
+
+  // Card slide animation inside cardMountGroup
+  private cardAnimProgress = 0;
+  private cardAnimMode: 'NONE' | 'INSERT' | 'EJECT' = 'NONE';
+  private pendingTransformTimer: number | null = null;
+
+  // Camera transition
+  private camLerpActive = false;
+  private camTargetPos = new THREE.Vector3();
+  private camTargetLook = new THREE.Vector3();
+  private shakeIntensity = 0;
+
+  // Pointer & Direct 3D Handle Dragging
+  private raycaster = new THREE.Raycaster();
+  private pointer = new THREE.Vector2();
+  private draggingHandle: 'LEFT' | 'RIGHT' | null = null;
+  private dragStartX = 0;
+  private dragStartOpen = 0;
+  private dragMoved = false;
+
+  private rafId = 0;
+  private clock = new THREE.Clock();
+  private disposed = false;
+
+  constructor(container: HTMLElement, callbacks: SceneCallbacks) {
+    this.container = container;
+    this.callbacks = callbacks;
+
+    this.initRenderer();
+    this.initScene();
+    this.initPostProcessing();
+    this.initEvents();
+    this.animate();
+  }
+
+  private initRenderer() {
+    const w = this.container.clientWidth || window.innerWidth;
+    const h = this.container.clientHeight || window.innerHeight;
+
+    this.renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      powerPreference: 'high-performance',
+      alpha: false
+    });
+    this.renderer.setSize(w, h);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.02;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.container.appendChild(this.renderer.domElement);
+  }
+
+  private initScene() {
+    const w = this.container.clientWidth || window.innerWidth;
+    const h = this.container.clientHeight || window.innerHeight;
+
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color('#07070d');
+    this.scene.fog = new THREE.FogExp2('#07070d', 0.042);
+
+    // Studio metallic environment map for photorealistic chrome & pearl-white clearcoat!
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    this.scene.environment = envTex;
+    this.scene.environmentIntensity = 0.72;
+    pmrem.dispose();
+
+    this.camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+    this.camera.position.set(...CAMERA_PRESETS.HERO.pos);
+
+    this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    this.controls.enableDamping = true;
+    this.controls.dampingFactor = 0.065;
+    this.controls.minDistance = 2.4;
+    this.controls.maxDistance = 12.5;
+    this.controls.maxPolarAngle = Math.PI * 0.85;
+    this.controls.target.set(...CAMERA_PRESETS.HERO.target);
+    this.controls.addEventListener('start', () => {
+      this.camLerpActive = false;
+    });
+
+    // Three-point collector studio lights
+    const hemi = new THREE.HemisphereLight('#d8e2ff', '#1a0a18', 0.55);
+    this.scene.add(hemi);
+
+    const keyLight = new THREE.DirectionalLight('#ffffff', 2.2);
+    keyLight.position.set(3.5, 5.2, 5.5);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.bias = -0.0005;
+    this.scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight('#93c5fd', 0.85);
+    fillLight.position.set(-4.5, 2.0, 3.0);
+    this.scene.add(fillLight);
+
+    const backRim = new THREE.DirectionalLight('#ff1f7a', 1.45);
+    backRim.position.set(0, 3.2, -5.0);
+    this.scene.add(backRim);
+
+    this.accentRimLight = new THREE.PointLight('#ff1f7a', 2.2, 10, 1.6);
+    this.accentRimLight.position.set(0, -1.2, 2.2);
+    this.scene.add(this.accentRimLight);
+
+    // Subtle dark reflective studio pedestal floor
+    const floorMat = new THREE.MeshStandardMaterial({
+      color: '#090912',
+      metalness: 0.6,
+      roughness: 0.35
+    });
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(14, 64), floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.set(0, -1.68, 0);
+    floor.receiveShadow = true;
+    this.scene.add(floor);
+
+    // Build 1:1 Decadriver & Hologram FX
+    this.driver = new DecadriverModel();
+    this.scene.add(this.driver.root);
+
+    this.fx = new HologramFX();
+    this.scene.add(this.fx.root);
+  }
+
+  private initPostProcessing() {
+    const w = this.container.clientWidth || window.innerWidth;
+    const h = this.container.clientHeight || window.innerHeight;
+
+    this.composer = new EffectComposer(this.renderer);
+    this.composer.addPass(new RenderPass(this.scene, this.camera));
+
+    const bloom = new UnrealBloomPass(new THREE.Vector2(w, h), 0.24, 0.28, 0.88);
+    this.composer.addPass(bloom);
+    this.composer.addPass(new OutputPass());
+  }
+
+  private initEvents() {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointermove', this.onPointerMove);
+    dom.addEventListener('pointerdown', this.onPointerDown);
+    window.addEventListener('pointerup', this.onPointerUp);
+    window.addEventListener('resize', this.onResize);
+  }
+
+  private updatePointerNDC(e: PointerEvent) {
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  }
+
+  private getHitTargets(): THREE.Object3D[] {
+    const list = [...this.driver.interactiveMeshes];
+    if (this.activeCardMesh) {
+      list.push(this.activeCardMesh);
+    }
+    return list;
+  }
+
+  private onPointerMove = (e: PointerEvent) => {
+    this.updatePointerNDC(e);
+
+    // Handle active direct 3D handle drag!
+    if (this.draggingHandle) {
+      const dxPx = e.clientX - this.dragStartX;
+      if (Math.abs(dxPx) > 4) this.dragMoved = true;
+
+      // Pulling LEFT handle leftward (-dx) opens; pulling RIGHT handle rightward (+dx) opens!
+      const sign = this.draggingHandle === 'RIGHT' ? 1 : -1;
+      const deltaOpen = (dxPx * sign) / 145;
+      const nextOpen = THREE.MathUtils.clamp(this.dragStartOpen + deltaOpen, 0, 1);
+
+      this.currentOpen = nextOpen;
+      this.targetOpen = nextOpen;
+      this.driver.setOpenAmount(nextOpen);
+      return;
+    }
+
+    // Hover raycast feedback
+    this.raycaster.setFromCamera(this.pointer, this.camera);
+    const hits = this.raycaster.intersectObjects(this.getHitTargets(), false);
+
+    if (hits.length > 0) {
+      const type = hits[0].object.userData.interactType;
+      if (type === 'HANDLE') {
+        const side = hits[0].object.userData.side as 'LEFT' | 'RIGHT';
+        this.driver.setHoverSide(side);
+        this.renderer.domElement.style.cursor = 'grab';
+        return;
+      }
+      if (type === 'CARD' && this.currentOpen > 0.7) {
+        this.driver.setHoverSide(null);
+        this.renderer.domElement.style.cursor = 'pointer';
+        return;
+      }
+      if (type === 'SLOT' || type === 'CSM_BGM' || type === 'CSM_VOICE' || type === 'LENS') {
+        this.driver.setHoverSide(type === 'SLOT' ? 'SLOT' : null);
+        this.renderer.domElement.style.cursor = 'pointer';
+        return;
+      }
+    }
+
+    this.driver.setHoverSide(null);
+    this.renderer.domElement.style.cursor = 'default';
+  };
+
+  private onPointerDown = (e: PointerEvent) => {
+    if (e.button !== 0) return;
+    soundEngine.unlock();
+    this.updatePointerNDC(e);
+
+    this.raycaster.setFromCamera(this.pointer, this.camera);
+    const hits = this.raycaster.intersectObjects(this.getHitTargets(), false);
+    if (hits.length === 0) return;
+
+    const hit = hits[0].object;
+    const type = hit.userData.interactType;
+
+    if (type === 'HANDLE') {
+      const side = hit.userData.side as 'LEFT' | 'RIGHT';
+      this.draggingHandle = side;
+      this.dragStartX = e.clientX;
+      this.dragStartOpen = this.currentOpen;
+      this.dragMoved = false;
+      this.controls.enabled = false;
+      this.renderer.domElement.style.cursor = 'grabbing';
+      return;
+    }
+
+    if (type === 'CARD' && this.currentOpen > 0.7 && this.cardAnimMode === 'NONE') {
+      this.ejectCard();
+      return;
+    }
+
+    if (type === 'CSM_BGM') {
+      this.callbacks.onCsmBgmClick();
+      return;
+    }
+
+    if (type === 'CSM_VOICE') {
+      this.callbacks.onCsmVoiceClick();
+      return;
+    }
+
+    if (type === 'LENS' && this.phase === 'TRANSFORMED' && this.activeCard) {
+      // Replay Rider transformation cry & shockwave!
+      this.triggerHenshinBlast(this.activeCard);
+    }
+  };
+
+  private onPointerUp = () => {
+    if (!this.draggingHandle) return;
+    this.controls.enabled = true;
+    this.renderer.domElement.style.cursor = 'default';
+
+    const wasClick = !this.dragMoved;
+    this.draggingHandle = null;
+
+    if (wasClick) {
+      // Quick click toggles Open <-> Close!
+      if (this.currentOpen < 0.5) {
+        this.openDriver();
+      } else {
+        this.closeDriver();
+      }
+      return;
+    }
+
+    // Drag release detent threshold
+    const threshold = this.dragStartOpen < 0.5 ? 0.35 : 0.65;
+    if (this.currentOpen >= threshold) {
+      this.openDriver(true);
+    } else {
+      this.closeDriver(true);
+    }
+  };
+
+  private onResize = () => {
+    if (this.disposed) return;
+    const w = this.container.clientWidth || window.innerWidth;
+    const h = this.container.clientHeight || window.innerHeight;
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    this.renderer.setSize(w, h);
+    this.composer.setSize(w, h);
+  };
+
+  // ==================== PUBLIC DRIVER ACTIONS ====================
+
+  public setEdition(edition: DriverEdition) {
+    this.driver.setEdition(edition);
+    soundEngine.playEditionSwitch();
+    this.fx.spawnShockwave(edition === 'NEO' ? '#ff006e' : '#e2e8f0', 1);
+    this.callbacks.onEditionChange(edition);
+  }
+
+  public setCameraPreset(preset: CameraPreset) {
+    const cfg = CAMERA_PRESETS[preset];
+    this.camTargetPos.set(...cfg.pos);
+    this.camTargetLook.set(...cfg.target);
+    this.camLerpActive = true;
+  }
+
+  public openDriver(fromDrag = false) {
+    if (this.cardAnimMode !== 'NONE') return;
+    const alreadyOpen = this.targetOpen > 0.9 && this.phase !== 'CLOSED' && this.phase !== 'TRANSFORMED';
+    if (alreadyOpen && !fromDrag) return;
+
+    this.targetOpen = 1;
+    soundEngine.playHandleOpen();
+
+    if (this.activeCard) {
+      this.setPhase('CARD_LOADED');
+      this.driver.setLedMode('STANDBY');
+      soundEngine.startStandbyLoop();
+    } else {
+      this.setPhase('OPEN');
+      this.driver.setLedMode('OPEN_READY');
+    }
+  }
+
+  public closeDriver(fromDrag = false) {
+    if (this.cardAnimMode === 'INSERT') return;
+    const alreadyClosed = this.targetOpen < 0.1 && (this.phase === 'CLOSED' || this.phase === 'TRANSFORMED');
+    if (alreadyClosed && !fromDrag) return;
+
+    this.targetOpen = 0;
+    soundEngine.stopStandbyLoop();
+    soundEngine.playHandleClose();
+    this.shakeIntensity = 0.085;
+
+    if (this.activeCard) {
+      this.setPhase('CLOSING');
+      const card = this.activeCard;
+
+      if (this.pendingTransformTimer) window.clearTimeout(this.pendingTransformTimer);
+      this.pendingTransformTimer = window.setTimeout(() => {
+        this.setPhase('TRANSFORMED');
+        this.triggerHenshinBlast(card);
+      }, 180);
+    } else {
+      this.setPhase('CLOSED');
+      this.driver.setLedMode('IDLE');
+      this.driver.setCardVisual(null);
+      this.fx.setThemeColor('#ff1f7a');
+    }
+  }
+
+  private triggerHenshinBlast(card: RiderCard) {
+    const isFinalAttack = card.category === 'FINAL_ATTACK_RIDE';
+    this.driver.setCardVisual(card);
+    this.driver.setLedMode(isFinalAttack ? 'FINAL_ATTACK' : 'HENSHIN');
+    this.accentRimLight.color.set(card.glowColor);
+    this.shakeIntensity = isFinalAttack ? 0.16 : 0.11;
+
+    soundEngine.playTransformation(card);
+    this.fx.triggerCardFX(card);
+
+    if (isFinalAttack) {
+      this.setCameraPreset('WIDE');
+    }
+
+    this.callbacks.onAnnouncement(
+      `${card.voicePrefix}!`,
+      `${card.voiceName}!  (${card.nameCn})`,
+      card.glowColor
+    );
+
+    // Transition from energetic henshin strobe to steady heroic transformed glow after 2.6s
+    window.setTimeout(() => {
+      if (this.phase === 'TRANSFORMED' && this.activeCard?.id === card.id) {
+        this.driver.setLedMode('TRANSFORMED');
+      }
+    }, 2600);
+  }
+
+  /**
+   * Insert a Rider Card into the Decadriver.
+   * If driver is currently closed, automatically opens it first (or replaces existing card cleanly)!
+   */
+  public insertCard(card: RiderCard, autoCloseAfter = false) {
+    soundEngine.unlock();
+
+    // If driver is closed, open first then slide card in
+    if (this.targetOpen < 0.8) {
+      this.openDriver();
+      window.setTimeout(() => {
+        this.performCardInsertion(card, autoCloseAfter);
+      }, 420);
+      return;
+    }
+
+    this.performCardInsertion(card, autoCloseAfter);
+  }
+
+  private performCardInsertion(card: RiderCard, autoCloseAfter: boolean) {
+    this.removeActiveCardMesh();
+    this.activeCard = card;
+    this.callbacks.onCardChange(card);
+
+    // Create crisp double-sided 1:1 Bandai CSM 3D Rider Card Mesh (59mm x 86mm ratio)
+    const frontTex = getCardFrontTexture(card);
+    const backTex = getCardBackTexture(card);
+    const edgeMat = new THREE.MeshStandardMaterial({
+      color: '#f1f5f9',
+      metalness: 0.35,
+      roughness: 0.3
+    });
+    const frontMat = new THREE.MeshPhysicalMaterial({
+      map: frontTex,
+      metalness: 0.22,
+      roughness: 0.24,
+      clearcoat: 0.88,
+      clearcoatRoughness: 0.12
+    });
+    const backMat = new THREE.MeshPhysicalMaterial({
+      map: backTex,
+      metalness: 0.25,
+      roughness: 0.26,
+      clearcoat: 0.82
+    });
+
+    const cardGeo = new THREE.BoxGeometry(0.76, 1.11, 0.016);
+    // BoxGeometry face order: +X, -X, +Y, -Y, +Z (front), -Z (back)
+    const mesh = new THREE.Mesh(cardGeo, [
+      edgeMat,
+      edgeMat,
+      edgeMat,
+      edgeMat,
+      frontMat,
+      backMat
+    ]);
+    mesh.castShadow = true;
+    mesh.userData = { interactType: 'CARD' };
+
+    // Start positioned cleanly above the top card slot
+    mesh.position.set(0, 2.35, 0);
+    this.driver.cardMountGroup.add(mesh);
+    this.activeCardMesh = mesh;
+
+    this.setPhase('INSERTING');
+    this.driver.setCardVisual(card);
+    this.driver.setLedMode('SCANNING');
+    this.driver.triggerScanFlash();
+    this.accentRimLight.color.set(card.glowColor);
+    this.fx.setThemeColor(card.glowColor);
+
+    soundEngine.playCardDraw();
+    window.setTimeout(() => {
+      soundEngine.playCardInsert(card.barcode);
+      this.driver.triggerScanFlash();
+    }, 160);
+
+    this.cardAnimMode = 'INSERT';
+    this.cardAnimProgress = 0;
+
+    // When slide finishes, enter standby beat (or auto-close if Quick Henshin!)
+    window.setTimeout(() => {
+      if (this.activeCard?.id !== card.id) return;
+      this.cardAnimMode = 'NONE';
+      this.setPhase('CARD_LOADED');
+      this.driver.setLedMode('STANDBY');
+      soundEngine.startStandbyLoop();
+
+      if (autoCloseAfter) {
+        window.setTimeout(() => {
+          if (this.activeCard?.id === card.id && this.phase === 'CARD_LOADED') {
+            this.closeDriver();
+          }
+        }, 950);
+      }
+    }, 620);
+  }
+
+  public ejectCard() {
+    if (!this.activeCard || !this.activeCardMesh) return;
+
+    // If closed, open first so the card can slide out cleanly
+    if (this.targetOpen < 0.8) {
+      this.openDriver();
+      window.setTimeout(() => this.ejectCard(), 380);
+      return;
+    }
+
+    soundEngine.playCardEject();
+    this.cardAnimMode = 'EJECT';
+    this.cardAnimProgress = 0;
+
+    window.setTimeout(() => {
+      this.removeActiveCardMesh();
+      this.activeCard = null;
+      this.cardAnimMode = 'NONE';
+      this.callbacks.onCardChange(null);
+      this.driver.setCardVisual(null);
+      this.driver.setLedMode(this.targetOpen > 0.5 ? 'OPEN_READY' : 'IDLE');
+      this.setPhase(this.targetOpen > 0.5 ? 'OPEN' : 'CLOSED');
+    }, 420);
+  }
+
+  private removeActiveCardMesh() {
+    if (this.activeCardMesh) {
+      this.driver.cardMountGroup.remove(this.activeCardMesh);
+      this.activeCardMesh.geometry.dispose();
+      this.activeCardMesh = null;
+    }
+  }
+
+  private setPhase(next: DriverPhase) {
+    if (this.phase === next) return;
+    this.phase = next;
+    this.callbacks.onPhaseChange(next);
+  }
+
+  // ==================== MAIN ANIMATION LOOP ====================
+
+  private animate = () => {
+    if (this.disposed) return;
+    this.rafId = requestAnimationFrame(this.animate);
+
+    const dt = Math.min(this.clock.getDelta(), 0.05);
+    const elapsed = this.clock.getElapsedTime();
+
+    // 1. Smooth spring-like articulation for driver handles when not being manually dragged
+    if (!this.draggingHandle) {
+      const speed = this.targetOpen < this.currentOpen ? 16 : 11; // Closing snaps harder & faster!
+      this.currentOpen = THREE.MathUtils.lerp(this.currentOpen, this.targetOpen, 1 - Math.exp(-speed * dt));
+      if (Math.abs(this.currentOpen - this.targetOpen) < 0.002) {
+        this.currentOpen = this.targetOpen;
+      }
+      this.driver.setOpenAmount(this.currentOpen);
+    }
+
+    // 2. Physical 3D Card Insert / Eject Slide inside the turret
+    if (this.activeCardMesh) {
+      if (this.cardAnimMode === 'INSERT') {
+        this.cardAnimProgress = Math.min(1, this.cardAnimProgress + dt / 0.58);
+        // Smooth ease-out-cubic slide from y=2.35 down into seated y=0.58
+        const ease = 1 - Math.pow(1 - this.cardAnimProgress, 3);
+        this.activeCardMesh.position.y = THREE.MathUtils.lerp(2.35, 0.58, ease);
+        this.activeCardMesh.position.z = Math.sin(this.cardAnimProgress * Math.PI) * 0.08;
+      } else if (this.cardAnimMode === 'EJECT') {
+        this.cardAnimProgress = Math.min(1, this.cardAnimProgress + dt / 0.38);
+        const ease = this.cardAnimProgress * this.cardAnimProgress;
+        this.activeCardMesh.position.y = THREE.MathUtils.lerp(0.58, 2.65, ease);
+      } else {
+        // Seated inside turret: slightly deeper when closed so it hides neatly inside the drum
+        const seatedY = THREE.MathUtils.lerp(0.28, 0.58, this.currentOpen);
+        this.activeCardMesh.position.y = THREE.MathUtils.lerp(
+          this.activeCardMesh.position.y,
+          seatedY,
+          dt * 14
+        );
+        this.activeCardMesh.position.z = 0;
+      }
+    }
+
+    // 3. Subtle heroic idle hover micro-float of the entire belt
+    this.driver.root.position.y = Math.sin(elapsed * 1.4) * 0.032;
+
+    // 4. Camera preset lerp + impact shake
+    if (this.camLerpActive) {
+      this.camera.position.lerp(this.camTargetPos, 1 - Math.exp(-5.5 * dt));
+      this.controls.target.lerp(this.camTargetLook, 1 - Math.exp(-5.5 * dt));
+      if (this.camera.position.distanceTo(this.camTargetPos) < 0.03) {
+        this.camLerpActive = false;
+      }
+    }
+
+    this.controls.update();
+
+    if (this.shakeIntensity > 0.001) {
+      this.camera.position.x += (Math.random() - 0.5) * this.shakeIntensity;
+      this.camera.position.y += (Math.random() - 0.5) * this.shakeIntensity;
+      this.shakeIntensity *= Math.exp(-8 * dt);
+    }
+
+    // 5. Update Decadriver LEDs & Hologram FX
+    this.driver.update(dt, elapsed);
+    this.fx.update(dt, elapsed);
+
+    this.composer.render();
+  };
+
+  public dispose() {
+    this.disposed = true;
+    cancelAnimationFrame(this.rafId);
+    if (this.pendingTransformTimer) window.clearTimeout(this.pendingTransformTimer);
+
+    const dom = this.renderer.domElement;
+    dom.removeEventListener('pointermove', this.onPointerMove);
+    dom.removeEventListener('pointerdown', this.onPointerDown);
+    window.removeEventListener('pointerup', this.onPointerUp);
+    window.removeEventListener('resize', this.onResize);
+
+    this.controls.dispose();
+    this.renderer.dispose();
+    if (dom.parentNode === this.container) {
+      this.container.removeChild(dom);
+    }
+  }
+}
