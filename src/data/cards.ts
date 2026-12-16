@@ -7798,25 +7798,76 @@ export const ERA_LABELS: Record<string, { label: string; cn: string; color: stri
   SECONDARY: { label: 'EXTRA', cn: '二骑/剧场版', color: '#f59e0b' }
 };
 
-export const TSUKASA_QUOTES = [
+export interface TsukasaQuote {
+  jp: string;
+  cn: string;
+  romaji: string;
+  file: string;
+  durationMs: number;
+}
+
+export const TSUKASA_QUOTES: TsukasaQuote[] = [
   {
     jp: '通りすがりの仮面ライダーだ、覚えておけ！',
     cn: '我只是个路过的假面骑士，给我记好了！',
-    romaji: 'Toorisugari no Kamen Rider da, oboete oke!'
+    romaji: 'Toorisugari no Kamen Rider da, oboete oke!',
+    file: 'tsukasa_01_toorisugari.mp3',
+    durationMs: 2960
   },
   {
     jp: 'ピンクじゃない、マゼンタだ！',
     cn: '不是粉红，是品红！',
-    romaji: 'Pink ja nai, Magenta da!'
+    romaji: 'Pink ja nai, Magenta da!',
+    file: 'tsukasa_02_magenta.mp3',
+    durationMs: 2900
   },
   {
     jp: 'ちょっとくすぐったいぞ。',
     cn: '可能会有点痒哦。',
-    romaji: 'Chotto kusuguttai zo.'
+    romaji: 'Chotto kusuguttai zo.',
+    file: 'tsukasa_03_kusuguttai.mp3',
+    durationMs: 1220
   },
   {
     jp: 'だいたいわかった。',
     cn: '大概明白了。',
-    romaji: 'Daitai wakatta.'
+    romaji: 'Daitai wakatta.',
+    file: 'tsukasa_04_daitai.mp3',
+    durationMs: 1040
+  },
+  {
+    jp: '変身！',
+    cn: '变身！',
+    romaji: 'Henshin!',
+    file: 'tsukasa_05_henshin.mp3',
+    durationMs: 600
+  },
+  {
+    jp: '付き合ってやる、10秒間だけな！',
+    cn: '我陪你玩玩，只限10秒钟！',
+    romaji: 'Tsukiatte yaru, juubyoukan dake na!',
+    file: 'tsukasa_06_10sec.mp3',
+    durationMs: 2440
+  },
+  {
+    jp: 'ディケイドの物語は、ここから始まる！',
+    cn: 'Decade的故事，从这里开始！',
+    romaji: 'Decade no monogatari wa, koko kara hajimaru!',
+    file: 'tsukasa_07_story.mp3',
+    durationMs: 2990
+  },
+  {
+    jp: '俺は旅を続ける。なぜなら、旅そのものが俺の世界だからな。',
+    cn: '我会继续旅行。因为旅行本身，就是我的世界。',
+    romaji: 'Ore wa tabi o tsuzukeru. Nazenara, tabi sonomono ga ore no sekai dakara na.',
+    file: 'tsukasa_08_journey.mp3',
+    durationMs: 5820
+  },
+  {
+    jp: '死に場所を探す旅が、俺の生きる場所だと分かった。だから、俺の旅は終わらない。',
+    cn: '寻找葬身之处的旅途，正是我生存的地方。所以，我的旅途永不终结。',
+    romaji: 'Shini-basho o sagasu tabi ga, ore no ikiru basho da to wakatta. Dakara, ore no tabi wa owaranai.',
+    file: 'tsukasa_09_never_ends.mp3',
+    durationMs: 7320
   }
 ];

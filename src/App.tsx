@@ -18,6 +18,8 @@ interface AnnouncementState {
 interface QuoteToastState {
   jp: string;
   cn: string;
+  index: number;
+  total: number;
   key: number;
 }
 
@@ -75,11 +77,11 @@ export const App: React.FC = () => {
   const handlePlayQuote = useCallback(() => {
     soundEngine.unlock();
     const q = soundEngine.playTsukasaQuote();
-    setQuoteToast({ jp: q.jp, cn: q.cn, key: Date.now() });
+    setQuoteToast({ jp: q.jp, cn: q.cn, index: q.index, total: q.total, key: Date.now() });
     if (quoteTimerRef.current) window.clearTimeout(quoteTimerRef.current);
     quoteTimerRef.current = window.setTimeout(() => {
       setQuoteToast(null);
-    }, 3800);
+    }, Math.max(3800, q.durationMs + 1400));
   }, []);
 
   // Initialize Three.js DecadeScene once
@@ -364,7 +366,7 @@ export const App: React.FC = () => {
             「{quoteToast.cn}」
           </div>
           <div style={{ fontSize: isMobile ? 11 : 12, color: '#ff85b8', marginTop: 2 }}>
-            {quoteToast.jp} — 门矢士 / Tsukasa Kadoya
+            {quoteToast.jp} — 门矢士（井上正大原声 · {quoteToast.index}/{quoteToast.total}）
           </div>
         </div>
       )}

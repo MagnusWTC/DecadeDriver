@@ -1,5 +1,5 @@
 import { RiderCard } from '../types/rider';
-import { TSUKASA_QUOTES } from '../data/cards';
+import { TSUKASA_QUOTES, TsukasaQuote } from '../data/cards';
 
 interface SequenceStep {
   file: string;
@@ -26,7 +26,10 @@ const PRELOAD_FILES = [
   'effect4.mp3',
   'ring.mp3',
   'attack.mp3',
-  'effect_finalform2.mp3'
+  'effect_finalform2.mp3',
+  'tsukasa_01_toorisugari.mp3',
+  'tsukasa_02_magenta.mp3',
+  'tsukasa_03_kusuguttai.mp3'
 ];
 
 class DecadeSoundEngine {
@@ -42,7 +45,9 @@ class DecadeSoundEngine {
   private activeSequenceSources: AudioBufferSourceNode[] = [];
   private standbySource: AudioBufferSourceNode | null = null;
   private bgmSource: AudioBufferSourceNode | null = null;
+  private quoteSource: AudioBufferSourceNode | null = null;
   private sequenceToken = 0;
+  private quoteToken = 0;
 
   private volume = 0.85;
   private muted = false;
@@ -259,8 +264,8 @@ class DecadeSoundEngine {
         0.02
       );
     }
-    if (m && typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
+    if (m) {
+      this.stopTsukasaQuote();
     }
   }
 
@@ -436,34 +441,62 @@ class DecadeSoundEngine {
     }
   }
 
-  // ==================== TSUKASA QUOTE CUE ====================
+  // ==================== REAL MASAHIRO INOUE (TSUKASA) CSM/TV QUOTES ====================
 
-  public playTsukasaQuote(): { jp: string; cn: string; romaji: string } {
-    const quote = TSUKASA_QUOTES[this.quoteIndex % TSUKASA_QUOTES.length];
-    this.quoteIndex++;
-
-    // Real TV Decade opening shimmer + subtle Japanese quote readout
-    void this.playOneShot('effect3.mp3', 0.72);
-    if (!this.muted && this.voiceEnabled && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  public stopTsukasaQuote() {
+    this.quoteToken++;
+    if (this.quoteSource) {
       try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(quote.jp);
-        utter.lang = 'ja-JP';
-        utter.pitch = 0.94;
-        utter.rate = 1.0;
-        utter.volume = Math.min(1, this.volume);
-        window.speechSynthesis.speak(utter);
+        this.quoteSource.stop();
       } catch {
         // ignore
       }
+      this.quoteSource = null;
+    }
+  }
+
+  public playTsukasaQuote(): TsukasaQuote & { index: number; total: number } {
+    const idx = this.quoteIndex % TSUKASA_QUOTES.length;
+    const quote = TSUKASA_QUOTES[idx];
+    this.quoteIndex++;
+
+    this.stopTsukasaQuote();
+    const myQuoteToken = this.quoteToken;
+
+    const ctx = this.ensureContext();
+    if (ctx && this.masterGain) {
+      // Preload next quote in the background so rapid cycling feels instant
+      const nextQuote = TSUKASA_QUOTES[(idx + 1) % TSUKASA_QUOTES.length];
+      void this.loadBuffer(nextQuote.file);
+
+      void this.loadBuffer(quote.file).then((buf) => {
+        if (!buf || myQuoteToken !== this.quoteToken || !this.ctx || !this.masterGain) return;
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+
+        const g = this.ctx.createGain();
+        g.gain.value = 1.15;
+        src.connect(g);
+        g.connect(this.masterGain);
+
+        src.onended = () => {
+          if (this.quoteSource === src) {
+            this.quoteSource = null;
+          }
+        };
+
+        src.start(this.ctx.currentTime);
+        this.quoteSource = src;
+      });
     }
 
-    return quote;
+    return { ...quote, index: idx + 1, total: TSUKASA_QUOTES.length };
   }
 
   public dispose() {
     this.stopStandbyLoop();
     this.stopActiveSequence();
+    this.stopTsukasaQuote();
     this.stopBgm();
     if (this.ctx) {
       this.ctx.close().catch(() => {});
