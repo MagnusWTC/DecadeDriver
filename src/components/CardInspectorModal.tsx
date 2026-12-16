@@ -52,10 +52,12 @@ export const CardInspectorModal: React.FC<CardInspectorModalProps> = ({
         style={{
           width: '100%',
           maxWidth: 680,
+          maxHeight: '88dvh',
+          overflowY: 'auto',
           borderRadius: 18,
-          padding: 24,
+          padding: 20,
           display: 'flex',
-          gap: 28,
+          gap: 20,
           alignItems: 'center',
           flexWrap: 'wrap',
           justifyContent: 'center',
@@ -70,8 +72,8 @@ export const CardInspectorModal: React.FC<CardInspectorModalProps> = ({
           onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
           onClick={() => setFlipped((f) => !f)}
           style={{
-            width: 224,
-            height: 336,
+            width: 'min(220px, 52vw)',
+            aspectRatio: '59 / 86',
             cursor: 'pointer',
             flexShrink: 0
           }}

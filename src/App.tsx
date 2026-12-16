@@ -36,6 +36,18 @@ export const App: React.FC = () => {
   const [voiceEnabled, setVoiceEnabled] = useState(true);
   const [bgmPlaying, setBgmPlaying] = useState(false);
   const [hudHidden, setHudHidden] = useState(false);
+  const [bookerCollapsed, setBookerCollapsed] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 768 : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   const [draggingCard, setDraggingCard] = useState<RiderCard | null>(null);
   const [dragHoveringViewport, setDragHoveringViewport] = useState(false);
@@ -195,10 +207,11 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div style={{ position: 'relative', width: '100vw', height: '100vh', overflow: 'hidden' }}>
+    <div style={{ position: 'relative', width: '100vw', height: '100dvh', overflow: 'hidden' }}>
       {/* Full-Viewport Interactive 3D Three.js Canvas */}
       <div
         ref={viewportRef}
+        className="viewport-3d"
         onDragOver={handleViewportDragOver}
         onDragLeave={() => setDragHoveringViewport(false)}
         onDrop={handleViewportDrop}
@@ -263,6 +276,7 @@ export const App: React.FC = () => {
 
       {/* Top HUD Bar */}
       <HudTopBar
+        isMobile={isMobile}
         edition={edition}
         onEditionChange={handleEditionChange}
         cameraPreset={cameraPreset}
@@ -285,15 +299,16 @@ export const App: React.FC = () => {
           className="animate-announce"
           style={{
             position: 'fixed',
-            top: 84,
+            top: isMobile ? 96 : 84,
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 40,
             pointerEvents: 'none',
             textAlign: 'center',
-            padding: '10px 30px',
+            padding: isMobile ? '7px 14px' : '10px 30px',
+            maxWidth: '92vw',
             borderRadius: 12,
-            background: 'rgba(8, 9, 16, 0.84)',
+            background: 'rgba(8, 9, 16, 0.86)',
             backdropFilter: 'blur(10px)',
             border: `1.5px solid ${announcement.color}`,
             boxShadow: `0 0 36px ${announcement.color}66`
@@ -302,10 +317,10 @@ export const App: React.FC = () => {
           <div
             className="font-display"
             style={{
-              fontSize: 13,
+              fontSize: isMobile ? 10 : 13,
               fontWeight: 800,
               color: announcement.color,
-              letterSpacing: '0.2em'
+              letterSpacing: '0.16em'
             }}
           >
             {announcement.title}
@@ -313,11 +328,11 @@ export const App: React.FC = () => {
           <div
             className="font-display"
             style={{
-              fontSize: 19,
+              fontSize: isMobile ? 14 : 19,
               fontWeight: 900,
               color: '#ffffff',
               marginTop: 2,
-              whiteSpace: 'nowrap',
+              whiteSpace: isMobile ? 'normal' : 'nowrap',
               textShadow: `0 0 18px ${announcement.color}`
             }}
           >
@@ -333,31 +348,33 @@ export const App: React.FC = () => {
           className="hud-glass animate-announce"
           style={{
             position: 'fixed',
-            top: announcement ? 168 : 88,
+            top: announcement ? (isMobile ? 158 : 168) : (isMobile ? 98 : 88),
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 38,
             pointerEvents: 'none',
-            padding: '10px 22px',
+            padding: isMobile ? '7px 14px' : '10px 22px',
             borderRadius: 12,
             borderColor: 'rgba(255, 31, 122, 0.55)',
             textAlign: 'center',
-            maxWidth: '90vw'
+            maxWidth: '92vw'
           }}
         >
-          <div style={{ fontSize: 15, fontWeight: 800, color: '#ffffff' }}>
+          <div style={{ fontSize: isMobile ? 13 : 15, fontWeight: 800, color: '#ffffff' }}>
             「{quoteToast.cn}」
           </div>
-          <div style={{ fontSize: 12, color: '#ff85b8', marginTop: 2 }}>
+          <div style={{ fontSize: isMobile ? 11 : 12, color: '#ff85b8', marginTop: 2 }}>
             {quoteToast.jp} — 门矢士 / Tsukasa Kadoya
           </div>
         </div>
       )}
 
-      {/* Left Control Panel & Bottom Ride Booker Deck (Hidden in Zen Mode) */}
+      {/* Left Control Panel (Desktop) / Bottom Thumb Dock (Mobile) & Ride Booker */}
       {!hudHidden && (
         <>
           <ControlPanel
+            isMobile={isMobile}
+            bookerCollapsed={bookerCollapsed}
             phase={phase}
             loadedCard={loadedCard}
             selectedCard={selectedCard}
@@ -368,6 +385,9 @@ export const App: React.FC = () => {
           />
 
           <RideBooker
+            isMobile={isMobile}
+            collapsed={bookerCollapsed}
+            onToggleCollapsed={() => setBookerCollapsed((c) => !c)}
             cards={RIDER_CARDS}
             selectedCard={selectedCard}
             loadedCardId={loadedCard?.id ?? null}

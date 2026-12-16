@@ -13,6 +13,7 @@ import {
 import { CameraPreset, DriverEdition } from '../types/rider';
 
 interface HudTopBarProps {
+  isMobile: boolean;
   edition: DriverEdition;
   onEditionChange: (ed: DriverEdition) => void;
   cameraPreset: CameraPreset;
@@ -28,15 +29,16 @@ interface HudTopBarProps {
   onToggleHud: () => void;
 }
 
-const CAMERA_OPTIONS: { id: CameraPreset; label: string }[] = [
-  { id: 'HERO', label: '45° 展示' },
-  { id: 'FRONT', label: '正面' },
-  { id: 'SLOT', label: '卡槽' },
-  { id: 'SIDE', label: '侧面' },
-  { id: 'WIDE', label: '全景' }
+const CAMERA_OPTIONS: { id: CameraPreset; label: string; short: string }[] = [
+  { id: 'HERO', label: '45° 展示', short: '45°' },
+  { id: 'FRONT', label: '正面', short: '正面' },
+  { id: 'SLOT', label: '卡槽', short: '卡槽' },
+  { id: 'SIDE', label: '侧面', short: '侧面' },
+  { id: 'WIDE', label: '全景', short: '全景' }
 ];
 
 export const HudTopBar: React.FC<HudTopBarProps> = ({
+  isMobile,
   edition,
   onEditionChange,
   cameraPreset,
@@ -51,6 +53,195 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
   hudHidden,
   onToggleHud
 }) => {
+  if (isMobile) {
+    return (
+      <header
+        style={{
+          position: 'fixed',
+          top: 'max(8px, env(safe-area-inset-top))',
+          left: 8,
+          right: 8,
+          zIndex: 30,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 6,
+          pointerEvents: 'none'
+        }}
+      >
+        {/* Row 1: Compact Brand + Edition Toggle + Sound Icons */}
+        <div
+          className="hud-glass"
+          style={{
+            pointerEvents: 'auto',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 6,
+            padding: '6px 8px',
+            borderRadius: 12
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
+            <div
+              className="decade-barcode-bar"
+              style={{ width: 16, height: 20, borderRadius: 3, flexShrink: 0 }}
+            />
+            <span
+              className="font-display"
+              style={{
+                fontSize: 12,
+                fontWeight: 900,
+                letterSpacing: '0.06em',
+                color: '#ffffff',
+                whiteSpace: 'nowrap'
+              }}
+            >
+              DECADE
+            </span>
+
+            {/* White / Neo compact pill */}
+            <div
+              style={{
+                display: 'flex',
+                background: 'rgba(0,0,0,0.5)',
+                borderRadius: 7,
+                padding: 2,
+                gap: 2
+              }}
+            >
+              <button
+                className="btn-tactile"
+                onClick={() => onEditionChange('CLASSIC')}
+                style={{
+                  padding: '3px 7px',
+                  fontSize: 11,
+                  border: 'none',
+                  borderRadius: 5,
+                  background:
+                    edition === 'CLASSIC' ? 'rgba(241, 245, 249, 0.94)' : 'transparent',
+                  color: edition === 'CLASSIC' ? '#0f172a' : '#94a3b8'
+                }}
+              >
+                白帝
+              </button>
+              <button
+                className="btn-tactile"
+                onClick={() => onEditionChange('NEO')}
+                style={{
+                  padding: '3px 7px',
+                  fontSize: 11,
+                  border: 'none',
+                  borderRadius: 5,
+                  background:
+                    edition === 'NEO'
+                      ? 'linear-gradient(135deg, #e60064, #b8004f)'
+                      : 'transparent',
+                  color: edition === 'NEO' ? '#ffffff' : '#94a3b8'
+                }}
+              >
+                品红
+              </button>
+            </div>
+          </div>
+
+          {/* Compact Audio & Zen controls */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
+            <button
+              className={`btn-tactile ${bgmPlaying ? 'btn-magenta' : ''}`}
+              onClick={onToggleBgm}
+              aria-label="BGM"
+              style={{ padding: '5px 7px', fontSize: 11 }}
+            >
+              <Music size={13} />
+            </button>
+            <button
+              className="btn-tactile"
+              onClick={onPlayQuote}
+              aria-label="台词"
+              style={{ padding: '5px 7px', color: '#ff5ca1' }}
+            >
+              <MessageSquareQuote size={13} />
+            </button>
+            <button
+              className="btn-tactile"
+              onClick={onToggleVoice}
+              aria-label="唱名"
+              style={{
+                padding: '5px 7px',
+                color: voiceEnabled ? '#38bdf8' : '#64748b'
+              }}
+            >
+              {voiceEnabled ? <Mic size={13} /> : <MicOff size={13} />}
+            </button>
+            <button
+              className="btn-tactile"
+              onClick={onToggleMute}
+              aria-label="静音"
+              style={{
+                padding: '5px 7px',
+                color: muted ? '#ef4444' : '#f8fafc'
+              }}
+            >
+              {muted ? <VolumeX size={13} /> : <Volume2 size={13} />}
+            </button>
+            <button
+              className="btn-tactile"
+              onClick={onToggleHud}
+              aria-label="纯净模式"
+              style={{ padding: '5px 7px' }}
+            >
+              {hudHidden ? <Eye size={13} /> : <EyeOff size={13} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Row 2: Slim horizontal Camera Presets bar */}
+        {!hudHidden && (
+          <div
+            className="hud-glass no-scrollbar"
+            style={{
+              pointerEvents: 'auto',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 4,
+              padding: '4px 6px',
+              borderRadius: 10,
+              overflowX: 'auto'
+            }}
+          >
+            <Camera size={13} style={{ color: '#94a3b8', flexShrink: 0, marginLeft: 3 }} />
+            <div style={{ display: 'flex', gap: 4, flex: 1, justifyContent: 'space-around' }}>
+              {CAMERA_OPTIONS.map((cam) => {
+                const active = cameraPreset === cam.id;
+                return (
+                  <button
+                    key={cam.id}
+                    className="btn-tactile"
+                    onClick={() => onCameraPreset(cam.id)}
+                    style={{
+                      flex: 1,
+                      padding: '4px 6px',
+                      fontSize: 11,
+                      whiteSpace: 'nowrap',
+                      border: active
+                        ? '1px solid rgba(255, 31, 122, 0.65)'
+                        : '1px solid transparent',
+                      background: active ? 'rgba(230, 0, 100, 0.28)' : 'transparent',
+                      color: active ? '#ffffff' : '#94a3b8'
+                    }}
+                  >
+                    {cam.short}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </header>
+    );
+  }
+
   return (
     <header
       style={{
@@ -155,7 +346,7 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
         </div>
       </div>
 
-      {/* Center Camera Presets (hidden in Zen mode) */}
+      {/* Center Camera Presets */}
       {!hudHidden && (
         <div
           className="hud-glass"

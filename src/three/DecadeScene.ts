@@ -61,6 +61,7 @@ export class DecadeScene {
   private camLerpActive = false;
   private camTargetPos = new THREE.Vector3();
   private camTargetLook = new THREE.Vector3();
+  private currentPreset: CameraPreset = 'HERO';
   private shakeIntensity = 0;
 
   // Pointer & Direct 3D Handle Dragging
@@ -120,15 +121,16 @@ export class DecadeScene {
     pmrem.dispose();
 
     this.camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
-    this.camera.position.set(...CAMERA_PRESETS.HERO.pos);
+    const initialCam = this.computeResponsiveCamera('HERO', w, h);
+    this.camera.position.copy(initialCam.pos);
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.065;
     this.controls.minDistance = 2.4;
-    this.controls.maxDistance = 12.5;
+    this.controls.maxDistance = 16.5;
     this.controls.maxPolarAngle = Math.PI * 0.85;
-    this.controls.target.set(...CAMERA_PRESETS.HERO.target);
+    this.controls.target.copy(initialCam.target);
     this.controls.addEventListener('start', () => {
       this.camLerpActive = false;
     });
@@ -220,7 +222,8 @@ export class DecadeScene {
 
       // Pulling LEFT handle leftward (-dx) opens; pulling RIGHT handle rightward (+dx) opens!
       const sign = this.draggingHandle === 'RIGHT' ? 1 : -1;
-      const deltaOpen = (dxPx * sign) / 145;
+      const isNarrow = (this.container.clientWidth || window.innerWidth) <= 768;
+      const deltaOpen = (dxPx * sign) / (isNarrow ? 82 : 145);
       const nextOpen = THREE.MathUtils.clamp(this.dragStartOpen + deltaOpen, 0, 1);
 
       this.currentOpen = nextOpen;
@@ -328,6 +331,31 @@ export class DecadeScene {
     }
   };
 
+  private computeResponsiveCamera(preset: CameraPreset, w: number, h: number) {
+    const cfg = CAMERA_PRESETS[preset];
+    const basePos = new THREE.Vector3(...cfg.pos);
+    const baseTarget = new THREE.Vector3(...cfg.target);
+    const aspect = w / Math.max(1, h);
+
+    if (aspect < 1.0) {
+      // Portrait mobile: pull camera back proportionally so the entire wide Decadriver fits with margins!
+      // Also center X cleanly (no left desktop sidebar) and raise belt visually above bottom dock.
+      const scale = THREE.MathUtils.clamp(1.18 / Math.max(aspect, 0.42), 1.15, 2.25);
+      baseTarget.x = 0;
+      baseTarget.y = preset === 'SLOT' ? 0.2 : -0.42;
+
+      const offset = basePos.clone().sub(new THREE.Vector3(...cfg.target));
+      offset.x *= 0.65;
+      offset.multiplyScalar(scale);
+      return {
+        pos: baseTarget.clone().add(offset),
+        target: baseTarget
+      };
+    }
+
+    return { pos: basePos, target: baseTarget };
+  }
+
   private onResize = () => {
     if (this.disposed) return;
     const w = this.container.clientWidth || window.innerWidth;
@@ -336,6 +364,12 @@ export class DecadeScene {
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
     this.composer.setSize(w, h);
+
+    // Re-frame camera cleanly when rotating device or resizing between mobile & desktop
+    const next = this.computeResponsiveCamera(this.currentPreset, w, h);
+    this.camTargetPos.copy(next.pos);
+    this.camTargetLook.copy(next.target);
+    this.camLerpActive = true;
   };
 
   // ==================== PUBLIC DRIVER ACTIONS ====================
@@ -348,9 +382,12 @@ export class DecadeScene {
   }
 
   public setCameraPreset(preset: CameraPreset) {
-    const cfg = CAMERA_PRESETS[preset];
-    this.camTargetPos.set(...cfg.pos);
-    this.camTargetLook.set(...cfg.target);
+    this.currentPreset = preset;
+    const w = this.container.clientWidth || window.innerWidth;
+    const h = this.container.clientHeight || window.innerHeight;
+    const next = this.computeResponsiveCamera(preset, w, h);
+    this.camTargetPos.copy(next.pos);
+    this.camTargetLook.copy(next.target);
     this.camLerpActive = true;
   }
 

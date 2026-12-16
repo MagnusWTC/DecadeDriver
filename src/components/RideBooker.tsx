@@ -14,6 +14,9 @@ import { getCardFrontDataUrl } from '../textures/cardTexture';
 import { soundEngine } from '../audio/soundEngine';
 
 interface RideBookerProps {
+  isMobile: boolean;
+  collapsed: boolean;
+  onToggleCollapsed: () => void;
   cards: RiderCard[];
   selectedCard: RiderCard;
   loadedCardId: string | null;
@@ -44,6 +47,9 @@ const ERA_TABS: ('ALL' | CardEra)[] = [
 ];
 
 export const RideBooker: React.FC<RideBookerProps> = ({
+  isMobile,
+  collapsed,
+  onToggleCollapsed,
   cards,
   selectedCard,
   loadedCardId,
@@ -57,7 +63,7 @@ export const RideBooker: React.FC<RideBookerProps> = ({
   const [filter, setFilter] = useState<'ALL' | CardCategory>('ALL');
   const [eraFilter, setEraFilter] = useState<'ALL' | CardEra>('ALL');
   const [search, setSearch] = useState('');
-  const [collapsed, setCollapsed] = useState(false);
+  const [showMobileSearch, setShowMobileSearch] = useState(false);
 
   const visibleCards = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -81,198 +87,389 @@ export const RideBooker: React.FC<RideBookerProps> = ({
       className="hud-glass"
       style={{
         position: 'fixed',
-        left: 16,
-        right: 16,
-        bottom: 14,
+        left: isMobile ? 8 : 16,
+        right: isMobile ? 8 : 16,
+        bottom: isMobile ? 'max(8px, env(safe-area-inset-bottom))' : 14,
         zIndex: 28,
-        borderRadius: 16,
+        borderRadius: isMobile ? 14 : 16,
         overflow: 'hidden',
-        transition: 'all 0.28s cubic-bezier(0.22, 1, 0.36, 1)'
+        transition: 'all 0.25s cubic-bezier(0.22, 1, 0.36, 1)'
       }}
     >
-      {/* Top Ride Booker Header & Filter Tabs */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 8,
-          padding: '7px 14px',
-          borderBottom: collapsed ? 'none' : '1px solid rgba(255,255,255,0.08)',
-          flexWrap: 'wrap'
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span
-              className="font-display"
-              style={{
-                fontSize: 12,
-                fontWeight: 900,
-                letterSpacing: '0.12em',
-                color: '#ff1f7a'
-              }}
-            >
-              RIDE BOOKER
-            </span>
-            <span style={{ fontSize: 11, color: '#94a3b8' }}>
-              全收录 ({visibleCards.length}/{cards.length})
-            </span>
-          </div>
-
-          {/* Category Filter */}
-          <div style={{ display: 'flex', gap: 3, flexWrap: 'wrap' }}>
-            {FILTER_TABS.map((tab) => {
-              const info = CATEGORY_LABELS[tab];
-              const active = filter === tab;
-              return (
-                <button
-                  key={tab}
-                  className="btn-tactile"
-                  onClick={() => setFilter(tab)}
-                  style={{
-                    padding: '3px 8px',
-                    fontSize: 11,
-                    border: active
-                      ? `1px solid ${info.color}`
-                      : '1px solid rgba(255,255,255,0.08)',
-                    background: active ? `${info.color}33` : 'rgba(255,255,255,0.03)',
-                    color: active ? '#ffffff' : '#94a3b8'
-                  }}
-                >
-                  {info.cn}
-                </button>
-              );
-            })}
-          </div>
-
-          <div style={{ width: 1, height: 16, background: 'rgba(255,255,255,0.14)' }} />
-
-          {/* Era Filter (Heisei 1 / Heisei 2 / Reiwa / Showa / Extra) */}
-          <div style={{ display: 'flex', gap: 3, flexWrap: 'wrap' }}>
-            {ERA_TABS.map((era) => {
-              const info = ERA_LABELS[era];
-              const active = eraFilter === era;
-              return (
-                <button
-                  key={era}
-                  className="btn-tactile"
-                  onClick={() => setEraFilter(era)}
-                  style={{
-                    padding: '3px 7px',
-                    fontSize: 11,
-                    border: active
-                      ? `1px solid ${info.color}`
-                      : '1px solid rgba(255,255,255,0.08)',
-                    background: active ? `${info.color}28` : 'transparent',
-                    color: active ? '#ffffff' : '#94a3b8'
-                  }}
-                >
-                  {info.cn}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Quick Search Box */}
+      {/* Mobile Header: 1 compact top bar + 1 scrollable horizontal filter pill strip */}
+      {isMobile ? (
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: 5,
-              background: 'rgba(0,0,0,0.42)',
-              border: '1px solid rgba(255,255,255,0.14)',
-              borderRadius: 7,
-              padding: '2px 8px'
+              justifyContent: 'space-between',
+              gap: 6,
+              padding: '6px 10px',
+              borderBottom: collapsed ? 'none' : '1px solid rgba(255,255,255,0.08)'
             }}
           >
-            <Search size={12} style={{ color: '#94a3b8' }} />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="搜骑士 / 卡片..."
-              style={{
-                width: 112,
-                background: 'transparent',
-                border: 'none',
-                outline: 'none',
-                color: '#f8fafc',
-                fontSize: 11,
-                userSelect: 'text',
-                WebkitUserSelect: 'text'
-              }}
-            />
-            {search && (
-              <button
-                onClick={() => setSearch('')}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
+              <span
+                className="font-display"
                 style={{
-                  background: 'none',
-                  border: 'none',
-                  color: '#94a3b8',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  padding: 0
+                  fontSize: 11,
+                  fontWeight: 900,
+                  letterSpacing: '0.08em',
+                  color: '#ff1f7a',
+                  whiteSpace: 'nowrap'
                 }}
               >
-                <X size={12} />
+                卡盒
+              </span>
+              <span style={{ fontSize: 11, color: '#94a3b8', whiteSpace: 'nowrap' }}>
+                ({visibleCards.length})
+              </span>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+              <button
+                className="btn-tactile"
+                onClick={() => setShowMobileSearch((s) => !s)}
+                aria-label="搜索卡片"
+                style={{
+                  padding: '4px 7px',
+                  color: showMobileSearch || search ? '#ff4da6' : '#cbd5e1'
+                }}
+              >
+                <Search size={13} />
               </button>
-            )}
+              <button
+                className="btn-tactile"
+                onClick={() => onInspectCard(selectedCard)}
+                style={{ padding: '4px 8px', fontSize: 11 }}
+              >
+                <Eye size={12} />
+                <span>鉴赏</span>
+              </button>
+              <button
+                className="btn-tactile btn-cyan"
+                onClick={() => onInsertCard(selectedCard)}
+                style={{ padding: '4px 8px', fontSize: 11 }}
+              >
+                <ArrowDownToLine size={12} />
+                <span>插卡</span>
+              </button>
+              <button
+                className="btn-tactile"
+                onClick={onToggleCollapsed}
+                aria-label={collapsed ? '展开卡盒' : '收起卡盒'}
+                style={{ padding: '4px 6px' }}
+              >
+                {collapsed ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+              </button>
+            </div>
           </div>
-        </div>
 
-        {/* Selected Card Quick Action Bar + Collapse Button */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <button
-            className="btn-tactile"
-            onClick={() => onInspectCard(selectedCard)}
-            style={{ padding: '4px 9px', fontSize: 11 }}
-          >
-            <Eye size={13} />
-            <span>3D 鉴赏</span>
-          </button>
-          <button
-            className="btn-tactile btn-cyan"
-            onClick={() => onInsertCard(selectedCard)}
-            style={{ padding: '4px 10px', fontSize: 11 }}
-          >
-            <ArrowDownToLine size={13} />
-            <span>插入卡片</span>
-          </button>
-          <button
-            className="btn-tactile btn-magenta"
-            onClick={() => onAutoHenshinCard(selectedCard)}
-            style={{ padding: '4px 10px', fontSize: 11 }}
-          >
-            <Sparkles size={13} />
-            <span>直接变身</span>
-          </button>
-          <button
-            className="btn-tactile"
-            onClick={() => setCollapsed((c) => !c)}
-            style={{ padding: '4px 7px' }}
-            title={collapsed ? '展开卡盒' : '收起卡盒'}
-          >
-            {collapsed ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-          </button>
-        </div>
-      </div>
+          {!collapsed && showMobileSearch && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '6px 10px',
+                background: 'rgba(0,0,0,0.45)',
+                borderBottom: '1px solid rgba(255,255,255,0.08)'
+              }}
+            >
+              <Search size={13} style={{ color: '#94a3b8' }} />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="输入骑士名搜索（如 空我 / 时王 / 极狐 / 1号）..."
+                autoFocus
+                style={{
+                  flex: 1,
+                  background: 'transparent',
+                  border: 'none',
+                  outline: 'none',
+                  color: '#f8fafc',
+                  fontSize: 12,
+                  userSelect: 'text',
+                  WebkitUserSelect: 'text'
+                }}
+              />
+              {search && (
+                <button
+                  onClick={() => setSearch('')}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: '#94a3b8',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    padding: 2
+                  }}
+                >
+                  <X size={14} />
+                </button>
+              )}
+            </div>
+          )}
 
-      {/* Scrollable Real Official TV Rider Card Fan */}
-      {!collapsed && (
+          {/* Single sleek horizontal scrollable filter row on mobile */}
+          {!collapsed && (
+            <div
+              className="no-scrollbar"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 4,
+                overflowX: 'auto',
+                padding: '6px 10px 4px 10px',
+                borderBottom: '1px solid rgba(255,255,255,0.06)'
+              }}
+            >
+              {FILTER_TABS.map((tab) => {
+                const info = CATEGORY_LABELS[tab];
+                const active = filter === tab;
+                return (
+                  <button
+                    key={tab}
+                    className="btn-tactile"
+                    onClick={() => setFilter(tab)}
+                    style={{
+                      flexShrink: 0,
+                      padding: '3px 8px',
+                      fontSize: 11,
+                      whiteSpace: 'nowrap',
+                      border: active
+                        ? `1px solid ${info.color}`
+                        : '1px solid rgba(255,255,255,0.08)',
+                      background: active ? `${info.color}33` : 'rgba(255,255,255,0.04)',
+                      color: active ? '#ffffff' : '#94a3b8'
+                    }}
+                  >
+                    {info.cn}
+                  </button>
+                );
+              })}
+
+              <div
+                style={{
+                  width: 1,
+                  height: 14,
+                  background: 'rgba(255,255,255,0.18)',
+                  flexShrink: 0,
+                  margin: '0 2px'
+                }}
+              />
+
+              {ERA_TABS.map((era) => {
+                const info = ERA_LABELS[era];
+                const active = eraFilter === era;
+                return (
+                  <button
+                    key={era}
+                    className="btn-tactile"
+                    onClick={() => setEraFilter(era)}
+                    style={{
+                      flexShrink: 0,
+                      padding: '3px 8px',
+                      fontSize: 11,
+                      whiteSpace: 'nowrap',
+                      border: active
+                        ? `1px solid ${info.color}`
+                        : '1px solid rgba(255,255,255,0.08)',
+                      background: active ? `${info.color}28` : 'transparent',
+                      color: active ? '#ffffff' : '#94a3b8'
+                    }}
+                  >
+                    {info.cn}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      ) : (
+        /* Desktop Header */
         <div
-          className="booker-scroll"
           style={{
             display: 'flex',
-            gap: 11,
-            overflowX: 'auto',
-            padding: '12px 16px 10px 16px',
             alignItems: 'center',
-            minHeight: 162
+            justifyContent: 'space-between',
+            gap: 8,
+            padding: '7px 14px',
+            borderBottom: collapsed ? 'none' : '1px solid rgba(255,255,255,0.08)',
+            flexWrap: 'wrap'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <span
+                className="font-display"
+                style={{
+                  fontSize: 12,
+                  fontWeight: 900,
+                  letterSpacing: '0.12em',
+                  color: '#ff1f7a'
+                }}
+              >
+                RIDE BOOKER
+              </span>
+              <span style={{ fontSize: 11, color: '#94a3b8' }}>
+                全收录 ({visibleCards.length}/{cards.length})
+              </span>
+            </div>
+
+            <div style={{ display: 'flex', gap: 3, flexWrap: 'wrap' }}>
+              {FILTER_TABS.map((tab) => {
+                const info = CATEGORY_LABELS[tab];
+                const active = filter === tab;
+                return (
+                  <button
+                    key={tab}
+                    className="btn-tactile"
+                    onClick={() => setFilter(tab)}
+                    style={{
+                      padding: '3px 8px',
+                      fontSize: 11,
+                      border: active
+                        ? `1px solid ${info.color}`
+                        : '1px solid rgba(255,255,255,0.08)',
+                      background: active ? `${info.color}33` : 'rgba(255,255,255,0.03)',
+                      color: active ? '#ffffff' : '#94a3b8'
+                    }}
+                  >
+                    {info.cn}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div style={{ width: 1, height: 16, background: 'rgba(255,255,255,0.14)' }} />
+
+            <div style={{ display: 'flex', gap: 3, flexWrap: 'wrap' }}>
+              {ERA_TABS.map((era) => {
+                const info = ERA_LABELS[era];
+                const active = eraFilter === era;
+                return (
+                  <button
+                    key={era}
+                    className="btn-tactile"
+                    onClick={() => setEraFilter(era)}
+                    style={{
+                      padding: '3px 7px',
+                      fontSize: 11,
+                      border: active
+                        ? `1px solid ${info.color}`
+                        : '1px solid rgba(255,255,255,0.08)',
+                      background: active ? `${info.color}28` : 'transparent',
+                      color: active ? '#ffffff' : '#94a3b8'
+                    }}
+                  >
+                    {info.cn}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 5,
+                background: 'rgba(0,0,0,0.42)',
+                border: '1px solid rgba(255,255,255,0.14)',
+                borderRadius: 7,
+                padding: '2px 8px'
+              }}
+            >
+              <Search size={12} style={{ color: '#94a3b8' }} />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="搜骑士 / 卡片..."
+                style={{
+                  width: 112,
+                  background: 'transparent',
+                  border: 'none',
+                  outline: 'none',
+                  color: '#f8fafc',
+                  fontSize: 11,
+                  userSelect: 'text',
+                  WebkitUserSelect: 'text'
+                }}
+              />
+              {search && (
+                <button
+                  onClick={() => setSearch('')}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: '#94a3b8',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    padding: 0
+                  }}
+                >
+                  <X size={12} />
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <button
+              className="btn-tactile"
+              onClick={() => onInspectCard(selectedCard)}
+              style={{ padding: '4px 9px', fontSize: 11 }}
+            >
+              <Eye size={13} />
+              <span>3D 鉴赏</span>
+            </button>
+            <button
+              className="btn-tactile btn-cyan"
+              onClick={() => onInsertCard(selectedCard)}
+              style={{ padding: '4px 10px', fontSize: 11 }}
+            >
+              <ArrowDownToLine size={13} />
+              <span>插入卡片</span>
+            </button>
+            <button
+              className="btn-tactile btn-magenta"
+              onClick={() => onAutoHenshinCard(selectedCard)}
+              style={{ padding: '4px 10px', fontSize: 11 }}
+            >
+              <Sparkles size={13} />
+              <span>直接变身</span>
+            </button>
+            <button
+              className="btn-tactile"
+              onClick={onToggleCollapsed}
+              style={{ padding: '4px 7px' }}
+              title={collapsed ? '展开卡盒' : '收起卡盒'}
+            >
+              {collapsed ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Scrollable Real Official TV Rider Card Strip */}
+      {!collapsed && (
+        <div
+          className={isMobile ? 'no-scrollbar' : 'booker-scroll'}
+          style={{
+            display: 'flex',
+            gap: isMobile ? 9 : 11,
+            overflowX: 'auto',
+            WebkitOverflowScrolling: 'touch',
+            padding: isMobile ? '9px 10px 10px 10px' : '12px 16px 10px 16px',
+            alignItems: 'center',
+            minHeight: isMobile ? 136 : 162
           }}
         >
           {visibleCards.length === 0 ? (
-            <div style={{ width: '100%', textAlign: 'center', color: '#94a3b8', fontSize: 13 }}>
+            <div style={{ width: '100%', textAlign: 'center', color: '#94a3b8', fontSize: 12 }}>
               没有找到匹配的骑士卡片，试试切换时代或清空搜索词。
             </div>
           ) : (
@@ -284,8 +481,9 @@ export const RideBooker: React.FC<RideBookerProps> = ({
               return (
                 <div
                   key={card.id}
-                  draggable
+                  draggable={!isMobile}
                   onDragStart={(e) => {
+                    if (isMobile) return;
                     e.dataTransfer.setData('text/plain', card.id);
                     e.dataTransfer.effectAllowed = 'copy';
                     soundEngine.playCardDraw();
@@ -293,23 +491,33 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                     onDragStartCard(card);
                   }}
                   onDragEnd={onDragEndCard}
-                  onMouseEnter={() => soundEngine.playCardHover()}
-                  onClick={() => onSelectCard(card)}
+                  onMouseEnter={() => {
+                    if (!isMobile) soundEngine.playCardHover();
+                  }}
+                  onClick={() => {
+                    if (isMobile && isSelected) {
+                      // On mobile, tapping an already-selected card inserts it directly!
+                      onInsertCard(card);
+                    } else {
+                      soundEngine.playCardHover();
+                      onSelectCard(card);
+                    }
+                  }}
                   onDoubleClick={() => onInsertCard(card)}
                   className="rider-card-tile"
-                  title={`${card.voicePrefix} · ${card.nameCn} (${card.nameEn}) — 单击选中 / 双击或拖拽插卡`}
+                  title={`${card.voicePrefix} · ${card.nameCn} (${card.nameEn})`}
                   style={{
                     flexShrink: 0,
-                    width: 92,
-                    cursor: 'grab',
+                    width: isMobile ? 74 : 92,
+                    cursor: isMobile ? 'pointer' : 'grab',
                     borderRadius: 9,
-                    padding: 3,
+                    padding: 2.5,
                     background: isSelected
                       ? `linear-gradient(135deg, ${card.glowColor}, #ffffff)`
                       : 'rgba(255,255,255,0.08)',
                     boxShadow: isSelected
-                      ? `0 0 20px ${card.glowColor}88`
-                      : '0 6px 16px rgba(0,0,0,0.45)'
+                      ? `0 0 16px ${card.glowColor}88`
+                      : '0 4px 12px rgba(0,0,0,0.45)'
                   }}
                 >
                   <div
@@ -317,7 +525,7 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                       position: 'relative',
                       width: '100%',
                       aspectRatio: '59 / 86',
-                      borderRadius: 7,
+                      borderRadius: 6,
                       overflow: 'hidden',
                       background: '#09090d'
                     }}
@@ -339,15 +547,15 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                         className="font-display"
                         style={{
                           position: 'absolute',
-                          top: 4,
-                          left: 4,
-                          right: 4,
+                          top: 3,
+                          left: 3,
+                          right: 3,
                           textAlign: 'center',
-                          fontSize: 9,
+                          fontSize: 8,
                           fontWeight: 900,
-                          padding: '2px 4px',
-                          borderRadius: 4,
-                          background: 'rgba(0,0,0,0.82)',
+                          padding: '2px 2px',
+                          borderRadius: 3,
+                          background: 'rgba(0,0,0,0.84)',
                           color: '#4ade80',
                           border: '1px solid #4ade80'
                         }}
@@ -358,9 +566,9 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                   </div>
                   <div
                     style={{
-                      marginTop: 4,
+                      marginTop: 3,
                       textAlign: 'center',
-                      fontSize: 10.5,
+                      fontSize: isMobile ? 10 : 10.5,
                       fontWeight: 700,
                       color: isSelected ? '#09090d' : '#e2e8f0',
                       whiteSpace: 'nowrap',

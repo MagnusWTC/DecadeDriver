@@ -220,7 +220,22 @@ class DecadeSoundEngine {
       const g = ctx.createGain();
       g.gain.value = step.volume ?? 1.0;
 
-      src.connect(g);
+      // Give generated belt voice clips (v_*.mp3) subtle CSM belt-speaker presence EQ so they blend seamlessly with Mark Okita DX clips!
+      if (step.file.startsWith('v_')) {
+        const hp = ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.value = 185;
+        const eq = ctx.createBiquadFilter();
+        eq.type = 'peaking';
+        eq.frequency.value = 2350;
+        eq.Q.value = 1.2;
+        eq.gain.value = 4.5;
+        src.connect(hp);
+        hp.connect(eq);
+        eq.connect(g);
+      } else {
+        src.connect(g);
+      }
       g.connect(this.masterGain!);
 
       this.activeSequenceSources.push(src);
@@ -397,37 +412,6 @@ class DecadeSoundEngine {
   public playTransformation(card: RiderCard) {
     this.stopStandbyLoop();
     const seq = this.getCardSequence(card);
-
-    // For Neo-Heisei / Reiwa Riders whose name wasn't recorded in the 2009 DX ROM,
-    // play the real TV "KAMEN RIDE!" prefix, announce the Rider's Japanese name cleanly,
-    // then fire the real TV Henshin energy blast!
-    if (card.needsSpeechName && this.voiceEnabled && !this.muted && seq.length >= 3) {
-      const prefix = seq.slice(0, seq.length - 1);
-      const blast = seq[seq.length - 1];
-      void this.playSequence(prefix);
-
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.setTimeout(() => {
-          try {
-            window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(card.voiceJp || card.nameEn);
-            utter.lang = 'ja-JP';
-            utter.pitch = 0.72;
-            utter.rate = 1.08;
-            utter.volume = Math.min(1, this.volume);
-            window.speechSynthesis.speak(utter);
-          } catch {
-            // ignore
-          }
-        }, 720);
-      }
-
-      window.setTimeout(() => {
-        void this.playOneShot(blast.file, blast.volume ?? 0.98, true);
-      }, 1150);
-      return;
-    }
-
     void this.playSequence(seq);
   }
 
