@@ -82,9 +82,9 @@ export interface RiderCard {
   sfxProfile: SfxProfile;
   /** Real 1:1 TV-prop / CSM card scan URL in /cards/*.webp */
   imageUrl: string;
-  /** Exact sequence of real TV / DX MP3/WAV filenames in /sounds/ */
+  /** Exact sequence of 100% real TV / CSM / DX audio filenames in /sounds/ */
   audioClips: string[];
-  /** True for post-2009 riders without a 2009 Mark Okita name sample in DX ROM */
-  needsSpeechName?: boolean;
+  /** True when this card has its own dedicated original Rider/Form/Attack voice recording */
+  hasOriginalVoice?: boolean;
   description: string;
 }

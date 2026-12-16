@@ -11,26 +11,22 @@ interface SequenceStep {
 const SOUND_BASE = `${import.meta.env.BASE_URL}sounds/`;
 
 const PRELOAD_FILES = [
-  'effect_opening.mp3',
-  'effect_pull.mp3',
-  'effect_cardin.mp3',
+  'real_open_close.wav',
+  'real_card_set.wav',
+  'real_card_eject.wav',
+  'real_aurora_curtain.wav',
+  'real_prefix_kamenride.wav',
+  'real_prefix_formride.wav',
+  'real_prefix_attackride.wav',
+  'real_prefix_ffr.wav',
+  'real_prefix_far.wav',
+  'real_kr_decade.wav',
   'effect_touch.mp3',
-  'effect_cancel.mp3',
   'effect2.mp3',
-  'effect3.mp3',
   'effect4.mp3',
-  'effect5.mp3',
   'ring.mp3',
   'attack.mp3',
-  'effect_kamen.mp3',
-  'effect_raido.mp3',
-  'effect_attac.mp3',
-  'effect_final.mp3',
-  'effect_finalform1.mp3',
-  'effect_finalform2.mp3',
-  'effect_decade.mp3',
-  'lap_effect_decade.mp3',
-  'final-kamen-ride-decade.mp3'
+  'effect_finalform2.mp3'
 ];
 
 class DecadeSoundEngine {
@@ -220,22 +216,7 @@ class DecadeSoundEngine {
       const g = ctx.createGain();
       g.gain.value = step.volume ?? 1.0;
 
-      // Give generated belt voice clips (v_*.mp3) subtle CSM belt-speaker presence EQ so they blend seamlessly with Mark Okita DX clips!
-      if (step.file.startsWith('v_')) {
-        const hp = ctx.createBiquadFilter();
-        hp.type = 'highpass';
-        hp.frequency.value = 185;
-        const eq = ctx.createBiquadFilter();
-        eq.type = 'peaking';
-        eq.frequency.value = 2350;
-        eq.Q.value = 1.2;
-        eq.gain.value = 4.5;
-        src.connect(hp);
-        hp.connect(eq);
-        eq.connect(g);
-      } else {
-        src.connect(g);
-      }
+      src.connect(g);
       g.connect(this.masterGain!);
 
       this.activeSequenceSources.push(src);
@@ -307,38 +288,38 @@ class DecadeSoundEngine {
   }
 
   public playEditionSwitch() {
-    void this.playOneShot('effect3.mp3', 0.85);
+    void this.playOneShot('real_aurora_curtain.wav', 0.85);
   }
 
-  /** Real DX/TV belt handle pull open sound */
+  /** Real CSM belt handle pull open sound */
   public playHandleOpen() {
     this.stopActiveSequence();
-    void this.playOneShot('effect_pull.mp3', 0.95);
+    void this.playOneShot('real_open_close.wav', 0.95);
   }
 
-  /** Real DX/TV belt slam close mechanical sound */
+  /** Real CSM belt slam close mechanical sound */
   public playHandleClose() {
     void this.playOneShot('effect2.mp3', 0.9);
   }
 
   public playCardHover() {
-    void this.playOneShot('effect_touch.mp3', 0.28);
+    void this.playOneShot('effect_touch.mp3', 0.25);
   }
 
   public playCardDraw() {
-    void this.playOneShot('effect_touch.mp3', 0.65);
+    void this.playOneShot('effect_touch.mp3', 0.6);
   }
 
-  /** Real TV Decadriver card insert "ガシャン!" sound */
+  /** Real CSM Decadriver card insert "ガシャン!" sound */
   public playCardInsert(_barcode: string) {
-    void this.playOneShot('effect_cardin.mp3', 1.0);
+    void this.playOneShot('real_card_set.wav', 1.0);
   }
 
-  /** Real TV card eject / de-transform sound */
+  /** Real CSM card eject / de-transform sound */
   public playCardEject() {
     this.stopStandbyLoop();
     this.stopActiveSequence();
-    void this.playOneShot('effect_cancel.mp3', 0.85);
+    void this.playOneShot('real_card_eject.wav', 0.9);
   }
 
   // ==================== REAL TV STANDBY LOOP (ring.mp3) ====================

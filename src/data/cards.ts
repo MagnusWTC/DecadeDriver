@@ -1,6 +1,6 @@
 import { RiderCard } from '../types/rider';
 
-// Complete official TV-Prop / CSM Rider Card Catalog (294 verified cards — 100% equipped with Rider/Action name MP3 voices!)
+// Complete official TV-Prop / CSM Rider Card Catalog (294 cards — 100% REAL ORIGINAL AUDIO ONLY, ZERO AI TTS!)
 export const RIDER_CARDS: RiderCard[] = [
   {
     "id": "kamenride_decade_png",
@@ -22,13 +22,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_decade_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_decade.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_decade.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 帝骑 (DECADE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 帝骑 (DECADE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_decade_violent_emotion_png",
@@ -50,13 +48,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_decade_violent_emotion_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_decade.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_decade.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 帝骑 (DECADE RIDER CARD (VIOLENT EMOTION)) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 帝骑 (DECADE RIDER CARD (VIOLENT EMOTION)) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "decade_complete_card_png",
@@ -80,8 +76,8 @@ export const RIDER_CARDS: RiderCard[] = [
     "audioClips": [
       "final-kamen-ride-decade.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL KAMEN RIDE · 帝骑·神主牌 (DECADE COMPLETE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL KAMEN RIDE · 帝骑·神主牌 (DECADE COMPLETE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_decade_complete_form_png",
@@ -105,8 +101,8 @@ export const RIDER_CARDS: RiderCard[] = [
     "audioClips": [
       "final-kamen-ride-decade.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 帝骑·神主牌 (DECADE COMPLETE FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 帝骑·神主牌 (DECADE COMPLETE FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "decade_complete_21_card_png",
@@ -128,10 +124,10 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/decade_complete_21_card_png.webp",
     "audioClips": [
-      "final-kamen-ride-decade.mp3"
+      "real_fkr_complete21.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL KAMEN RIDE · 帝骑·神主牌21 (DECADE COMPLETE 21) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL KAMEN RIDE · 帝骑·神主牌21 (DECADE COMPLETE 21) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_kuuga_png",
@@ -153,13 +149,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_kuuga_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_kuga.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_kuuga.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 空我 (KUUGA) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 空我 (KUUGA) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_agito_png",
@@ -181,13 +175,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_agito_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_agito.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_agito.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 亚极陀 (AGITO) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 亚极陀 (AGITO) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_ryuki_png",
@@ -209,13 +201,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_ryuki_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_ruki.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_ryuki.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 龙骑 (RYUKI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 龙骑 (RYUKI) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_faiz_png",
@@ -237,13 +227,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_faiz_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_555.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_faiz.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士555 (FAIZ) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士555 (FAIZ) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_blade_png",
@@ -265,13 +253,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_blade_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_blade.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_blade.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 剑 (BLADE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 剑 (BLADE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_hibiki_png",
@@ -293,13 +279,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_hibiki_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_hibiki.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_hibiki.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 响鬼 (HIBIKI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 响鬼 (HIBIKI) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_kabuto_png",
@@ -321,13 +305,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_kabuto_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_kabuto.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_kabuto.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 甲斗 (KABUTO) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 甲斗 (KABUTO) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_den-o_png",
@@ -349,13 +331,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_den-o_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_denoh.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_deno.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 电王 (DEN-O) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 电王 (DEN-O) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_nega_den-o_png",
@@ -377,13 +357,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_nega_den-o_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_denoh.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_deno.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 电王 (NEGA DEN-O) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 电王 (NEGA DEN-O) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_kiva_png",
@@ -405,13 +383,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_kiva_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_kiva.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_kiva.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 月骑 (KIVA) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 月骑 (KIVA) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_w_png",
@@ -433,13 +409,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_w_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_riderw.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_w.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士W (W) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士W (W) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_ooo_png",
@@ -461,13 +435,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_ooo_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_ooo.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_ooo.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 欧兹 (OOO) (OOO) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 欧兹 (OOO) (OOO) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_fourze_png",
@@ -489,13 +461,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_fourze_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_fourze.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_fourze.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 卌骑 (Fourze) (FOURZE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 卌骑 (Fourze) (FOURZE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_wizard_png",
@@ -517,13 +487,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_wizard_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_wizard.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_wizard.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 巫骑 (Wizard) (WIZARD) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 巫骑 (Wizard) (WIZARD) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_gaim_png",
@@ -531,7 +499,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "KAMEN_RIDE",
     "era": "HEISEI_P2",
     "nameEn": "GAIM",
-    "nameJp": "ガイム",
+    "nameJp": "鎧武",
     "nameCn": "铠武",
     "subtitle": "KAMEN RIDE",
     "crest": "DECADE",
@@ -540,18 +508,16 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#f97316",
     "voicePrefix": "KAMEN RIDE",
     "voiceName": "GAIM",
-    "voiceJp": "ガイム",
+    "voiceJp": "鎧武",
     "barcode": "011011000000110110",
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_gaim_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_gaim.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_gaim.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 铠武 (GAIM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 铠武 (GAIM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_drive_png",
@@ -573,13 +539,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_drive_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_drive.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_drive.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 驰骑 (Drive) (DRIVE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 驰骑 (Drive) (DRIVE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_ghost_png",
@@ -601,13 +565,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_ghost_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_ghost.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_ghost.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 灵骑 (Ghost) (GHOST) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 灵骑 (Ghost) (GHOST) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_ex-aid_png",
@@ -629,13 +591,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_ex-aid_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_ex_aid.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_exaid.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 艾克赛德 (EX-AID) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 艾克赛德 (EX-AID) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_build_png",
@@ -657,13 +617,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_build_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_build.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_build.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 创骑 (Build) (BUILD) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 创骑 (Build) (BUILD) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_zi-o_png",
@@ -685,13 +643,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_zi-o_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_zi_o.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_zio.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 时王 (Zi-O) (ZI-O) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 时王 (Zi-O) (ZI-O) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_grandzi-o_png",
@@ -713,13 +669,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_grandzi-o_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_grandzi_o.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_fkr_zio.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 崇皇时王 (GRANDZI-O) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 崇皇时王 (GRANDZI-O) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_zero-one_png",
@@ -741,13 +695,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_zero-one_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_zero_one.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_zeroone.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 零一 (Zero-One) (ZERO-ONE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 零一 (Zero-One) (ZERO-ONE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_zero-two_png",
@@ -769,13 +721,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_zero-two_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_zero_two.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_zerotwo.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 零二 (Zero-Two) (ZERO-TWO) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 零二 (Zero-Two) (ZERO-TWO) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "reiwa_saber",
@@ -797,13 +747,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/reiwa_saber.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_saber.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_saber.wav"
     ],
-    "needsSpeechName": false,
-    "description": "令和第2作假面骑士圣刃——炎之圣剑烈火，故事的结局由我来决定！"
+    "hasOriginalVoice": true,
+    "description": "令和第2作假面骑士圣刃——收录 100% 真实原版圣刃变身唱名与烈火拔刀音效！"
   },
   {
     "id": "reiwa_revi",
@@ -825,13 +773,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/reiwa_revi.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_revice.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_revi.wav"
     ],
-    "needsSpeechName": false,
-    "description": "令和第3作假面骑士利维斯——与恶魔维斯并肩作战，一口气上吧！"
+    "hasOriginalVoice": true,
+    "description": "令和第3作假面骑士利维斯——收录 100% 真实原版利维斯变身音效！"
   },
   {
     "id": "reiwa_geats",
@@ -853,13 +799,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/reiwa_geats.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_geats.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_geats.wav"
     ],
-    "needsSpeechName": false,
-    "description": "令和第4作假面骑士极狐——马格南推进器形态，接下来就是高光时刻！"
+    "hasOriginalVoice": true,
+    "description": "令和第4作假面骑士极狐——收录 100% 真实原版极狐马格南推进器变身音效！"
   },
   {
     "id": "reiwa_gotchard",
@@ -881,13 +825,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/reiwa_gotchard.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_gotchard.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_gotchard.wav"
     ],
-    "needsSpeechName": false,
-    "description": "令和第5作假面骑士歌查德——蒸汽蝗虫炼金卡牌，抓住属于自己的Gotcha！"
+    "hasOriginalVoice": true,
+    "description": "令和第5作假面骑士歌查德——收录 100% 真实原版歌查德蒸汽蝗虫变身音效！"
   },
   {
     "id": "reiwa_legend",
@@ -909,13 +851,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/reiwa_legend.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_legend.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_legend.wav"
     ],
-    "needsSpeechName": false,
-    "description": "继承帝骑之力的华丽黄金战士——假面骑士雷杰德（内含原版 Legend 唱名音）！"
+    "hasOriginalVoice": true,
+    "description": "继承帝骑之力的华丽黄金战士——收录 100% 真实原版雷杰德变身音效！"
   },
   {
     "id": "reiwa_gavv",
@@ -937,13 +877,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/reiwa_gavv.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_gavv.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_gavv.wav"
     ],
-    "needsSpeechName": false,
-    "description": "令和第6作假面骑士加布——弹弹软糖饱藏，甜美而坚定的异界守护者！"
+    "hasOriginalVoice": true,
+    "description": "令和第6作假面骑士加布——收录 100% 真实原版加布弹弹软糖变身音效！"
   },
   {
     "id": "reiwa_zeztz",
@@ -965,13 +903,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/reiwa_zeztz.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_zeztz.mp3",
-      "zeztz_driver.wav"
+      "real_prefix_kamenride.wav",
+      "real_kr_zeztz.wav"
     ],
-    "needsSpeechName": false,
-    "description": "令和最新假面骑士 Zeztz（2025-2026）——收录官方卡面与原版 Zeztz Driver 变身音效！"
+    "hasOriginalVoice": true,
+    "description": "令和最新假面骑士 Zeztz（2025-2026）——收录官方卡面与 100% 真实原版 Zeztz 变身唱名音效！"
   },
   {
     "id": "kamenride_1_png",
@@ -993,13 +929,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_1_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_1go.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士1号 (1) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士1号 (1) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_2_png",
@@ -1021,13 +956,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_2_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_2go.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士2号 (2) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士2号 (2) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_v3_png",
@@ -1035,7 +969,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "KAMEN_RIDE",
     "era": "SHOWA",
     "nameEn": "V3",
-    "nameJp": "ブイスリー",
+    "nameJp": "V3",
     "nameCn": "假面骑士V3",
     "subtitle": "KAMEN RIDE",
     "crest": "DECADE",
@@ -1044,18 +978,17 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#22c55e",
     "voicePrefix": "KAMEN RIDE",
     "voiceName": "V3",
-    "voiceJp": "ブイスリー",
+    "voiceJp": "V3",
     "barcode": "100011110000101000",
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_v3_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_v3.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士V3 (V3) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士V3 (V3) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_riderman_png",
@@ -1077,13 +1010,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_riderman_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_riderman.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 骑士人 (RIDERMAN) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 骑士人 (RIDERMAN) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_amazon_png",
@@ -1105,13 +1037,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_amazon_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_amazon.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 亚马逊 (AMAZON) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 亚马逊 (AMAZON) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_x_png",
@@ -1119,7 +1050,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "KAMEN_RIDE",
     "era": "SHOWA",
     "nameEn": "X",
-    "nameJp": "エックス",
+    "nameJp": "Xライダー",
     "nameCn": "假面骑士X",
     "subtitle": "KAMEN RIDE",
     "crest": "DECADE",
@@ -1128,18 +1059,17 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#cbd5e1",
     "voicePrefix": "KAMEN RIDE",
     "voiceName": "X",
-    "voiceJp": "エックス",
+    "voiceJp": "Xライダー",
     "barcode": "010010101011110110",
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_x_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_xrider.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士X (X) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士X (X) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_stronger_png",
@@ -1161,13 +1091,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_stronger_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_stronger.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 强人 (STRONGER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 强人 (STRONGER) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_stronger_charge_up_png",
@@ -1189,13 +1118,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_stronger_charge_up_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_stronger.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 强人 (STRONGER CHARGE UP) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 强人 (STRONGER CHARGE UP) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_sky_rider_png",
@@ -1217,13 +1145,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_sky_rider_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_skyrider.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 天空骑士 (SKY RIDER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 天空骑士 (SKY RIDER) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_super_1_png",
@@ -1231,7 +1158,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "KAMEN_RIDE",
     "era": "SHOWA",
     "nameEn": "SUPER 1",
-    "nameJp": "スーパーワン",
+    "nameJp": "スーパー1",
     "nameCn": "Super-1",
     "subtitle": "KAMEN RIDE",
     "crest": "DECADE",
@@ -1240,18 +1167,17 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#e2e8f0",
     "voicePrefix": "KAMEN RIDE",
     "voiceName": "SUPER 1",
-    "voiceJp": "スーパーワン",
+    "voiceJp": "スーパー1",
     "barcode": "110010111001111000",
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_super_1_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_superone.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · Super-1 (SUPER 1) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · Super-1 (SUPER 1) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_black_png",
@@ -1273,13 +1199,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_black_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_black.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士Black (BLACK) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士Black (BLACK) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_zx_png",
@@ -1287,7 +1212,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "KAMEN_RIDE",
     "era": "SHOWA",
     "nameEn": "ZX",
-    "nameJp": "ゼクロス",
+    "nameJp": "ZX",
     "nameCn": "假面骑士ZX",
     "subtitle": "KAMEN RIDE",
     "crest": "DECADE",
@@ -1296,18 +1221,17 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#ef4444",
     "voicePrefix": "KAMEN RIDE",
     "voiceName": "ZX",
-    "voiceJp": "ゼクロス",
+    "voiceJp": "ZX",
     "barcode": "010011110000100010",
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_zx_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_zx.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士ZX (ZX) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士ZX (ZX) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_black_rx_png",
@@ -1315,7 +1239,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "KAMEN_RIDE",
     "era": "SHOWA",
     "nameEn": "BLACK RX",
-    "nameJp": "ブラックアールエックス",
+    "nameJp": "ブラックRX",
     "nameCn": "假面骑士Black RX",
     "subtitle": "KAMEN RIDE",
     "crest": "DECADE",
@@ -1324,18 +1248,17 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#10b981",
     "voicePrefix": "KAMEN RIDE",
     "voiceName": "BLACK RX",
-    "voiceJp": "ブラックアールエックス",
+    "voiceJp": "ブラックRX",
     "barcode": "011101011000100101",
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_black_rx_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_rx.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士Black RX (BLACK RX) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士Black RX (BLACK RX) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_shin_png",
@@ -1357,13 +1280,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_shin_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_sin.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士真 (SHIN) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士真 (SHIN) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_zo_png",
@@ -1371,7 +1293,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "KAMEN_RIDE",
     "era": "SHOWA",
     "nameEn": "ZO",
-    "nameJp": "ゼットオー",
+    "nameJp": "ZO",
     "nameCn": "假面骑士ZO",
     "subtitle": "KAMEN RIDE",
     "crest": "DECADE",
@@ -1380,18 +1302,17 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#34d399",
     "voicePrefix": "KAMEN RIDE",
     "voiceName": "ZO",
-    "voiceJp": "ゼットオー",
+    "voiceJp": "ZO",
     "barcode": "100101111001000011",
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_zo_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_zo.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士ZO (ZO) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士ZO (ZO) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_j_png",
@@ -1413,13 +1334,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_j_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_riderj.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士J (J) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士J (J) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_diend_png",
@@ -1441,13 +1361,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_diend_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_diend.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_diend.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 终骑 (Diend) (DIEND) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 终骑 (Diend) (DIEND) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_diend_chinomakako_diend_formation_png",
@@ -1469,13 +1387,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_diend_chinomakako_diend_formation_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_diend.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_diend.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 终骑 (Diend) (DIEND (CHINOMAKAKO DIEND FORMATION)) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 终骑 (Diend) (DIEND (CHINOMAKAKO DIEND FORMATION)) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_diend_power-up_png",
@@ -1497,13 +1413,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_diend_power-up_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_diend.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_diend.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 终骑 (Diend) (DIEND (POWER-UP)) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 终骑 (Diend) (DIEND (POWER-UP)) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "diend_complete_card_png",
@@ -1525,10 +1439,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/diend_complete_card_png.webp",
     "audioClips": [
-      "final-kamen-ride-decade.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_diend.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL KAMEN RIDE · 终骑 (Diend) (DIEND COMPLETE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL KAMEN RIDE · 终骑 (Diend) (DIEND COMPLETE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_diend_complete_form_png",
@@ -1550,13 +1465,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_diend_complete_form_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_diend.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_diend.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 终骑 (Diend) (DIEND COMPLETE FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 终骑 (Diend) (DIEND COMPLETE FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_skull_black_background_png",
@@ -1578,13 +1491,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_skull_black_background_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_scull.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士Skull (SKULL RIDER CARD (BLACK BACKGROUND)) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士Skull (SKULL RIDER CARD (BLACK BACKGROUND)) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_skull_white_background_png",
@@ -1606,13 +1518,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_skull_white_background_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_scull.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士Skull (SKULL RIDER CARD (WHITE BACKGROUND)) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士Skull (SKULL RIDER CARD (WHITE BACKGROUND)) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_yuuki_skull_form_png",
@@ -1634,13 +1545,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_yuuki_skull_form_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_scull.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士Skull (YUUKI SKULL FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士Skull (YUUKI SKULL FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_orga_png",
@@ -1662,13 +1572,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_orga_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_ohga.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 奥加 (Orga) (ORGA) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 奥加 (Orga) (ORGA) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_ryuga_png",
@@ -1690,13 +1599,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_ryuga_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_ryuga.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 龙牙 (RYUGA) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 龙牙 (RYUGA) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_g4_png",
@@ -1704,7 +1612,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "G4",
-    "nameJp": "ジーフォー",
+    "nameJp": "G4",
     "nameCn": "假面骑士G4",
     "subtitle": "KAMEN RIDE",
     "crest": "DECADE",
@@ -1713,18 +1621,17 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#64748b",
     "voicePrefix": "KAMEN RIDE",
     "voiceName": "G4",
-    "voiceJp": "ジーフォー",
+    "voiceJp": "G4",
     "barcode": "100011000001010111",
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_g4_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_g4.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士G4 (G4) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士G4 (G4) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_glaive_png",
@@ -1746,13 +1653,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_glaive_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_glive.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士Glaive (GLAIVE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士Glaive (GLAIVE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_arc_png",
@@ -1774,13 +1680,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_arc_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_arch.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士Arc (ARC) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士Arc (ARC) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_caucasus_png",
@@ -1802,13 +1707,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_caucasus_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_caucasus.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士高加索 (CAUCASUS) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士高加索 (CAUCASUS) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_gaoh_png",
@@ -1830,13 +1734,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_gaoh_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_gaoh.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 牙王 (Gaoh) (GAOH) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 牙王 (Gaoh) (GAOH) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_kabuki_png",
@@ -1858,717 +1761,16 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_kabuki_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_kabuki.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士歌舞鬼 (KABUKI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_kiva-la_png",
-    "code": "KR-055",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "KIVA-LA",
-    "nameJp": "キバーラ",
-    "nameCn": "月骑拉",
-    "subtitle": "KAMEN RIDE",
-    "crest": "KIVA",
-    "primaryColor": "#f472b6",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#f472b6",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "KIVA-LA",
-    "voiceJp": "キバーラ",
-    "barcode": "111010001011001101",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_kiva-la_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_kiva_la.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 月骑拉 (KIVA-LA) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_dark_kabuto_png",
-    "code": "KR-056",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "DARK KABUTO",
-    "nameJp": "ダークカブト",
-    "nameCn": "黑暗甲斗",
-    "subtitle": "KAMEN RIDE",
-    "crest": "KABUTO",
-    "primaryColor": "#dc2626",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#dc2626",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "DARK KABUTO",
-    "voiceJp": "ダークカブト",
-    "barcode": "101010010111000000",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_dark_kabuto_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_dark_kabuto.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 黑暗甲斗 (DARK KABUTO) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_dark_kiva_png",
-    "code": "KR-056",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "DARK KIVA",
-    "nameJp": "ダークキバ",
-    "nameCn": "黑暗月骑",
-    "subtitle": "KAMEN RIDE",
-    "crest": "KIVA",
-    "primaryColor": "#991b1b",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#991b1b",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "DARK KIVA",
-    "voiceJp": "ダークキバ",
-    "barcode": "010100110011111011",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_dark_kiva_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_dark_kiva.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 黑暗月骑 (DARK KIVA) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_kaixa_png",
-    "code": "KR-056",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "KAIXA",
-    "nameJp": "カイザ",
-    "nameCn": "凯撒 (913)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "FAIZ",
-    "primaryColor": "#facc15",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#facc15",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "KAIXA",
-    "voiceJp": "カイザ",
-    "barcode": "011001101101100001",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_kaixa_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_kaixa.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 凯撒 (913) (KAIXA) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_knight_png",
-    "code": "KR-056",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "KNIGHT",
-    "nameJp": "ナイト",
-    "nameCn": "夜骑",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#3b82f6",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#3b82f6",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "KNIGHT",
-    "voiceJp": "ナイト",
-    "barcode": "111100100010101101",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_knight_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_knight.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 夜骑 (KNIGHT) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_shadowmoon_png",
-    "code": "KR-056",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "SHADOWMOON",
-    "nameJp": "シャドームーン",
-    "nameCn": "影月 (Shadow Moon)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#94a3b8",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#94a3b8",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "SHADOWMOON",
-    "voiceJp": "シャドームーン",
-    "barcode": "111101001000010010",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_shadowmoon_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_shadowmoon.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 影月 (Shadow Moon) (SHADOWMOON) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_chalice_png",
-    "code": "KR-057",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "CHALICE",
-    "nameJp": "カリス",
-    "nameCn": "卡利斯",
-    "subtitle": "KAMEN RIDE",
-    "crest": "BLADE",
-    "primaryColor": "#dc2626",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#dc2626",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "CHALICE",
-    "voiceJp": "カリス",
-    "barcode": "100100001000110111",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_chalice_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_chalice.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 卡利斯 (CHALICE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_delta_png",
-    "code": "KR-057",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "DELTA",
-    "nameJp": "デルタ",
-    "nameCn": "德尔塔 (333)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "FAIZ",
-    "primaryColor": "#e2e8f0",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#e2e8f0",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "DELTA",
-    "voiceJp": "デルタ",
-    "barcode": "001110110101101010",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_delta_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_delta.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 德尔塔 (333) (DELTA) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_g_den-o_png",
-    "code": "KR-057",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "G DEN-O",
-    "nameJp": "ジーデンオウ",
-    "nameCn": "G电王",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DENO",
-    "primaryColor": "#38bdf8",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#38bdf8",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "G DEN-O",
-    "voiceJp": "ジーデンオウ",
-    "barcode": "100000011001010111",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_g_den-o_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_g_den_o.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · G电王 (G DEN-O) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_garren_png",
-    "code": "KR-057",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "GARREN",
-    "nameJp": "ギャレン",
-    "nameCn": "格连",
-    "subtitle": "KAMEN RIDE",
-    "crest": "BLADE",
-    "primaryColor": "#ef4444",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#ef4444",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "GARREN",
-    "voiceJp": "ギャレン",
-    "barcode": "101010100100011010",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_garren_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_garren.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 格连 (GARREN) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_new_den-o_png",
-    "code": "KR-057",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "NEW DEN-O",
-    "nameJp": "ニューデンオウ",
-    "nameCn": "新电王",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DENO",
-    "primaryColor": "#3b82f6",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#3b82f6",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "NEW DEN-O",
-    "voiceJp": "ニューデンオウ",
-    "barcode": "001111010101111010",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_new_den-o_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_new_den_o.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 新电王 (NEW DEN-O) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_psyga_png",
-    "code": "KR-057",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "PSYGA",
-    "nameJp": "サイガ",
-    "nameCn": "天帝 (315)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#38bdf8",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#38bdf8",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "PSYGA",
-    "voiceJp": "サイガ",
-    "barcode": "011111011010110101",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_psyga_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_psyga.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 天帝 (315) (PSYGA) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_wild_chalice_png",
-    "code": "KR-057",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "WILD CHALICE",
-    "nameJp": "ワイルドカリス",
-    "nameCn": "狂野卡利斯",
-    "subtitle": "KAMEN RIDE",
-    "crest": "BLADE",
-    "primaryColor": "#dc2626",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#dc2626",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "WILD CHALICE",
-    "voiceJp": "ワイルドカリス",
-    "barcode": "010001011100111110",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_wild_chalice_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_wild_chalice.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 狂野卡利斯 (WILD CHALICE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_gatack_png",
-    "code": "KR-058",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "GATACK",
-    "nameJp": "ガタック",
-    "nameCn": "钢斗",
-    "subtitle": "KAMEN RIDE",
-    "crest": "KABUTO",
-    "primaryColor": "#2563eb",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#2563eb",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "GATACK",
-    "voiceJp": "ガタック",
-    "barcode": "111010011011101011",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_gatack_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_gatack.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 钢斗 (GATACK) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_ixa_burst_mode_png",
-    "code": "KR-058",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "IXA (BURST MODE)",
-    "nameJp": "イクサ",
-    "nameCn": "伊克萨 (IXA)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#f8fafc",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#f8fafc",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "IXA (BURST MODE)",
-    "voiceJp": "イクサ",
-    "barcode": "010010101000001111",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_ixa_burst_mode_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_ixa.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 伊克萨 (IXA) (IXA (BURST MODE)) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_ixa_save_mode_png",
-    "code": "KR-058",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "IXA (SAVE MODE)",
-    "nameJp": "イクサ",
-    "nameCn": "伊克萨 (IXA)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#f8fafc",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#f8fafc",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "IXA (SAVE MODE)",
-    "voiceJp": "イクサ",
-    "barcode": "111011001011001010",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_ixa_save_mode_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_ixa.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 伊克萨 (IXA) (IXA (SAVE MODE)) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_leangle_png",
-    "code": "KR-058",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "LEANGLE",
-    "nameJp": "レンゲル",
-    "nameCn": "权杖",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#a855f7",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#a855f7",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "LEANGLE",
-    "voiceJp": "レンゲル",
-    "barcode": "001011110010110101",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_leangle_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_leangle.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 权杖 (LEANGLE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_rising_ixa_png",
-    "code": "KR-058",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "RISING IXA",
-    "nameJp": "イクサ",
-    "nameCn": "伊克萨 (IXA)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#f8fafc",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#f8fafc",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "RISING IXA",
-    "voiceJp": "イクサ",
-    "barcode": "111100111111110100",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_rising_ixa_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_ixa.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 伊克萨 (IXA) (RISING IXA) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_zeronos_png",
-    "code": "KR-058",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "ZERONOS",
-    "nameJp": "ゼロノス",
-    "nameCn": "零诺斯",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#22c55e",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#22c55e",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "ZERONOS",
-    "voiceJp": "ゼロノス",
-    "barcode": "001110000000010111",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_zeronos_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_zeronos.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 零诺斯 (ZERONOS) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_zeronos_zero_form_png",
-    "code": "KR-058",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "ZERONOS ZERO FORM",
-    "nameJp": "ゼロノス",
-    "nameCn": "零诺斯",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#22c55e",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#22c55e",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "ZERONOS ZERO FORM",
-    "voiceJp": "ゼロノス",
-    "barcode": "010111111101110000",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_zeronos_zero_form_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_zeronos.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 零诺斯 (ZERONOS ZERO FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_accel_png",
-    "code": "KR-059",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "ACCEL",
-    "nameJp": "アクセル",
-    "nameCn": "警骑 (Accel)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DOUBLE",
-    "primaryColor": "#ef4444",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#ef4444",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "ACCEL",
-    "voiceJp": "アクセル",
-    "barcode": "011001001111100010",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_accel_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_accel.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 警骑 (Accel) (ACCEL) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_baron_png",
-    "code": "KR-059",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "BARON",
-    "nameJp": "バロン",
-    "nameCn": "巴隆 (Baron)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#ef4444",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#ef4444",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "BARON",
-    "voiceJp": "バロン",
-    "barcode": "011011101011010110",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_baron_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_baron.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 巴隆 (Baron) (BARON) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_beast_png",
-    "code": "KR-059",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "BEAST",
-    "nameJp": "ビースト",
-    "nameCn": "兽爷 (Beast)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#facc15",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#facc15",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "BEAST",
-    "voiceJp": "ビースト",
-    "barcode": "111110000011000100",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_beast_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_beast.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 兽爷 (Beast) (BEAST) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_birth_png",
-    "code": "KR-059",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "BIRTH",
-    "nameJp": "バース",
-    "nameCn": "假面骑士Birth",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#cbd5e1",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#cbd5e1",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "BIRTH",
-    "voiceJp": "バース",
-    "barcode": "100100001110100110",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_birth_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_birth.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士Birth (BIRTH) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_brave_png",
-    "code": "KR-059",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "BRAVE",
-    "nameJp": "ブレイブ",
-    "nameCn": "飞彩 Brave",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#38bdf8",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#38bdf8",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "BRAVE",
-    "voiceJp": "ブレイブ",
-    "barcode": "001100111011111111",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_brave_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_brave.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 飞彩 Brave (BRAVE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士歌舞鬼 (KABUKI) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_cross-z_png",
-    "code": "KR-059",
+    "code": "KR-054",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "CROSS-Z",
@@ -2586,101 +1788,15 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_cross-z_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_cross_z.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_crossz.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 龙我 Cross-Z (CROSS-Z) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_geiz_png",
-    "code": "KR-059",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "GEIZ",
-    "nameJp": "ゲイツ",
-    "nameCn": "盖茨 (Geiz)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "ZIO",
-    "primaryColor": "#ef4444",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#ef4444",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "GEIZ",
-    "voiceJp": "ゲイツ",
-    "barcode": "100100000101111011",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_geiz_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_geiz.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 盖茨 (Geiz) (GEIZ) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_meteor_png",
-    "code": "KR-059",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "METEOR",
-    "nameJp": "メテオ",
-    "nameCn": "流星 (Meteor)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#38bdf8",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#38bdf8",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "METEOR",
-    "voiceJp": "メテオ",
-    "barcode": "001001011001111010",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_meteor_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_meteor.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 流星 (Meteor) (METEOR) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_ouja_png",
-    "code": "KR-059",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "OUJA",
-    "nameJp": "オウジャ",
-    "nameCn": "王蛇 (Ouja)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#7c3aed",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#7c3aed",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "OUJA",
-    "voiceJp": "オウジャ",
-    "barcode": "110011101000110100",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_ouja_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_ouja.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 王蛇 (Ouja) (OUJA) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 龙我 Cross-Z (CROSS-Z) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_specter_png",
-    "code": "KR-059",
+    "code": "KR-054",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "SPECTER",
@@ -2698,17 +1814,769 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_specter_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_specter.mp3",
+      "real_prefix_kamenride.wav",
+      "real_kr_specter.wav"
+    ],
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 诚哥 Specter (SPECTER) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
+  },
+  {
+    "id": "kamenride_mach_png",
+    "code": "KR-055",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "MACH",
+    "nameJp": "マッハ",
+    "nameCn": "马赫 (Mach)",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#f8fafc",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#f8fafc",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "MACH",
+    "voiceJp": "マッハ",
+    "barcode": "110110010110100110",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_mach_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "real_kr_mach.wav"
+    ],
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 马赫 (Mach) (MACH) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
+  },
+  {
+    "id": "kamenride_geiz_png",
+    "code": "KR-055",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "GEIZ",
+    "nameJp": "ゲイツ",
+    "nameCn": "盖茨 (Geiz)",
+    "subtitle": "KAMEN RIDE",
+    "crest": "ZIO",
+    "primaryColor": "#ef4444",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ef4444",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "GEIZ",
+    "voiceJp": "ゲイツ",
+    "barcode": "100100000101111011",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_geiz_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "real_kr_geiz.wav"
+    ],
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 盖茨 (Geiz) (GEIZ) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
+  },
+  {
+    "id": "kamenride_kiva-la_png",
+    "code": "KR-095",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "KIVA-LA",
+    "nameJp": "キバーラ",
+    "nameCn": "月骑拉",
+    "subtitle": "KAMEN RIDE",
+    "crest": "KIVA",
+    "primaryColor": "#f472b6",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#f472b6",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "KIVA-LA",
+    "voiceJp": "キバーラ",
+    "barcode": "111010001011001101",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_kiva-la_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 诚哥 Specter (SPECTER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 月骑拉 (KIVA-LA) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_dark_kabuto_png",
+    "code": "KR-096",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "DARK KABUTO",
+    "nameJp": "ダークカブト",
+    "nameCn": "黑暗甲斗",
+    "subtitle": "KAMEN RIDE",
+    "crest": "KABUTO",
+    "primaryColor": "#dc2626",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#dc2626",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "DARK KABUTO",
+    "voiceJp": "ダークカブト",
+    "barcode": "101010010111000000",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_dark_kabuto_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 黑暗甲斗 (DARK KABUTO) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_dark_kiva_png",
+    "code": "KR-096",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "DARK KIVA",
+    "nameJp": "ダークキバ",
+    "nameCn": "黑暗月骑",
+    "subtitle": "KAMEN RIDE",
+    "crest": "KIVA",
+    "primaryColor": "#991b1b",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#991b1b",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "DARK KIVA",
+    "voiceJp": "ダークキバ",
+    "barcode": "010100110011111011",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_dark_kiva_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 黑暗月骑 (DARK KIVA) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_kaixa_png",
+    "code": "KR-096",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "KAIXA",
+    "nameJp": "カイザ",
+    "nameCn": "凯撒 (913)",
+    "subtitle": "KAMEN RIDE",
+    "crest": "FAIZ",
+    "primaryColor": "#facc15",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#facc15",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "KAIXA",
+    "voiceJp": "カイザ",
+    "barcode": "011001101101100001",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_kaixa_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 凯撒 (913) (KAIXA) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_knight_png",
+    "code": "KR-096",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "KNIGHT",
+    "nameJp": "ナイト",
+    "nameCn": "夜骑",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#3b82f6",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#3b82f6",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "KNIGHT",
+    "voiceJp": "ナイト",
+    "barcode": "111100100010101101",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_knight_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 夜骑 (KNIGHT) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_shadowmoon_png",
+    "code": "KR-096",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "SHADOWMOON",
+    "nameJp": "シャドームーン",
+    "nameCn": "影月 (Shadow Moon)",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#94a3b8",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#94a3b8",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "SHADOWMOON",
+    "voiceJp": "シャドームーン",
+    "barcode": "111101001000010010",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_shadowmoon_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 影月 (Shadow Moon) (SHADOWMOON) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_chalice_png",
+    "code": "KR-097",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "CHALICE",
+    "nameJp": "カリス",
+    "nameCn": "卡利斯",
+    "subtitle": "KAMEN RIDE",
+    "crest": "BLADE",
+    "primaryColor": "#dc2626",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#dc2626",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "CHALICE",
+    "voiceJp": "カリス",
+    "barcode": "100100001000110111",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_chalice_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 卡利斯 (CHALICE) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_delta_png",
+    "code": "KR-097",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "DELTA",
+    "nameJp": "デルタ",
+    "nameCn": "德尔塔 (333)",
+    "subtitle": "KAMEN RIDE",
+    "crest": "FAIZ",
+    "primaryColor": "#e2e8f0",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#e2e8f0",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "DELTA",
+    "voiceJp": "デルタ",
+    "barcode": "001110110101101010",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_delta_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 德尔塔 (333) (DELTA) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_g_den-o_png",
+    "code": "KR-097",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "G DEN-O",
+    "nameJp": "ジーデンオウ",
+    "nameCn": "G电王",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DENO",
+    "primaryColor": "#38bdf8",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#38bdf8",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "G DEN-O",
+    "voiceJp": "ジーデンオウ",
+    "barcode": "100000011001010111",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_g_den-o_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · G电王 (G DEN-O) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_garren_png",
+    "code": "KR-097",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "GARREN",
+    "nameJp": "ギャレン",
+    "nameCn": "格连",
+    "subtitle": "KAMEN RIDE",
+    "crest": "BLADE",
+    "primaryColor": "#ef4444",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ef4444",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "GARREN",
+    "voiceJp": "ギャレン",
+    "barcode": "101010100100011010",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_garren_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 格连 (GARREN) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_new_den-o_png",
+    "code": "KR-097",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "NEW DEN-O",
+    "nameJp": "ニューデンオウ",
+    "nameCn": "新电王",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DENO",
+    "primaryColor": "#3b82f6",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#3b82f6",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "NEW DEN-O",
+    "voiceJp": "ニューデンオウ",
+    "barcode": "001111010101111010",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_new_den-o_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 新电王 (NEW DEN-O) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_psyga_png",
+    "code": "KR-097",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "PSYGA",
+    "nameJp": "サイガ",
+    "nameCn": "天帝 (315)",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#38bdf8",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#38bdf8",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "PSYGA",
+    "voiceJp": "サイガ",
+    "barcode": "011111011010110101",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_psyga_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 天帝 (315) (PSYGA) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_wild_chalice_png",
+    "code": "KR-097",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "WILD CHALICE",
+    "nameJp": "ワイルドカリス",
+    "nameCn": "狂野卡利斯",
+    "subtitle": "KAMEN RIDE",
+    "crest": "BLADE",
+    "primaryColor": "#dc2626",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#dc2626",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "WILD CHALICE",
+    "voiceJp": "ワイルドカリス",
+    "barcode": "010001011100111110",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_wild_chalice_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 狂野卡利斯 (WILD CHALICE) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_gatack_png",
+    "code": "KR-098",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "GATACK",
+    "nameJp": "ガタック",
+    "nameCn": "钢斗",
+    "subtitle": "KAMEN RIDE",
+    "crest": "KABUTO",
+    "primaryColor": "#2563eb",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#2563eb",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "GATACK",
+    "voiceJp": "ガタック",
+    "barcode": "111010011011101011",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_gatack_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 钢斗 (GATACK) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_ixa_burst_mode_png",
+    "code": "KR-098",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "IXA (BURST MODE)",
+    "nameJp": "イクサ",
+    "nameCn": "伊克萨 (IXA)",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#f8fafc",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#f8fafc",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "IXA (BURST MODE)",
+    "voiceJp": "イクサ",
+    "barcode": "010010101000001111",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_ixa_burst_mode_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 伊克萨 (IXA) (IXA (BURST MODE)) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_ixa_save_mode_png",
+    "code": "KR-098",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "IXA (SAVE MODE)",
+    "nameJp": "イクサ",
+    "nameCn": "伊克萨 (IXA)",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#f8fafc",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#f8fafc",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "IXA (SAVE MODE)",
+    "voiceJp": "イクサ",
+    "barcode": "111011001011001010",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_ixa_save_mode_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 伊克萨 (IXA) (IXA (SAVE MODE)) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_leangle_png",
+    "code": "KR-098",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "LEANGLE",
+    "nameJp": "レンゲル",
+    "nameCn": "权杖",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#a855f7",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#a855f7",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "LEANGLE",
+    "voiceJp": "レンゲル",
+    "barcode": "001011110010110101",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_leangle_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 权杖 (LEANGLE) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_rising_ixa_png",
+    "code": "KR-098",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "RISING IXA",
+    "nameJp": "イクサ",
+    "nameCn": "伊克萨 (IXA)",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#f8fafc",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#f8fafc",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "RISING IXA",
+    "voiceJp": "イクサ",
+    "barcode": "111100111111110100",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_rising_ixa_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 伊克萨 (IXA) (RISING IXA) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_zeronos_png",
+    "code": "KR-098",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "ZERONOS",
+    "nameJp": "ゼロノス",
+    "nameCn": "零诺斯",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#22c55e",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#22c55e",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "ZERONOS",
+    "voiceJp": "ゼロノス",
+    "barcode": "001110000000010111",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_zeronos_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 零诺斯 (ZERONOS) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_zeronos_zero_form_png",
+    "code": "KR-098",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "ZERONOS ZERO FORM",
+    "nameJp": "ゼロノス",
+    "nameCn": "零诺斯",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#22c55e",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#22c55e",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "ZERONOS ZERO FORM",
+    "voiceJp": "ゼロノス",
+    "barcode": "010111111101110000",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_zeronos_zero_form_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 零诺斯 (ZERONOS ZERO FORM) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_accel_png",
+    "code": "KR-099",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "ACCEL",
+    "nameJp": "アクセル",
+    "nameCn": "警骑 (Accel)",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DOUBLE",
+    "primaryColor": "#ef4444",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ef4444",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "ACCEL",
+    "voiceJp": "アクセル",
+    "barcode": "011001001111100010",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_accel_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 警骑 (Accel) (ACCEL) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_baron_png",
+    "code": "KR-099",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "BARON",
+    "nameJp": "バロン",
+    "nameCn": "巴隆 (Baron)",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#ef4444",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ef4444",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "BARON",
+    "voiceJp": "バロン",
+    "barcode": "011011101011010110",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_baron_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 巴隆 (Baron) (BARON) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_beast_png",
+    "code": "KR-099",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "BEAST",
+    "nameJp": "ビースト",
+    "nameCn": "兽爷 (Beast)",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#facc15",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#facc15",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "BEAST",
+    "voiceJp": "ビースト",
+    "barcode": "111110000011000100",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_beast_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 兽爷 (Beast) (BEAST) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_birth_png",
+    "code": "KR-099",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "BIRTH",
+    "nameJp": "バース",
+    "nameCn": "假面骑士Birth",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#cbd5e1",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#cbd5e1",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "BIRTH",
+    "voiceJp": "バース",
+    "barcode": "100100001110100110",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_birth_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 假面骑士Birth (BIRTH) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_brave_png",
+    "code": "KR-099",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "BRAVE",
+    "nameJp": "ブレイブ",
+    "nameCn": "飞彩 Brave",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#38bdf8",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#38bdf8",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "BRAVE",
+    "voiceJp": "ブレイブ",
+    "barcode": "001100111011111111",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_brave_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 飞彩 Brave (BRAVE) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_meteor_png",
+    "code": "KR-099",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "METEOR",
+    "nameJp": "メテオ",
+    "nameCn": "流星 (Meteor)",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#38bdf8",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#38bdf8",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "METEOR",
+    "voiceJp": "メテオ",
+    "barcode": "001001011001111010",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_meteor_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 流星 (Meteor) (METEOR) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_ouja_png",
+    "code": "KR-099",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "OUJA",
+    "nameJp": "オウジャ",
+    "nameCn": "王蛇 (Ouja)",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#7c3aed",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#7c3aed",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "OUJA",
+    "voiceJp": "オウジャ",
+    "barcode": "110011101000110100",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_ouja_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 王蛇 (Ouja) (OUJA) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_another_agito_png",
-    "code": "KR-060",
+    "code": "KR-100",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "ANOTHER AGITO",
@@ -2726,17 +2594,15 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_another_agito_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_another_agito.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 另类亚极陀 (ANOTHER AGITO) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 另类亚极陀 (ANOTHER AGITO) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_drake_png",
-    "code": "KR-060",
+    "code": "KR-100",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "DRAKE",
@@ -2754,21 +2620,19 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_drake_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_drake.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 雷蜓 (Drake) (DRAKE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 雷蜓 (Drake) (DRAKE) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_g3-x_png",
-    "code": "KR-060",
+    "code": "KR-100",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "G3-X",
-    "nameJp": "ジースリーエックス",
+    "nameJp": "G3-X",
     "nameCn": "假面骑士G3-X",
     "subtitle": "KAMEN RIDE",
     "crest": "DECADE",
@@ -2777,22 +2641,20 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#3b82f6",
     "voicePrefix": "KAMEN RIDE",
     "voiceName": "G3-X",
-    "voiceJp": "ジースリーエックス",
+    "voiceJp": "G3-X",
     "barcode": "101100111001101110",
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_g3-x_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_g3_x.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士G3-X (G3-X) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 假面骑士G3-X (G3-X) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_kick_hopper_png",
-    "code": "KR-060",
+    "code": "KR-100",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "KICK HOPPER",
@@ -2810,17 +2672,15 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_kick_hopper_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_kick_hopper.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 踢蝗 (KICK HOPPER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 踢蝗 (KICK HOPPER) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_odin_png",
-    "code": "KR-060",
+    "code": "KR-100",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "ODIN",
@@ -2838,17 +2698,15 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_odin_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_odin.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 奥丁 (Odin) (ODIN) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 奥丁 (Odin) (ODIN) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_punch_hopper_png",
-    "code": "KR-060",
+    "code": "KR-100",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "PUNCH HOPPER",
@@ -2866,17 +2724,15 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_punch_hopper_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_punch_hopper.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 拳蝗 (PUNCH HOPPER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 拳蝗 (PUNCH HOPPER) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_sasword_png",
-    "code": "KR-060",
+    "code": "KR-100",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "SASWORD",
@@ -2894,17 +2750,15 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_sasword_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_sasword.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 剑蝎 (Sasword) (SASWORD) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 剑蝎 (Sasword) (SASWORD) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_thebee_png",
-    "code": "KR-060",
+    "code": "KR-100",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "THEBEE",
@@ -2922,17 +2776,15 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_thebee_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_thebee.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 皇蜂 (TheBee) (THEBEE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 皇蜂 (TheBee) (THEBEE) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_thebee_original_version_png",
-    "code": "KR-060",
+    "code": "KR-100",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "THEBEE RIDER CARD (ORIGINAL VERSION)",
@@ -2950,17 +2802,15 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_thebee_original_version_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_thebee.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 皇蜂 (TheBee) (THEBEE RIDER CARD (ORIGINAL VERSION)) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 皇蜂 (TheBee) (THEBEE RIDER CARD (ORIGINAL VERSION)) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_zolda_png",
-    "code": "KR-060",
+    "code": "KR-100",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "ZOLDA",
@@ -2978,45 +2828,15 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_zolda_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_zolda.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 铁兵 (Zolda) (ZOLDA) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_abyss_png",
-    "code": "KR-061",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "ABYSS",
-    "nameJp": "アビス",
-    "nameCn": "深渊 (Abyss)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#0284c7",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#0284c7",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "ABYSS",
-    "voiceJp": "アビス",
-    "barcode": "010001110110110111",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_abyss_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_abyss.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 深渊 (Abyss) (ABYSS) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 铁兵 (Zolda) (ZOLDA) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_exceed_gills_png",
-    "code": "KR-061",
+    "code": "KR-101",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "EXCEED GILLS",
@@ -3034,21 +2854,19 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_exceed_gills_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_exceed_gills.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 超越基尔斯 (EXCEED GILLS) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 超越基尔斯 (EXCEED GILLS) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_g3_png",
-    "code": "KR-061",
+    "code": "KR-101",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "G3",
-    "nameJp": "ジースリー",
+    "nameJp": "G3",
     "nameCn": "假面骑士G3",
     "subtitle": "KAMEN RIDE",
     "crest": "DECADE",
@@ -3057,26 +2875,24 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#3b82f6",
     "voicePrefix": "KAMEN RIDE",
     "voiceName": "G3",
-    "voiceJp": "ジースリー",
+    "voiceJp": "G3",
     "barcode": "010100010101110110",
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_g3_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_g3.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士G3 (G3) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 假面骑士G3 (G3) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_g3_mild_png",
-    "code": "KR-061",
+    "code": "KR-101",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "G3 MILD",
-    "nameJp": "ジースリーマイルド",
+    "nameJp": "G3-MILD",
     "nameCn": "假面骑士G3-Mild",
     "subtitle": "KAMEN RIDE",
     "crest": "DECADE",
@@ -3085,22 +2901,20 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#60a5fa",
     "voicePrefix": "KAMEN RIDE",
     "voiceName": "G3 MILD",
-    "voiceJp": "ジースリーマイルド",
+    "voiceJp": "G3-MILD",
     "barcode": "101001001001100110",
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_g3_mild_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_g3_mild.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士G3-Mild (G3 MILD) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 假面骑士G3-Mild (G3 MILD) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_gills_png",
-    "code": "KR-061",
+    "code": "KR-101",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "GILLS",
@@ -3118,717 +2932,15 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_gills_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_gills.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 基尔斯 (GILLS) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_ibuki_png",
-    "code": "KR-061",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "IBUKI",
-    "nameJp": "イブキ",
-    "nameCn": "威吹鬼",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#3b82f6",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#3b82f6",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "IBUKI",
-    "voiceJp": "イブキ",
-    "barcode": "001110011110101110",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_ibuki_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_ibuki.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 威吹鬼 (IBUKI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_saga_png",
-    "code": "KR-061",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "SAGA",
-    "nameJp": "サガ",
-    "nameCn": "魔蛇 (Saga)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#cbd5e1",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#cbd5e1",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "SAGA",
-    "voiceJp": "サガ",
-    "barcode": "001110010100101010",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_saga_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_saga.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 魔蛇 (Saga) (SAGA) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_todoroki_png",
-    "code": "KR-061",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "TODOROKI",
-    "nameJp": "トドロキ",
-    "nameCn": "轰鬼",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#16a34a",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#16a34a",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "TODOROKI",
-    "voiceJp": "トドロキ",
-    "barcode": "101011010111000001",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_todoroki_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_todoroki.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 轰鬼 (TODOROKI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_zanki_png",
-    "code": "KR-061",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "ZANKI",
-    "nameJp": "ザンキ",
-    "nameCn": "斩鬼",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#0ea5e9",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#0ea5e9",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "ZANKI",
-    "voiceJp": "ザンキ",
-    "barcode": "101000010111101101",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_zanki_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_zanki.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 斩鬼 (ZANKI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_femme_png",
-    "code": "KR-062",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "FEMME",
-    "nameJp": "ファム",
-    "nameCn": "花梦 (Femme)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#f8fafc",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#f8fafc",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "FEMME",
-    "voiceJp": "ファム",
-    "barcode": "000000001000101000",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_femme_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_femme.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 花梦 (Femme) (FEMME) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_gai_png",
-    "code": "KR-062",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "GAI",
-    "nameJp": "ガイ",
-    "nameCn": "坚甲 (Gai)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#94a3b8",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#94a3b8",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "GAI",
-    "voiceJp": "ガイ",
-    "barcode": "111100110111110111",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_gai_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_gai.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 坚甲 (Gai) (GAI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_hercus_png",
-    "code": "KR-062",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "HERCUS",
-    "nameJp": "ヘラクス",
-    "nameCn": "海格力斯",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#eab308",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#eab308",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "HERCUS",
-    "voiceJp": "ヘラクス",
-    "barcode": "001000001000010000",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_hercus_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_hercus.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 海格力斯 (HERCUS) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_ketaros_png",
-    "code": "KR-062",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "KETAROS",
-    "nameJp": "ケタロス",
-    "nameCn": "铜斗 (Ketaros)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#b45309",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#b45309",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "KETAROS",
-    "voiceJp": "ケタロス",
-    "barcode": "100011000001011011",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_ketaros_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_ketaros.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 铜斗 (Ketaros) (KETAROS) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_lance_png",
-    "code": "KR-062",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "LANCE",
-    "nameJp": "ランス",
-    "nameCn": "假面骑士Lance",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#22c55e",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#22c55e",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "LANCE",
-    "voiceJp": "ランス",
-    "barcode": "111111101101010100",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_lance_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_lance.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士Lance (LANCE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_larc_png",
-    "code": "KR-062",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "LARC",
-    "nameJp": "ラルク",
-    "nameCn": "假面骑士Larc",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#ef4444",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#ef4444",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "LARC",
-    "voiceJp": "ラルク",
-    "barcode": "000110110101101111",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_larc_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_larc.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士Larc (LARC) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_raia_png",
-    "code": "KR-062",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "RAIA",
-    "nameJp": "ライア",
-    "nameCn": "海鳐 (Raia)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#ec4899",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#ec4899",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "RAIA",
-    "voiceJp": "ライア",
-    "barcode": "101110100010111111",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_raia_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_raia.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 海鳐 (Raia) (RAIA) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_tiger_png",
-    "code": "KR-062",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "TIGER",
-    "nameJp": "タイガ",
-    "nameCn": "大牙 (Tiger)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#cbd5e1",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#cbd5e1",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "TIGER",
-    "voiceJp": "タイガ",
-    "barcode": "110101010100101111",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_tiger_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_tiger.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 大牙 (Tiger) (TIGER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_imperer_png",
-    "code": "KR-063",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "IMPERER",
-    "nameJp": "インペラー",
-    "nameCn": "羚皇 (Imperer)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#a16207",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#a16207",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "IMPERER",
-    "voiceJp": "インペラー",
-    "barcode": "000110110100010001",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_imperer_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_imperer.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 羚皇 (Imperer) (IMPERER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_rey_png",
-    "code": "KR-063",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "REY",
-    "nameJp": "レイ",
-    "nameCn": "假面骑士Rey",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#94a3b8",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#94a3b8",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "REY",
-    "voiceJp": "レイ",
-    "barcode": "011001100011110010",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_rey_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_rey.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士Rey (REY) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_scissors_png",
-    "code": "KR-063",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "SCISSORS",
-    "nameJp": "シザース",
-    "nameCn": "利刃 (Scissors)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#d97706",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#d97706",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "SCISSORS",
-    "voiceJp": "シザース",
-    "barcode": "100100000101101000",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_scissors_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_scissors.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 利刃 (Scissors) (SCISSORS) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_verde_png",
-    "code": "KR-063",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "VERDE",
-    "nameJp": "ベルデ",
-    "nameCn": "妖翠 (Verde)",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#22c55e",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#22c55e",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "VERDE",
-    "voiceJp": "ベルデ",
-    "barcode": "000100100011011110",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_verde_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_verde.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 妖翠 (Verde) (VERDE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_yuuki_hijack_form_png",
-    "code": "KR-063",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "YUUKI HIJACK FORM",
-    "nameJp": "ユウキ",
-    "nameCn": "幽汽",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#64748b",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#64748b",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "YUUKI HIJACK FORM",
-    "voiceJp": "ユウキ",
-    "barcode": "101011000000001010",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_yuuki_hijack_form_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_yuuki.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 幽汽 (YUUKI HIJACK FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_alternative_png",
-    "code": "KR-064",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "ALTERNATIVE",
-    "nameJp": "オルタナティブ",
-    "nameCn": "模拟骑士",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#64748b",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#64748b",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "ALTERNATIVE",
-    "voiceJp": "オルタナティブ",
-    "barcode": "110110011001000001",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_alternative_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_alternative.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 模拟骑士 (ALTERNATIVE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_alternative_zero_png",
-    "code": "KR-064",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "ALTERNATIVE ZERO",
-    "nameJp": "オルタナティブゼロ",
-    "nameCn": "模拟骑士Zero",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#64748b",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#64748b",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "ALTERNATIVE ZERO",
-    "voiceJp": "オルタナティブゼロ",
-    "barcode": "011110011000010110",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_alternative_zero_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_alternative_zero.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 模拟骑士Zero (ALTERNATIVE ZERO) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_amaki_png",
-    "code": "KR-064",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "AMAKI",
-    "nameJp": "アマキ",
-    "nameCn": "天鬼",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#38bdf8",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#38bdf8",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "AMAKI",
-    "voiceJp": "アマキ",
-    "barcode": "101101111101110000",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_amaki_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_amaki.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 天鬼 (AMAKI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_danki_png",
-    "code": "KR-064",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "DANKI",
-    "nameJp": "ダンキ",
-    "nameCn": "弹鬼",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#64748b",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#64748b",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "DANKI",
-    "voiceJp": "ダンキ",
-    "barcode": "110110001010100011",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_danki_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_danki.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 弹鬼 (DANKI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_eiki_png",
-    "code": "KR-064",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "EIKI",
-    "nameJp": "エイキ",
-    "nameCn": "锐鬼",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#16a34a",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#16a34a",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "EIKI",
-    "voiceJp": "エイキ",
-    "barcode": "011111001101000010",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_eiki_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_eiki.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 锐鬼 (EIKI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_habataki_png",
-    "code": "KR-064",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "HABATAKI",
-    "nameJp": "ハバタキ",
-    "nameCn": "羽击鬼",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#f8fafc",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#f8fafc",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "HABATAKI",
-    "voiceJp": "ハバタキ",
-    "barcode": "111001010001101100",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_habataki_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_habataki.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 羽击鬼 (HABATAKI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_kirameki_png",
-    "code": "KR-064",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "KIRAMEKI",
-    "nameJp": "キラメキ",
-    "nameCn": "煌鬼",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#eab308",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#eab308",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "KIRAMEKI",
-    "voiceJp": "キラメキ",
-    "barcode": "101111111101100111",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_kirameki_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_kirameki.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 煌鬼 (KIRAMEKI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_nishiki_png",
-    "code": "KR-064",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "NISHIKI",
-    "nameJp": "ニシキ",
-    "nameCn": "西鬼",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#ef4444",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#ef4444",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "NISHIKI",
-    "voiceJp": "ニシキ",
-    "barcode": "101100111110011110",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_nishiki_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_nishiki.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 西鬼 (NISHIKI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 基尔斯 (GILLS) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_riotrooper_png",
-    "code": "KR-064",
+    "code": "KR-104",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "RIOTROOPER",
@@ -3846,153 +2958,401 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_riotrooper_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_riotrooper.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 莱欧骑兵 (RIOTROOPER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 莱欧骑兵 (RIOTROOPER) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
-    "id": "kamenride_sabaki_png",
-    "code": "KR-064",
+    "id": "kamenride_abyss_png",
+    "code": "KR-110",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
-    "nameEn": "SABAKI",
-    "nameJp": "サバキ",
-    "nameCn": "裁鬼",
+    "nameEn": "ABYSS",
+    "nameJp": "ABYSS",
+    "nameCn": "Abyss",
     "subtitle": "KAMEN RIDE",
     "crest": "DECADE",
-    "primaryColor": "#94a3b8",
+    "primaryColor": "#e60064",
     "secondaryColor": "#f8fafc",
-    "glowColor": "#94a3b8",
+    "glowColor": "#ff1f7a",
     "voicePrefix": "KAMEN RIDE",
-    "voiceName": "SABAKI",
-    "voiceJp": "サバキ",
-    "barcode": "110110100111001011",
+    "voiceName": "ABYSS",
+    "voiceJp": "ABYSS",
+    "barcode": "010001110110110111",
     "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_sabaki_png.webp",
+    "imageUrl": "/cards/kamenride_abyss_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_sabaki.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 裁鬼 (SABAKI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Abyss (ABYSS) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
-    "id": "kamenride_shuki_png",
-    "code": "KR-064",
+    "id": "kamenride_alternative_png",
+    "code": "KR-110",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
-    "nameEn": "SHUKI",
-    "nameJp": "シュキ",
-    "nameCn": "朱鬼",
+    "nameEn": "ALTERNATIVE",
+    "nameJp": "ALTERNATIVE",
+    "nameCn": "Alternative",
     "subtitle": "KAMEN RIDE",
     "crest": "DECADE",
-    "primaryColor": "#dc2626",
+    "primaryColor": "#e60064",
     "secondaryColor": "#f8fafc",
-    "glowColor": "#dc2626",
+    "glowColor": "#ff1f7a",
     "voicePrefix": "KAMEN RIDE",
-    "voiceName": "SHUKI",
-    "voiceJp": "シュキ",
-    "barcode": "000011011100001100",
+    "voiceName": "ALTERNATIVE",
+    "voiceJp": "ALTERNATIVE",
+    "barcode": "110110011001000001",
     "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_shuki_png.webp",
+    "imageUrl": "/cards/kamenride_alternative_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_shuki.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 朱鬼 (SHUKI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Alternative (ALTERNATIVE) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
-    "id": "kamenride_touki_png",
-    "code": "KR-064",
+    "id": "kamenride_alternative_zero_png",
+    "code": "KR-110",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
-    "nameEn": "TOUKI",
-    "nameJp": "トウキ",
-    "nameCn": "冻鬼",
+    "nameEn": "ALTERNATIVE ZERO",
+    "nameJp": "ALTERNATIVE ZERO",
+    "nameCn": "Alternative Zero",
     "subtitle": "KAMEN RIDE",
     "crest": "DECADE",
-    "primaryColor": "#38bdf8",
+    "primaryColor": "#e60064",
     "secondaryColor": "#f8fafc",
-    "glowColor": "#38bdf8",
+    "glowColor": "#ff1f7a",
     "voicePrefix": "KAMEN RIDE",
-    "voiceName": "TOUKI",
-    "voiceJp": "トウキ",
-    "barcode": "011110001100110010",
+    "voiceName": "ALTERNATIVE ZERO",
+    "voiceJp": "ALTERNATIVE ZERO",
+    "barcode": "011110011000010110",
     "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_touki_png.webp",
+    "imageUrl": "/cards/kamenride_alternative_zero_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_touki.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 冻鬼 (TOUKI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Alternative Zero (ALTERNATIVE ZERO) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
-    "id": "kamenride_kyosuke_henshintai_png",
-    "code": "KR-065",
+    "id": "kamenride_amaki_png",
+    "code": "KR-110",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
-    "nameEn": "KYOSUKE HENSHINTAI",
-    "nameJp": "キョウスケヘンシンタイ",
-    "nameCn": "京介变身体",
+    "nameEn": "AMAKI",
+    "nameJp": "AMAKI",
+    "nameCn": "Amaki",
     "subtitle": "KAMEN RIDE",
     "crest": "DECADE",
-    "primaryColor": "#cbd5e1",
+    "primaryColor": "#e60064",
     "secondaryColor": "#f8fafc",
-    "glowColor": "#cbd5e1",
+    "glowColor": "#ff1f7a",
     "voicePrefix": "KAMEN RIDE",
-    "voiceName": "KYOSUKE HENSHINTAI",
-    "voiceJp": "キョウスケヘンシンタイ",
-    "barcode": "110110101110010001",
+    "voiceName": "AMAKI",
+    "voiceJp": "AMAKI",
+    "barcode": "101101111101110000",
     "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_kyosuke_henshintai_png.webp",
+    "imageUrl": "/cards/kamenride_amaki_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_kyosuke_henshintai.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 京介变身体 (KYOSUKE HENSHINTAI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Amaki (AMAKI) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_danki_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "DANKI",
+    "nameJp": "DANKI",
+    "nameCn": "Danki",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "DANKI",
+    "voiceJp": "DANKI",
+    "barcode": "110110001010100011",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_danki_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Danki (DANKI) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_eiki_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "EIKI",
+    "nameJp": "EIKI",
+    "nameCn": "Eiki",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "EIKI",
+    "voiceJp": "EIKI",
+    "barcode": "011111001101000010",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_eiki_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Eiki (EIKI) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_femme_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "FEMME",
+    "nameJp": "FEMME",
+    "nameCn": "Femme",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "FEMME",
+    "voiceJp": "FEMME",
+    "barcode": "000000001000101000",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_femme_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Femme (FEMME) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_gackt_png",
-    "code": "KR-066",
+    "code": "KR-110",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "GACKT",
-    "nameJp": "ガクト",
-    "nameCn": "Gackt 特别卡",
+    "nameJp": "GACKT",
+    "nameCn": "Gackt",
     "subtitle": "KAMEN RIDE",
     "crest": "DECADE",
-    "primaryColor": "#ff1f7a",
+    "primaryColor": "#e60064",
     "secondaryColor": "#f8fafc",
     "glowColor": "#ff1f7a",
     "voicePrefix": "KAMEN RIDE",
     "voiceName": "GACKT",
-    "voiceJp": "ガクト",
+    "voiceJp": "GACKT",
     "barcode": "000001101011111011",
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_gackt_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_gackt.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · Gackt 特别卡 (GACKT) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Gackt (GACKT) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_gai_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "GAI",
+    "nameJp": "GAI",
+    "nameCn": "Gai",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "GAI",
+    "voiceJp": "GAI",
+    "barcode": "111100110111110111",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_gai_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Gai (GAI) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_habataki_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "HABATAKI",
+    "nameJp": "HABATAKI",
+    "nameCn": "Habataki",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "HABATAKI",
+    "voiceJp": "HABATAKI",
+    "barcode": "111001010001101100",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_habataki_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Habataki (HABATAKI) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_hercus_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "HERCUS",
+    "nameJp": "HERCUS",
+    "nameCn": "Hercus",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "HERCUS",
+    "voiceJp": "HERCUS",
+    "barcode": "001000001000010000",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_hercus_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Hercus (HERCUS) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_ibuki_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "IBUKI",
+    "nameJp": "IBUKI",
+    "nameCn": "Ibuki",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "IBUKI",
+    "voiceJp": "IBUKI",
+    "barcode": "001110011110101110",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_ibuki_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Ibuki (IBUKI) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_imperer_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "IMPERER",
+    "nameJp": "IMPERER",
+    "nameCn": "Imperer",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "IMPERER",
+    "voiceJp": "IMPERER",
+    "barcode": "000110110100010001",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_imperer_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Imperer (IMPERER) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_ketaros_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "KETAROS",
+    "nameJp": "KETAROS",
+    "nameCn": "Ketaros",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "KETAROS",
+    "voiceJp": "KETAROS",
+    "barcode": "100011000001011011",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_ketaros_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Ketaros (KETAROS) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_kirameki_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "KIRAMEKI",
+    "nameJp": "KIRAMEKI",
+    "nameCn": "Kirameki",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "KIRAMEKI",
+    "voiceJp": "KIRAMEKI",
+    "barcode": "101111111101100111",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_kirameki_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Kirameki (KIRAMEKI) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_kuuga_rising_ultimate_png",
@@ -4014,14 +3374,13 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_kuuga_rising_ultimate_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_kuga.mp3",
       "effect_ultimate.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 空我·究极形态 (KUUGA RISING ULTIMATE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 空我·究极形态 (KUUGA RISING ULTIMATE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_kuuga_rising_ultimate_black_eye_png",
@@ -4043,14 +3402,13 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_kuuga_rising_ultimate_black_eye_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_kuga.mp3",
       "effect_ultimate.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 空我·究极形态 (KUUGA RISING ULTIMATE (BLACK EYE)) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 空我·究极形态 (KUUGA RISING ULTIMATE (BLACK EYE)) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_kuuga_ultimate_form_png",
@@ -4072,14 +3430,13 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_kuuga_ultimate_form_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_kuga.mp3",
       "effect_ultimate.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 空我·究极形态 (KUUGA ULTIMATE FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 空我·究极形态 (KUUGA ULTIMATE FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_kuuga_ultimate_form_dark_eye_png",
@@ -4101,14 +3458,403 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_kuuga_ultimate_form_dark_eye_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_kuga.mp3",
       "effect_ultimate.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 空我·究极形态 (KUUGA ULTIMATE FORM (DARK EYE)) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 空我·究极形态 (KUUGA ULTIMATE FORM (DARK EYE)) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
+  },
+  {
+    "id": "kamenride_kyosuke_henshintai_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "KYOSUKE HENSHINTAI",
+    "nameJp": "KYOSUKE HENSHINTAI",
+    "nameCn": "Kyosuke Henshintai",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "KYOSUKE HENSHINTAI",
+    "voiceJp": "KYOSUKE HENSHINTAI",
+    "barcode": "110110101110010001",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_kyosuke_henshintai_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Kyosuke Henshintai (KYOSUKE HENSHINTAI) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_lance_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "LANCE",
+    "nameJp": "LANCE",
+    "nameCn": "Lance",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "LANCE",
+    "voiceJp": "LANCE",
+    "barcode": "111111101101010100",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_lance_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Lance (LANCE) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_larc_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "LARC",
+    "nameJp": "LARC",
+    "nameCn": "Larc",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "LARC",
+    "voiceJp": "LARC",
+    "barcode": "000110110101101111",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_larc_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Larc (LARC) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_nishiki_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "NISHIKI",
+    "nameJp": "NISHIKI",
+    "nameCn": "Nishiki",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "NISHIKI",
+    "voiceJp": "NISHIKI",
+    "barcode": "101100111110011110",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_nishiki_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Nishiki (NISHIKI) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_raia_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "RAIA",
+    "nameJp": "RAIA",
+    "nameCn": "Raia",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "RAIA",
+    "voiceJp": "RAIA",
+    "barcode": "101110100010111111",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_raia_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Raia (RAIA) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_rey_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "REY",
+    "nameJp": "REY",
+    "nameCn": "Rey",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "REY",
+    "voiceJp": "REY",
+    "barcode": "011001100011110010",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_rey_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Rey (REY) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_sabaki_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "SABAKI",
+    "nameJp": "SABAKI",
+    "nameCn": "Sabaki",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "SABAKI",
+    "voiceJp": "SABAKI",
+    "barcode": "110110100111001011",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_sabaki_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Sabaki (SABAKI) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_saga_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "SAGA",
+    "nameJp": "SAGA",
+    "nameCn": "Saga",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "SAGA",
+    "voiceJp": "SAGA",
+    "barcode": "001110010100101010",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_saga_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Saga (SAGA) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_scissors_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "SCISSORS",
+    "nameJp": "SCISSORS",
+    "nameCn": "Scissors",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "SCISSORS",
+    "voiceJp": "SCISSORS",
+    "barcode": "100100000101101000",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_scissors_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Scissors (SCISSORS) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_shuki_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "SHUKI",
+    "nameJp": "SHUKI",
+    "nameCn": "Shuki",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "SHUKI",
+    "voiceJp": "SHUKI",
+    "barcode": "000011011100001100",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_shuki_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Shuki (SHUKI) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_tiger_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "TIGER",
+    "nameJp": "TIGER",
+    "nameCn": "Tiger",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "TIGER",
+    "voiceJp": "TIGER",
+    "barcode": "110101010100101111",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_tiger_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Tiger (TIGER) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_todoroki_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "TODOROKI",
+    "nameJp": "TODOROKI",
+    "nameCn": "Todoroki",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "TODOROKI",
+    "voiceJp": "TODOROKI",
+    "barcode": "101011010111000001",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_todoroki_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Todoroki (TODOROKI) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_touki_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "TOUKI",
+    "nameJp": "TOUKI",
+    "nameCn": "Touki",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "TOUKI",
+    "voiceJp": "TOUKI",
+    "barcode": "011110001100110010",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_touki_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Touki (TOUKI) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_verde_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "VERDE",
+    "nameJp": "VERDE",
+    "nameCn": "Verde",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "VERDE",
+    "voiceJp": "VERDE",
+    "barcode": "000100100011011110",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_verde_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Verde (VERDE) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "kamenride_zanki_png",
+    "code": "KR-110",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "ZANKI",
+    "nameJp": "ZANKI",
+    "nameCn": "Zanki",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "ZANKI",
+    "voiceJp": "ZANKI",
+    "barcode": "101000010111101101",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_zanki_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Zanki (ZANKI) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_agito_shining_form_png",
@@ -4130,14 +3876,13 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_agito_shining_form_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_agito.mp3",
       "effect_shining.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 亚极陀·闪耀形态 (AGITO SHINING FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 亚极陀·闪耀形态 (AGITO SHINING FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_ryuki_survive_png",
@@ -4159,14 +3904,13 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_ryuki_survive_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_ruki.mp3",
       "effect_survivor.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 龙骑·生存形态 (RYUKI SURVIVE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 龙骑·生存形态 (RYUKI SURVIVE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_faiz_blaster_form_png",
@@ -4188,14 +3932,13 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_faiz_blaster_form_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_555.mp3",
       "effect_blaster.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士555·爆裂形态 (FAIZ BLASTER FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士555·爆裂形态 (FAIZ BLASTER FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_blade_king_form_png",
@@ -4217,14 +3960,13 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_blade_king_form_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_blade.mp3",
       "effect_king.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 剑·帝皇形态 (BLADE KING FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 剑·帝皇形态 (BLADE KING FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_armed_hibiki_png",
@@ -4246,14 +3988,13 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_armed_hibiki_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_hibiki.mp3",
       "effect_armd.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 响鬼·装甲响鬼 (ARMED HIBIKI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 响鬼·装甲响鬼 (ARMED HIBIKI) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_kabuto_hyper_form_png",
@@ -4275,14 +4016,13 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_kabuto_hyper_form_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_kabuto.mp3",
       "effect_hyper.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 甲斗·超越形态 (KABUTO HYPER FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 甲斗·超越形态 (KABUTO HYPER FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_den-o_chou_climax_form_png",
@@ -4304,14 +4044,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_den-o_chou_climax_form_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_denoh.mp3",
-      "v_form_climax_form.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_kr_deno.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 电王·顶级形态 (DEN-O CHOU CLIMAX FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 电王·顶级形态 (DEN-O CHOU CLIMAX FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_den-o_liner_form_png",
@@ -4333,14 +4070,13 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_den-o_liner_form_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_denoh.mp3",
       "effect_liner.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 电王·电车形态 (DEN-O LINER FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 电王·电车形态 (DEN-O LINER FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_kiva_dogabaki_emperor_form_png",
@@ -4362,14 +4098,13 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_kiva_dogabaki_emperor_form_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_kiva.mp3",
       "effect_emperor.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 月骑·魔皇形态 (KIVA DOGABAKI EMPEROR FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 月骑·魔皇形态 (KIVA DOGABAKI EMPEROR FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_kiva_emperor_form_png",
@@ -4391,14 +4126,13 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_kiva_emperor_form_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
+      "real_prefix_kamenride.wav",
       "effect_kiva.mp3",
       "effect_emperor.mp3",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 月骑·魔皇形态 (KIVA EMPEROR FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 月骑·魔皇形态 (KIVA EMPEROR FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_w_cyclonejoker_xtreme_png",
@@ -4420,14 +4154,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_w_cyclonejoker_xtreme_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_riderw.mp3",
-      "v_form_cyclonejoker_xtreme.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_fkr_w.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 假面骑士W·疾风王牌极限 (W CYCLONEJOKER XTREME) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 假面骑士W·疾风王牌极限 (W CYCLONEJOKER XTREME) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_ooo_putotyra_combo_png",
@@ -4449,14 +4180,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_ooo_putotyra_combo_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "effect_ooo.mp3",
-      "v_form_putotyra_combo.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_fkr_ooo.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 欧兹 (OOO)·恐龙联组 (OOO PUTOTYRA COMBO) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 欧兹 (OOO)·恐龙联组 (OOO PUTOTYRA COMBO) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_fourze_cosmicstates_png",
@@ -4478,14 +4206,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_fourze_cosmicstates_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_fourze.mp3",
-      "v_form_cosmicstates.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_fkr_fourze.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 卌骑 (Fourze)·宇宙形态 (FOURZE COSMICSTATES) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 卌骑 (Fourze)·宇宙形态 (FOURZE COSMICSTATES) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_wizard_infinity_style_png",
@@ -4507,14 +4232,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_wizard_infinity_style_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_wizard.mp3",
-      "v_form_infinity_style.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_fkr_wizard.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 巫骑 (Wizard)·无限风格 (WIZARD INFINITY STYLE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 巫骑 (Wizard)·无限风格 (WIZARD INFINITY STYLE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_gaim_kiwami_arms_png",
@@ -4522,7 +4244,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "KAMEN_RIDE",
     "era": "HEISEI_P2",
     "nameEn": "GAIM KIWAMI ARMS",
-    "nameJp": "ガイム",
+    "nameJp": "鎧武",
     "nameCn": "铠武·极武装",
     "subtitle": "KAMEN RIDE",
     "crest": "DECADE",
@@ -4531,19 +4253,16 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#f97316",
     "voicePrefix": "KAMEN RIDE",
     "voiceName": "GAIM KIWAMI ARMS",
-    "voiceJp": "ガイム",
+    "voiceJp": "鎧武",
     "barcode": "111110101011000111",
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_gaim_kiwami_arms_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_gaim.mp3",
-      "v_form_kiwami_arms.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_fkr_gaim.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 铠武·极武装 (GAIM KIWAMI ARMS) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 铠武·极武装 (GAIM KIWAMI ARMS) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_drive_type_tridoron_png",
@@ -4565,14 +4284,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_drive_type_tridoron_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_drive.mp3",
-      "v_form_type_tridoron.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_fkr_drive.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 驰骑 (Drive)·豆奶特浓 (DRIVE TYPE TRIDORON) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 驰骑 (Drive)·豆奶特浓 (DRIVE TYPE TRIDORON) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_ghost_mugen_damashii_png",
@@ -4594,14 +4310,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_ghost_mugen_damashii_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_ghost.mp3",
-      "v_form_mugen_damashii.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_fkr_ghost.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 灵骑 (Ghost)·无限魂 (GHOST MUGEN DAMASHII) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 灵骑 (Ghost)·无限魂 (GHOST MUGEN DAMASHII) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_ex-aid_muteki_gamer_png",
@@ -4623,14 +4336,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_ex-aid_muteki_gamer_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_ex_aid.mp3",
-      "v_form_muteki_gamer.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_fkr_exaid.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 艾克赛德·无敌玩家 (EX-AID MUTEKI GAMER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 艾克赛德·无敌玩家 (EX-AID MUTEKI GAMER) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_build_genius_form_png",
@@ -4652,18 +4362,15 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_build_genius_form_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_build.mp3",
-      "v_form_genius_form.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_kamenride.wav",
+      "real_fkr_build.wav"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 创骑 (Build)·天才形态 (BUILD GENIUS FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "KAMEN RIDE · 创骑 (Build)·天才形态 (BUILD GENIUS FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "kamenride_knight_survive_png",
-    "code": "KR-156",
+    "code": "KR-196",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "KNIGHT SURVIVE",
@@ -4681,18 +4388,15 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_knight_survive_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_knight.mp3",
-      "effect_survivor.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 夜骑·生存形态 (KNIGHT SURVIVE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 夜骑·生存形态 (KNIGHT SURVIVE) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_garren_jack_form_png",
-    "code": "KR-157",
+    "code": "KR-197",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "GARREN JACK FORM",
@@ -4710,18 +4414,15 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_garren_jack_form_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_garren.mp3",
-      "v_form_jack_form.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 格连·侍卫形态 (GARREN JACK FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 格连·侍卫形态 (GARREN JACK FORM) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "kamenride_gatack_hyper_form_png",
-    "code": "KR-158",
+    "code": "KR-198",
     "category": "KAMEN_RIDE",
     "era": "SECONDARY",
     "nameEn": "GATACK HYPER FORM",
@@ -4739,43 +4440,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/kamenride_gatack_hyper_form_png.webp",
     "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_gatack.mp3",
-      "effect_hyper.mp3",
+      "real_prefix_kamenride.wav",
       "effect_finalform2.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 钢斗·超越形态 (GATACK HYPER FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "kamenride_mach_png",
-    "code": "KR-159",
-    "category": "KAMEN_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "MACH",
-    "nameJp": "マッハ",
-    "nameCn": "马赫 (Mach)·马赫加速",
-    "subtitle": "KAMEN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#f8fafc",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#f8fafc",
-    "voicePrefix": "KAMEN RIDE",
-    "voiceName": "MACH",
-    "voiceJp": "マッハ",
-    "barcode": "110110010110100110",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kamenride_mach_png.webp",
-    "audioClips": [
-      "effect_kamen.mp3",
-      "effect_raido.mp3",
-      "v_rider_mach.mp3",
-      "v_form_mach.mp3",
-      "effect_finalform2.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "KAMEN RIDE · 马赫 (Mach)·马赫加速 (MACH) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · 钢斗·超越形态 (GATACK HYPER FORM) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "formride_kuuga_amazing_mighty_png",
@@ -4797,14 +4466,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_kuuga_amazing_mighty_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
+      "real_prefix_formride.wav",
       "effect_kuga.mp3",
-      "v_form_amazing_mighty.mp3",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 空我·惊异全能 (KUUGA AMAZING MIGHTY) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 空我·惊异全能 (KUUGA AMAZING MIGHTY) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_kuuga_dragon_form_png",
@@ -4826,14 +4493,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_kuuga_dragon_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "effect_kuga.mp3",
-      "v_form_dragon_form.mp3",
-      "effect_finalform1.mp3"
+      "real_prefix_formride.wav",
+      "real_fr_kuuga_dragon.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 空我·青龙形态 (KUUGA DRAGON FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 空我·青龙形态 (KUUGA DRAGON FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_kuuga_growing_form_png",
@@ -4855,14 +4519,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_kuuga_growing_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
+      "real_prefix_formride.wav",
       "effect_kuga.mp3",
-      "v_form_growing_form.mp3",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 空我·初生形态 (KUUGA GROWING FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 空我·初生形态 (KUUGA GROWING FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_kuuga_pegasus_form_png",
@@ -4884,14 +4546,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_kuuga_pegasus_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "effect_kuga.mp3",
-      "v_form_pegasus_form.mp3",
-      "effect_finalform1.mp3"
+      "real_prefix_formride.wav",
+      "real_fr_kuuga_pegasus.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 空我·天马形态 (KUUGA PEGASUS FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 空我·天马形态 (KUUGA PEGASUS FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_kuuga_rising_dragon_png",
@@ -4913,14 +4572,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_kuuga_rising_dragon_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
+      "real_prefix_formride.wav",
       "effect_kuga.mp3",
-      "v_form_rising_dragon.mp3",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 空我·升华青龙 (KUUGA RISING DRAGON) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 空我·升华青龙 (KUUGA RISING DRAGON) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_kuuga_rising_mighty_png",
@@ -4942,14 +4599,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_kuuga_rising_mighty_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
+      "real_prefix_formride.wav",
       "effect_kuga.mp3",
-      "v_form_rising_mighty.mp3",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 空我·升华全能 (KUUGA RISING MIGHTY) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 空我·升华全能 (KUUGA RISING MIGHTY) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_kuuga_rising_pegasus_png",
@@ -4971,14 +4626,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_kuuga_rising_pegasus_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
+      "real_prefix_formride.wav",
       "effect_kuga.mp3",
-      "v_form_rising_pegasus.mp3",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 空我·升华天马 (KUUGA RISING PEGASUS) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 空我·升华天马 (KUUGA RISING PEGASUS) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_kuuga_rising_titan_png",
@@ -5000,14 +4653,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_kuuga_rising_titan_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
+      "real_prefix_formride.wav",
       "effect_kuga.mp3",
-      "v_form_rising_titan.mp3",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 空我·升华泰坦 (KUUGA RISING TITAN) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 空我·升华泰坦 (KUUGA RISING TITAN) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_kuuga_titan_form_png",
@@ -5029,14 +4680,37 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_kuuga_titan_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "effect_kuga.mp3",
-      "v_form_titan_form.mp3",
-      "effect_finalform1.mp3"
+      "real_prefix_formride.wav",
+      "real_fr_kuuga_titan.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 空我·泰坦形态 (KUUGA TITAN FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 空我·泰坦形态 (KUUGA TITAN FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
+  },
+  {
+    "id": "kamenride_yuuki_hijack_form_png",
+    "code": "KR-210",
+    "category": "KAMEN_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "YUUKI HIJACK FORM",
+    "nameJp": "YUUKI HIJACK FORM",
+    "nameCn": "Yuuki Hijack Form·侍卫形态",
+    "subtitle": "KAMEN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAMEN RIDE",
+    "voiceName": "YUUKI HIJACK FORM",
+    "voiceJp": "YUUKI HIJACK FORM",
+    "barcode": "101011000000001010",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kamenride_yuuki_hijack_form_png.webp",
+    "audioClips": [
+      "real_prefix_kamenride.wav",
+      "effect_finalform2.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAMEN RIDE · Yuuki Hijack Form·侍卫形态 (YUUKI HIJACK FORM) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "formride_agito_burning_form_png",
@@ -5058,14 +4732,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_agito_burning_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
+      "real_prefix_formride.wav",
       "effect_agito.mp3",
-      "v_form_burning_form.mp3",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 亚极陀·燃烧形态 (AGITO BURNING FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 亚极陀·燃烧形态 (AGITO BURNING FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_agito_flame_form_png",
@@ -5087,14 +4759,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_agito_flame_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "effect_agito.mp3",
-      "v_form_flame_form.mp3",
-      "effect_finalform1.mp3"
+      "real_prefix_formride.wav",
+      "real_fr_agito_flame.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 亚极陀·火焰形态 (AGITO FLAME FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 亚极陀·火焰形态 (AGITO FLAME FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_agito_storm_form_png",
@@ -5116,14 +4785,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_agito_storm_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "effect_agito.mp3",
-      "v_form_storm_form.mp3",
-      "effect_finalform1.mp3"
+      "real_prefix_formride.wav",
+      "real_fr_agito_storm.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 亚极陀·暴风形态 (AGITO STORM FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 亚极陀·暴风形态 (AGITO STORM FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_agito_trinity_form_png",
@@ -5145,14 +4811,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_agito_trinity_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
+      "real_prefix_formride.wav",
       "effect_agito.mp3",
-      "v_form_trinity_form.mp3",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 亚极陀·三位一体 (AGITO TRINITY FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 亚极陀·三位一体 (AGITO TRINITY FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_ryuki_blank_form_png",
@@ -5161,7 +4825,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "era": "HEISEI_P1",
     "nameEn": "RYUKI BLANK FORM",
     "nameJp": "リュウキ",
-    "nameCn": "龙骑·空白体",
+    "nameCn": "龙骑",
     "subtitle": "FORM RIDE",
     "crest": "RYUKI",
     "primaryColor": "#dc2626",
@@ -5174,14 +4838,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_ryuki_blank_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
+      "real_prefix_formride.wav",
       "effect_ruki.mp3",
-      "v_form_blank_form.mp3",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 龙骑·空白体 (RYUKI BLANK FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 龙骑 (RYUKI BLANK FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_faiz_axel_form_png",
@@ -5203,14 +4865,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_faiz_axel_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "effect_555.mp3",
-      "v_form_axel_form.mp3",
-      "effect_finalform1.mp3"
+      "real_prefix_formride.wav",
+      "real_fr_faiz_accel.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 假面骑士555·加速形态 (FAIZ AXEL FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 假面骑士555·加速形态 (FAIZ AXEL FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_blade_jack_form_png",
@@ -5232,14 +4891,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_blade_jack_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
+      "real_prefix_formride.wav",
       "effect_blade.mp3",
-      "v_form_jack_form.mp3",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 剑·侍卫形态 (BLADE JACK FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 剑·侍卫形态 (BLADE JACK FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_hibiki_kurenai_png",
@@ -5248,7 +4905,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "era": "HEISEI_P1",
     "nameEn": "HIBIKI KURENAI",
     "nameJp": "ヒビキ",
-    "nameCn": "响鬼·红响鬼",
+    "nameCn": "响鬼",
     "subtitle": "FORM RIDE",
     "crest": "HIBIKI",
     "primaryColor": "#a855f7",
@@ -5261,14 +4918,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_hibiki_kurenai_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
+      "real_prefix_formride.wav",
       "effect_hibiki.mp3",
-      "v_form_kurenai.mp3",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 响鬼·红响鬼 (HIBIKI KURENAI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 响鬼 (HIBIKI KURENAI) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_kabuto_masked_form_png",
@@ -5277,7 +4932,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "era": "HEISEI_P1",
     "nameEn": "KABUTO MASKED FORM",
     "nameJp": "カブト",
-    "nameCn": "甲斗·假面形态",
+    "nameCn": "甲斗",
     "subtitle": "FORM RIDE",
     "crest": "KABUTO",
     "primaryColor": "#22d3ee",
@@ -5290,14 +4945,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_kabuto_masked_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
+      "real_prefix_formride.wav",
       "effect_kabuto.mp3",
-      "v_form_masked_form.mp3",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 甲斗·假面形态 (KABUTO MASKED FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 甲斗 (KABUTO MASKED FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_den-o_ax_form_png",
@@ -5319,14 +4972,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_den-o_ax_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "effect_denoh.mp3",
-      "v_form_ax_form.mp3",
-      "effect_finalform1.mp3"
+      "real_prefix_formride.wav",
+      "real_fr_deno_ax.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 电王·圣斧形态 (DEN-O AX FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 电王·圣斧形态 (DEN-O AX FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_den-o_climax_form_png",
@@ -5348,14 +4998,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_den-o_climax_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
+      "real_prefix_formride.wav",
       "effect_denoh.mp3",
-      "v_form_climax_form.mp3",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 电王·顶级形态 (DEN-O CLIMAX FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 电王·顶级形态 (DEN-O CLIMAX FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_den-o_gun_form_png",
@@ -5377,14 +5025,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_den-o_gun_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "effect_denoh.mp3",
-      "v_form_gun_form.mp3",
-      "effect_finalform1.mp3"
+      "real_prefix_formride.wav",
+      "real_fr_deno_gun.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 电王·圣枪形态 (DEN-O GUN FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 电王·圣枪形态 (DEN-O GUN FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_den-o_plat_form_png",
@@ -5406,14 +5051,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_den-o_plat_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
+      "real_prefix_formride.wav",
       "effect_denoh.mp3",
-      "v_form_plat_form.mp3",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 电王·空白形态 (DEN-O PLAT FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 电王·空白形态 (DEN-O PLAT FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_den-o_rod_form_png",
@@ -5435,14 +5078,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_den-o_rod_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "effect_denoh.mp3",
-      "v_form_rod_form.mp3",
-      "effect_finalform1.mp3"
+      "real_prefix_formride.wav",
+      "real_fr_deno_rod.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 电王·圣竿形态 (DEN-O ROD FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 电王·圣竿形态 (DEN-O ROD FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_den-o_wing_form_png",
@@ -5464,14 +5104,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_den-o_wing_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "effect_denoh.mp3",
-      "v_form_wing_form.mp3",
-      "effect_finalform1.mp3"
+      "real_prefix_formride.wav",
+      "real_fr_deno_wing.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 电王·圣翼形态 (DEN-O WING FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 电王·圣翼形态 (DEN-O WING FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_kiva_basshaa_form_png",
@@ -5493,14 +5130,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_kiva_basshaa_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "effect_kiva.mp3",
-      "v_form_basshaa_form.mp3",
-      "effect_finalform1.mp3"
+      "real_prefix_formride.wav",
+      "real_fr_kiva_basshaa.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 月骑·巴夏形态 (KIVA BASSHAA FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 月骑·巴夏形态 (KIVA BASSHAA FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_kiva_dogabaki_form_png",
@@ -5522,14 +5156,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_kiva_dogabaki_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
+      "real_prefix_formride.wav",
       "effect_kiva.mp3",
-      "v_form_dogabaki.mp3",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 月骑·魔皇三合一 (KIVA DOGABAKI FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 月骑·魔皇三合一 (KIVA DOGABAKI FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_kiva_dogga_form_png",
@@ -5551,14 +5183,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_kiva_dogga_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "effect_kiva.mp3",
-      "v_form_dogga_form.mp3",
-      "effect_finalform1.mp3"
+      "real_prefix_formride.wav",
+      "real_fr_kiva_dogga.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 月骑·德加形态 (KIVA DOGGA FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 月骑·德加形态 (KIVA DOGGA FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_kiva_flight_style_png",
@@ -5567,7 +5196,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "era": "HEISEI_P1",
     "nameEn": "KIVA FLIGHT STYLE",
     "nameJp": "キバ",
-    "nameCn": "月骑·飞翔态",
+    "nameCn": "月骑",
     "subtitle": "FORM RIDE",
     "crest": "KIVA",
     "primaryColor": "#f59e0b",
@@ -5580,14 +5209,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_kiva_flight_style_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
+      "real_prefix_formride.wav",
       "effect_kiva.mp3",
-      "v_form_flight_style.mp3",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 月骑·飞翔态 (KIVA FLIGHT STYLE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 月骑 (KIVA FLIGHT STYLE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_kiva_garulu_form_png",
@@ -5609,14 +5236,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_kiva_garulu_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "effect_kiva.mp3",
-      "v_form_garulu_form.mp3",
-      "effect_finalform1.mp3"
+      "real_prefix_formride.wav",
+      "real_fr_kiva_garulu.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 月骑·加鲁鲁形态 (KIVA GARULU FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 月骑·加鲁鲁形态 (KIVA GARULU FORM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_black_rx_bio_rider_png",
@@ -5624,8 +5248,8 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "FORM_RIDE",
     "era": "SHOWA",
     "nameEn": "BLACK RX BIO RIDER",
-    "nameJp": "ブラックアールエックス",
-    "nameCn": "假面骑士Black RX·生化骑士",
+    "nameJp": "ブラックRX",
+    "nameCn": "假面骑士Black RX",
     "subtitle": "FORM RIDE",
     "crest": "DECADE",
     "primaryColor": "#10b981",
@@ -5633,19 +5257,17 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#10b981",
     "voicePrefix": "FORM RIDE",
     "voiceName": "BLACK RX BIO RIDER",
-    "voiceJp": "ブラックアールエックス",
+    "voiceJp": "ブラックRX",
     "barcode": "011111101001010100",
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_black_rx_bio_rider_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
+      "real_prefix_formride.wav",
       "effect_rx.mp3",
-      "v_form_bio_rider.mp3",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 假面骑士Black RX·生化骑士 (BLACK RX BIO RIDER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 假面骑士Black RX (BLACK RX BIO RIDER) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_black_rx_robo_rider_png",
@@ -5653,8 +5275,8 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "FORM_RIDE",
     "era": "SHOWA",
     "nameEn": "BLACK RX ROBO RIDER",
-    "nameJp": "ブラックアールエックス",
-    "nameCn": "假面骑士Black RX·机械骑士",
+    "nameJp": "ブラックRX",
+    "nameCn": "假面骑士Black RX",
     "subtitle": "FORM RIDE",
     "crest": "DECADE",
     "primaryColor": "#10b981",
@@ -5662,28 +5284,26 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#10b981",
     "voicePrefix": "FORM RIDE",
     "voiceName": "BLACK RX ROBO RIDER",
-    "voiceJp": "ブラックアールエックス",
+    "voiceJp": "ブラックRX",
     "barcode": "001000100011010111",
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_black_rx_robo_rider_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
+      "real_prefix_formride.wav",
       "effect_rx.mp3",
-      "v_form_robo_rider.mp3",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 假面骑士Black RX·机械骑士 (BLACK RX ROBO RIDER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FORM RIDE · 假面骑士Black RX (BLACK RX ROBO RIDER) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "formride_dark_kabuto_masked_form_png",
-    "code": "FR-256",
+    "code": "FR-296",
     "category": "FORM_RIDE",
     "era": "SECONDARY",
     "nameEn": "DARK KABUTO MASKED FORM",
     "nameJp": "ダークカブト",
-    "nameCn": "黑暗甲斗·假面形态",
+    "nameCn": "黑暗甲斗",
     "subtitle": "FORM RIDE",
     "crest": "KABUTO",
     "primaryColor": "#dc2626",
@@ -5696,18 +5316,15 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_dark_kabuto_masked_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "v_rider_dark_kabuto.mp3",
-      "v_form_masked_form.mp3",
+      "real_prefix_formride.wav",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 黑暗甲斗·假面形态 (DARK KABUTO MASKED FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "FORM RIDE · 黑暗甲斗 (DARK KABUTO MASKED FORM) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "formride_garren_jack_form_png",
-    "code": "FR-257",
+    "code": "FR-297",
     "category": "FORM_RIDE",
     "era": "SECONDARY",
     "nameEn": "GARREN JACK FORM",
@@ -5725,23 +5342,20 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_garren_jack_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "v_rider_garren.mp3",
-      "v_form_jack_form.mp3",
+      "real_prefix_formride.wav",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 格连·侍卫形态 (GARREN JACK FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "FORM RIDE · 格连·侍卫形态 (GARREN JACK FORM) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "formride_new_den-o_vega_form_png",
-    "code": "FR-257",
+    "code": "FR-297",
     "category": "FORM_RIDE",
     "era": "SECONDARY",
     "nameEn": "NEW DEN-O VEGA FORM",
     "nameJp": "ニューデンオウ",
-    "nameCn": "新电王·织女形态",
+    "nameCn": "新电王",
     "subtitle": "FORM RIDE",
     "crest": "DENO",
     "primaryColor": "#3b82f6",
@@ -5754,23 +5368,20 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_new_den-o_vega_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "v_rider_new_den_o.mp3",
-      "v_form_vega_form.mp3",
+      "real_prefix_formride.wav",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 新电王·织女形态 (NEW DEN-O VEGA FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "FORM RIDE · 新电王 (NEW DEN-O VEGA FORM) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "formride_gatack_masked_form_png",
-    "code": "FR-258",
+    "code": "FR-298",
     "category": "FORM_RIDE",
     "era": "SECONDARY",
     "nameEn": "GATACK MASKED FORM",
     "nameJp": "ガタック",
-    "nameCn": "钢斗·假面形态",
+    "nameCn": "钢斗",
     "subtitle": "FORM RIDE",
     "crest": "KABUTO",
     "primaryColor": "#2563eb",
@@ -5783,23 +5394,20 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_gatack_masked_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "v_rider_gatack.mp3",
-      "v_form_masked_form.mp3",
+      "real_prefix_formride.wav",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 钢斗·假面形态 (GATACK MASKED FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "FORM RIDE · 钢斗 (GATACK MASKED FORM) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "formride_zeronos_vega_form_png",
-    "code": "FR-258",
+    "code": "FR-298",
     "category": "FORM_RIDE",
     "era": "SECONDARY",
     "nameEn": "ZERONOS VEGA FORM",
     "nameJp": "ゼロノス",
-    "nameCn": "零诺斯·织女形态",
+    "nameCn": "零诺斯",
     "subtitle": "FORM RIDE",
     "crest": "DECADE",
     "primaryColor": "#22c55e",
@@ -5812,23 +5420,20 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_zeronos_vega_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "v_rider_zeronos.mp3",
-      "v_form_vega_form.mp3",
+      "real_prefix_formride.wav",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 零诺斯·织女形态 (ZERONOS VEGA FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "FORM RIDE · 零诺斯 (ZERONOS VEGA FORM) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "formride_drake_masked_form_png",
-    "code": "FR-260",
+    "code": "FR-300",
     "category": "FORM_RIDE",
     "era": "SECONDARY",
     "nameEn": "DRAKE MASKED FORM",
     "nameJp": "ドレイク",
-    "nameCn": "雷蜓 (Drake)·假面形态",
+    "nameCn": "雷蜓 (Drake)",
     "subtitle": "FORM RIDE",
     "crest": "DECADE",
     "primaryColor": "#38bdf8",
@@ -5841,23 +5446,20 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_drake_masked_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "v_rider_drake.mp3",
-      "v_form_masked_form.mp3",
+      "real_prefix_formride.wav",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 雷蜓 (Drake)·假面形态 (DRAKE MASKED FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "FORM RIDE · 雷蜓 (Drake) (DRAKE MASKED FORM) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "formride_sasword_masked_form_png",
-    "code": "FR-260",
+    "code": "FR-300",
     "category": "FORM_RIDE",
     "era": "SECONDARY",
     "nameEn": "SASWORD MASKED FORM",
     "nameJp": "サソード",
-    "nameCn": "剑蝎 (Sasword)·假面形态",
+    "nameCn": "剑蝎 (Sasword)",
     "subtitle": "FORM RIDE",
     "crest": "DECADE",
     "primaryColor": "#8b5cf6",
@@ -5870,23 +5472,20 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_sasword_masked_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "v_rider_sasword.mp3",
-      "v_form_masked_form.mp3",
+      "real_prefix_formride.wav",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 剑蝎 (Sasword)·假面形态 (SASWORD MASKED FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "FORM RIDE · 剑蝎 (Sasword) (SASWORD MASKED FORM) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "formride_thebee_masked_form_png",
-    "code": "FR-260",
+    "code": "FR-300",
     "category": "FORM_RIDE",
     "era": "SECONDARY",
     "nameEn": "THEBEE MASKED FORM",
     "nameJp": "ザビー",
-    "nameCn": "皇蜂 (TheBee)·假面形态",
+    "nameCn": "皇蜂 (TheBee)",
     "subtitle": "FORM RIDE",
     "crest": "DECADE",
     "primaryColor": "#eab308",
@@ -5899,14 +5498,11 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/formride_thebee_masked_form_png.webp",
     "audioClips": [
-      "v_prefix_form.mp3",
-      "effect_raido.mp3",
-      "v_rider_thebee.mp3",
-      "v_form_masked_form.mp3",
+      "real_prefix_formride.wav",
       "effect_finalform1.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FORM RIDE · 皇蜂 (TheBee)·假面形态 (THEBEE MASKED FORM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "FORM RIDE · 皇蜂 (TheBee) (THEBEE MASKED FORM) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "attackride_decade_blast_png",
@@ -5928,13 +5524,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/attackride_decade_blast_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_blast.mp3",
+      "real_prefix_attackride.wav",
+      "real_ar_blast.wav",
       "attack.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 帝骑·射击 (DECADE BLAST) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "ATTACK RIDE · 帝骑·射击 (DECADE BLAST) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "attackride_decade_illusion_png",
@@ -5956,13 +5551,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/attackride_decade_illusion_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_illusion.mp3",
+      "real_prefix_attackride.wav",
+      "real_ar_illusion.wav",
       "attack.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 帝骑·分身 (DECADE ILLUSION) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "ATTACK RIDE · 帝骑·分身 (DECADE ILLUSION) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "attackride_decade_invisible_png",
@@ -5984,13 +5578,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/attackride_decade_invisible_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_invisible.mp3",
+      "real_prefix_attackride.wav",
+      "real_ar_invisible.wav",
       "attack.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 帝骑·隐身 (DECADE INVISIBLE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "ATTACK RIDE · 帝骑·隐身 (DECADE INVISIBLE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "attackride_decade_rekka_daizantou_png",
@@ -6012,13 +5605,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/attackride_decade_rekka_daizantou_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_rekka_daizantou.mp3",
+      "real_prefix_attackride.wav",
+      "real_ar_rekka.wav",
       "attack.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 帝骑·烈火大斩刀 (DECADE REKKA DAIZANTOU) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "ATTACK RIDE · 帝骑·烈火大斩刀 (DECADE REKKA DAIZANTOU) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "attackride_decade_slash_png",
@@ -6040,209 +5632,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/attackride_decade_slash_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_slash.mp3",
+      "real_prefix_attackride.wav",
+      "real_ar_slash.wav",
       "attack.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 帝骑·斩击 (DECADE SLASH) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "attackride_ryuki_advent_png",
-    "code": "AR-312",
-    "category": "ATTACK_RIDE",
-    "era": "HEISEI_P1",
-    "nameEn": "RYUKI ADVENT",
-    "nameJp": "リュウキ",
-    "nameCn": "龙骑·契约降临",
-    "subtitle": "ATTACK RIDE",
-    "crest": "RYUKI",
-    "primaryColor": "#dc2626",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#dc2626",
-    "voicePrefix": "ATTACK RIDE",
-    "voiceName": "RYUKI ADVENT",
-    "voiceJp": "リュウキ",
-    "barcode": "101010010101111011",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/attackride_ryuki_advent_png.webp",
-    "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_advent.mp3",
-      "attack.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 龙骑·契约降临 (RYUKI ADVENT) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "attackride_ryuki_strike_vent_png",
-    "code": "AR-312",
-    "category": "ATTACK_RIDE",
-    "era": "HEISEI_P1",
-    "nameEn": "RYUKI STRIKE VENT",
-    "nameJp": "リュウキ",
-    "nameCn": "龙骑·攻击降临",
-    "subtitle": "ATTACK RIDE",
-    "crest": "RYUKI",
-    "primaryColor": "#dc2626",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#dc2626",
-    "voicePrefix": "ATTACK RIDE",
-    "voiceName": "RYUKI STRIKE VENT",
-    "voiceJp": "リュウキ",
-    "barcode": "111011010000100110",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/attackride_ryuki_strike_vent_png.webp",
-    "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_strike_vent.mp3",
-      "attack.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 龙骑·攻击降临 (RYUKI STRIKE VENT) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "attackride_faiz_auto_vajin_png",
-    "code": "AR-313",
-    "category": "ATTACK_RIDE",
-    "era": "HEISEI_P1",
-    "nameEn": "FAIZ AUTO VAJIN",
-    "nameJp": "ファイズ",
-    "nameCn": "假面骑士555·机动天马",
-    "subtitle": "ATTACK RIDE",
-    "crest": "FAIZ",
-    "primaryColor": "#f87171",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#f87171",
-    "voicePrefix": "ATTACK RIDE",
-    "voiceName": "FAIZ AUTO VAJIN",
-    "voiceJp": "ファイズ",
-    "barcode": "100001000000010110",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/attackride_faiz_auto_vajin_png.webp",
-    "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_auto_vajin.mp3",
-      "attack.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 假面骑士555·机动天马 (FAIZ AUTO VAJIN) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "attackride_blade_mach_png",
-    "code": "AR-314",
-    "category": "ATTACK_RIDE",
-    "era": "HEISEI_P1",
-    "nameEn": "BLADE MACH",
-    "nameJp": "ブレイド",
-    "nameCn": "剑·马赫加速",
-    "subtitle": "ATTACK RIDE",
-    "crest": "BLADE",
-    "primaryColor": "#3b82f6",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#3b82f6",
-    "voicePrefix": "ATTACK RIDE",
-    "voiceName": "BLADE MACH",
-    "voiceJp": "ブレイド",
-    "barcode": "010101100011110110",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/attackride_blade_mach_png.webp",
-    "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_mach.mp3",
-      "attack.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 剑·马赫加速 (BLADE MACH) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "attackride_blade_metal_png",
-    "code": "AR-314",
-    "category": "ATTACK_RIDE",
-    "era": "HEISEI_P1",
-    "nameEn": "BLADE METAL",
-    "nameJp": "ブレイド",
-    "nameCn": "剑·金属化",
-    "subtitle": "ATTACK RIDE",
-    "crest": "BLADE",
-    "primaryColor": "#3b82f6",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#3b82f6",
-    "voicePrefix": "ATTACK RIDE",
-    "voiceName": "BLADE METAL",
-    "voiceJp": "ブレイド",
-    "barcode": "001101100010001001",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/attackride_blade_metal_png.webp",
-    "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_metal.mp3",
-      "attack.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 剑·金属化 (BLADE METAL) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "attackride_hibiki_ongekibou_rekka_png",
-    "code": "AR-315",
-    "category": "ATTACK_RIDE",
-    "era": "HEISEI_P1",
-    "nameEn": "HIBIKI ONGEKIBOU REKKA",
-    "nameJp": "ヒビキ",
-    "nameCn": "响鬼·音击棒·烈火",
-    "subtitle": "ATTACK RIDE",
-    "crest": "HIBIKI",
-    "primaryColor": "#a855f7",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#a855f7",
-    "voicePrefix": "ATTACK RIDE",
-    "voiceName": "HIBIKI ONGEKIBOU REKKA",
-    "voiceJp": "ヒビキ",
-    "barcode": "111010001110000100",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/attackride_hibiki_ongekibou_rekka_png.webp",
-    "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_ongekibou_rekka.mp3",
-      "attack.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 响鬼·音击棒·烈火 (HIBIKI ONGEKIBOU REKKA) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "attackride_hibiki_onibi_png",
-    "code": "AR-315",
-    "category": "ATTACK_RIDE",
-    "era": "HEISEI_P1",
-    "nameEn": "HIBIKI ONIBI",
-    "nameJp": "ヒビキ",
-    "nameCn": "响鬼·鬼火",
-    "subtitle": "ATTACK RIDE",
-    "crest": "HIBIKI",
-    "primaryColor": "#a855f7",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#a855f7",
-    "voicePrefix": "ATTACK RIDE",
-    "voiceName": "HIBIKI ONIBI",
-    "voiceJp": "ヒビキ",
-    "barcode": "001010110110100111",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/attackride_hibiki_onibi_png.webp",
-    "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_onibi.mp3",
-      "attack.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 响鬼·鬼火 (HIBIKI ONIBI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "ATTACK RIDE · 帝骑·斩击 (DECADE SLASH) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "attackride_kabuto_clock_up_png",
@@ -6264,181 +5659,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/attackride_kabuto_clock_up_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_clock_up.mp3",
+      "real_prefix_attackride.wav",
+      "real_ar_clockup.wav",
       "attack.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 甲斗·超加速 (Clock Up) (KABUTO CLOCK UP) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "attackride_den-o_bokuni_tsurarete_miru_png",
-    "code": "AR-317",
-    "category": "ATTACK_RIDE",
-    "era": "HEISEI_P1",
-    "nameEn": "DEN-O BOKUNI TSURARETE MIRU",
-    "nameJp": "デンオウ",
-    "nameCn": "电王·你愿意上钩吗?",
-    "subtitle": "ATTACK RIDE",
-    "crest": "DENO",
-    "primaryColor": "#fb7185",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#fb7185",
-    "voicePrefix": "ATTACK RIDE",
-    "voiceName": "DEN-O BOKUNI TSURARETE MIRU",
-    "voiceJp": "デンオウ",
-    "barcode": "011000010001001001",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/attackride_den-o_bokuni_tsurarete_miru_png.webp",
-    "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_bokuni_tsurarete_miru.mp3",
-      "attack.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 电王·你愿意上钩吗? (DEN-O BOKUNI TSURARETE MIRU) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "attackride_den-o_kotaewa_kiite_nai_png",
-    "code": "AR-317",
-    "category": "ATTACK_RIDE",
-    "era": "HEISEI_P1",
-    "nameEn": "DEN-O KOTAEWA KIITE NAI",
-    "nameJp": "デンオウ",
-    "nameCn": "电王·我不听回答!",
-    "subtitle": "ATTACK RIDE",
-    "crest": "DENO",
-    "primaryColor": "#fb7185",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#fb7185",
-    "voicePrefix": "ATTACK RIDE",
-    "voiceName": "DEN-O KOTAEWA KIITE NAI",
-    "voiceJp": "デンオウ",
-    "barcode": "011010111111011110",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/attackride_den-o_kotaewa_kiite_nai_png.webp",
-    "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_kotaewa_kiite_nai.mp3",
-      "attack.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 电王·我不听回答! (DEN-O KOTAEWA KIITE NAI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "attackride_den-o_nakerude_png",
-    "code": "AR-317",
-    "category": "ATTACK_RIDE",
-    "era": "HEISEI_P1",
-    "nameEn": "DEN-O NAKERUDE",
-    "nameJp": "デンオウ",
-    "nameCn": "电王·为你哭泣!",
-    "subtitle": "ATTACK RIDE",
-    "crest": "DENO",
-    "primaryColor": "#fb7185",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#fb7185",
-    "voicePrefix": "ATTACK RIDE",
-    "voiceName": "DEN-O NAKERUDE",
-    "voiceJp": "デンオウ",
-    "barcode": "100101100111011111",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/attackride_den-o_nakerude_png.webp",
-    "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_nakerude.mp3",
-      "attack.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 电王·为你哭泣! (DEN-O NAKERUDE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "attackride_den-o_ore_sanjou_png",
-    "code": "AR-317",
-    "category": "ATTACK_RIDE",
-    "era": "HEISEI_P1",
-    "nameEn": "DEN-O ORE SANJOU",
-    "nameJp": "デンオウ",
-    "nameCn": "电王·老子参上!",
-    "subtitle": "ATTACK RIDE",
-    "crest": "DENO",
-    "primaryColor": "#fb7185",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#fb7185",
-    "voicePrefix": "ATTACK RIDE",
-    "voiceName": "DEN-O ORE SANJOU",
-    "voiceJp": "デンオウ",
-    "barcode": "110001010000001100",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/attackride_den-o_ore_sanjou_png.webp",
-    "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_ore_sanjou.mp3",
-      "attack.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 电王·老子参上! (DEN-O ORE SANJOU) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "attackride_den-o_tsuppari_png",
-    "code": "AR-317",
-    "category": "ATTACK_RIDE",
-    "era": "HEISEI_P1",
-    "nameEn": "DEN-O TSUPPARI",
-    "nameJp": "デンオウ",
-    "nameCn": "电王·突进推掌",
-    "subtitle": "ATTACK RIDE",
-    "crest": "DENO",
-    "primaryColor": "#fb7185",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#fb7185",
-    "voicePrefix": "ATTACK RIDE",
-    "voiceName": "DEN-O TSUPPARI",
-    "voiceJp": "デンオウ",
-    "barcode": "010010100101010001",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/attackride_den-o_tsuppari_png.webp",
-    "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_tsuppari.mp3",
-      "attack.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 电王·突进推掌 (DEN-O TSUPPARI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "attackride_den-o_utchari_png",
-    "code": "AR-317",
-    "category": "ATTACK_RIDE",
-    "era": "HEISEI_P1",
-    "nameEn": "DEN-O UTCHARI",
-    "nameJp": "デンオウ",
-    "nameCn": "电王·过肩摔",
-    "subtitle": "ATTACK RIDE",
-    "crest": "DENO",
-    "primaryColor": "#fb7185",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#fb7185",
-    "voicePrefix": "ATTACK RIDE",
-    "voiceName": "DEN-O UTCHARI",
-    "voiceJp": "デンオウ",
-    "barcode": "010100011000111000",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/attackride_den-o_utchari_png.webp",
-    "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_utchari.mp3",
-      "attack.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 电王·过肩摔 (DEN-O UTCHARI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "ATTACK RIDE · 甲斗·超加速 (Clock Up) (KABUTO CLOCK UP) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "attackride_amazon_gaga_no_udewa_png",
@@ -6460,69 +5686,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/attackride_amazon_gaga_no_udewa_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_gaga_no_udewa.mp3",
+      "real_prefix_attackride.wav",
+      "real_ar_gaga.wav",
       "attack.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 亚马逊·嘎嘎臂环 (AMAZON GAGA NO UDEWA) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "attackride_diend_barrier_png",
-    "code": "AR-350",
-    "category": "ATTACK_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "DIEND BARRIER",
-    "nameJp": "ディエンド",
-    "nameCn": "终骑 (Diend)·屏障",
-    "subtitle": "ATTACK RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#06b6d4",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#06b6d4",
-    "voicePrefix": "ATTACK RIDE",
-    "voiceName": "DIEND BARRIER",
-    "voiceJp": "ディエンド",
-    "barcode": "010101000100110010",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/attackride_diend_barrier_png.webp",
-    "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_barrier.mp3",
-      "attack.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 终骑 (Diend)·屏障 (DIEND BARRIER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "attackride_diend_crossattack_png",
-    "code": "AR-350",
-    "category": "ATTACK_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "DIEND CROSSATTACK",
-    "nameJp": "ディエンド",
-    "nameCn": "终骑 (Diend)·交叉攻击",
-    "subtitle": "ATTACK RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#06b6d4",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#06b6d4",
-    "voicePrefix": "ATTACK RIDE",
-    "voiceName": "DIEND CROSSATTACK",
-    "voiceJp": "ディエンド",
-    "barcode": "110101001001000010",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/attackride_diend_crossattack_png.webp",
-    "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_crossattack.mp3",
-      "attack.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 终骑 (Diend)·交叉攻击 (DIEND CROSSATTACK) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "ATTACK RIDE · 亚马逊·嘎嘎臂环 (AMAZON GAGA NO UDEWA) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "attackride_diend_diend_blast_png",
@@ -6544,13 +5713,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/attackride_diend_diend_blast_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_blast.mp3",
+      "real_prefix_attackride.wav",
+      "real_ar_blast.wav",
       "attack.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 终骑 (Diend)·射击 (DIEND DIEND BLAST) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "ATTACK RIDE · 终骑 (Diend)·射击 (DIEND DIEND BLAST) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "attackride_diend_diend_neo_blast_png",
@@ -6572,13 +5740,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/attackride_diend_diend_neo_blast_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_blast.mp3",
+      "real_prefix_attackride.wav",
+      "real_ar_blast.wav",
       "attack.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 终骑 (Diend)·射击 (DIEND DIEND NEO BLAST) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "ATTACK RIDE · 终骑 (Diend)·射击 (DIEND DIEND NEO BLAST) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "attackride_diend_illusion_png",
@@ -6600,13 +5767,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/attackride_diend_illusion_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_illusion.mp3",
+      "real_prefix_attackride.wav",
+      "real_ar_illusion.wav",
       "attack.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 终骑 (Diend)·分身 (DIEND ILLUSION) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "ATTACK RIDE · 终骑 (Diend)·分身 (DIEND ILLUSION) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "attackride_diend_invisible_png",
@@ -6628,69 +5794,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/attackride_diend_invisible_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_invisible.mp3",
+      "real_prefix_attackride.wav",
+      "real_ar_invisible.wav",
       "attack.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 终骑 (Diend)·隐身 (DIEND INVISIBLE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "attackride_diend_neo_barrier_png",
-    "code": "AR-350",
-    "category": "ATTACK_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "DIEND NEO BARRIER",
-    "nameJp": "ディエンド",
-    "nameCn": "终骑 (Diend)·屏障",
-    "subtitle": "ATTACK RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#06b6d4",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#06b6d4",
-    "voicePrefix": "ATTACK RIDE",
-    "voiceName": "DIEND NEO BARRIER",
-    "voiceJp": "ディエンド",
-    "barcode": "100110100100110111",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/attackride_diend_neo_barrier_png.webp",
-    "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_barrier.mp3",
-      "attack.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 终骑 (Diend)·屏障 (DIEND NEO BARRIER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
-  },
-  {
-    "id": "attackride_diend_neo_crossattack_png",
-    "code": "AR-350",
-    "category": "ATTACK_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "DIEND NEO CROSSATTACK",
-    "nameJp": "ディエンド",
-    "nameCn": "终骑 (Diend)·交叉攻击",
-    "subtitle": "ATTACK RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#06b6d4",
-    "secondaryColor": "#f8fafc",
-    "glowColor": "#06b6d4",
-    "voicePrefix": "ATTACK RIDE",
-    "voiceName": "DIEND NEO CROSSATTACK",
-    "voiceJp": "ディエンド",
-    "barcode": "000001101010101100",
-    "sfxProfile": "DECADE",
-    "imageUrl": "/cards/attackride_diend_neo_crossattack_png.webp",
-    "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_crossattack.mp3",
-      "attack.mp3"
-    ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 终骑 (Diend)·交叉攻击 (DIEND NEO CROSSATTACK) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "ATTACK RIDE · 终骑 (Diend)·隐身 (DIEND INVISIBLE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "attackride_diend_neo_illusion_png",
@@ -6712,13 +5821,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/attackride_diend_neo_illusion_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_illusion.mp3",
+      "real_prefix_attackride.wav",
+      "real_ar_illusion.wav",
       "attack.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 终骑 (Diend)·分身 (DIEND NEO ILLUSION) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "ATTACK RIDE · 终骑 (Diend)·分身 (DIEND NEO ILLUSION) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "attackride_diend_neo_invisible_png",
@@ -6740,13 +5848,90 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/attackride_diend_neo_invisible_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_invisible.mp3",
+      "real_prefix_attackride.wav",
+      "real_ar_invisible.wav",
       "attack.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 终骑 (Diend)·隐身 (DIEND NEO INVISIBLE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "ATTACK RIDE · 终骑 (Diend)·隐身 (DIEND NEO INVISIBLE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
+  },
+  {
+    "id": "attackride_ryuki_advent_png",
+    "code": "AR-352",
+    "category": "ATTACK_RIDE",
+    "era": "HEISEI_P1",
+    "nameEn": "RYUKI ADVENT",
+    "nameJp": "リュウキ",
+    "nameCn": "龙骑·契约降临",
+    "subtitle": "ATTACK RIDE",
+    "crest": "RYUKI",
+    "primaryColor": "#dc2626",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#dc2626",
+    "voicePrefix": "ATTACK RIDE",
+    "voiceName": "RYUKI ADVENT",
+    "voiceJp": "リュウキ",
+    "barcode": "101010010101111011",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/attackride_ryuki_advent_png.webp",
+    "audioClips": [
+      "real_prefix_attackride.wav",
+      "attack.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "ATTACK RIDE · 龙骑·契约降临 (RYUKI ADVENT) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "attackride_ryuki_strike_vent_png",
+    "code": "AR-352",
+    "category": "ATTACK_RIDE",
+    "era": "HEISEI_P1",
+    "nameEn": "RYUKI STRIKE VENT",
+    "nameJp": "リュウキ",
+    "nameCn": "龙骑·攻击降临",
+    "subtitle": "ATTACK RIDE",
+    "crest": "RYUKI",
+    "primaryColor": "#dc2626",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#dc2626",
+    "voicePrefix": "ATTACK RIDE",
+    "voiceName": "RYUKI STRIKE VENT",
+    "voiceJp": "リュウキ",
+    "barcode": "111011010000100110",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/attackride_ryuki_strike_vent_png.webp",
+    "audioClips": [
+      "real_prefix_attackride.wav",
+      "attack.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "ATTACK RIDE · 龙骑·攻击降临 (RYUKI STRIKE VENT) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "attackride_faiz_auto_vajin_png",
+    "code": "AR-353",
+    "category": "ATTACK_RIDE",
+    "era": "HEISEI_P1",
+    "nameEn": "FAIZ AUTO VAJIN",
+    "nameJp": "ファイズ",
+    "nameCn": "假面骑士555·机动天马",
+    "subtitle": "ATTACK RIDE",
+    "crest": "FAIZ",
+    "primaryColor": "#f87171",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#f87171",
+    "voicePrefix": "ATTACK RIDE",
+    "voiceName": "FAIZ AUTO VAJIN",
+    "voiceJp": "ファイズ",
+    "barcode": "100001000000010110",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/attackride_faiz_auto_vajin_png.webp",
+    "audioClips": [
+      "real_prefix_attackride.wav",
+      "attack.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "ATTACK RIDE · 假面骑士555·机动天马 (FAIZ AUTO VAJIN) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "attackride_g4_gigant_png",
@@ -6754,7 +5939,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "ATTACK_RIDE",
     "era": "SECONDARY",
     "nameEn": "G4 GIGANT",
-    "nameJp": "ジーフォー",
+    "nameJp": "G4",
     "nameCn": "假面骑士G4·巨炮 (Gigant)",
     "subtitle": "ATTACK RIDE",
     "crest": "DECADE",
@@ -6763,102 +5948,276 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#64748b",
     "voicePrefix": "ATTACK RIDE",
     "voiceName": "G4 GIGANT",
-    "voiceJp": "ジーフォー",
+    "voiceJp": "G4",
     "barcode": "001100000101000110",
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/attackride_g4_gigant_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_gigant.mp3",
-      "attack.mp3"
+      "real_prefix_attackride.wav",
+      "real_ar_gigant.wav"
     ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 假面骑士G4·巨炮 (Gigant) (G4 GIGANT) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "ATTACK RIDE · 假面骑士G4·巨炮 (Gigant) (G4 GIGANT) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
-    "id": "attackride_kaixa_side_basshar_png",
-    "code": "AR-356",
+    "id": "attackride_blade_mach_png",
+    "code": "AR-354",
     "category": "ATTACK_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "KAIXA SIDE BASSHAR",
-    "nameJp": "カイザ",
-    "nameCn": "凯撒 (913)·机动边车",
+    "era": "HEISEI_P1",
+    "nameEn": "BLADE MACH",
+    "nameJp": "ブレイド",
+    "nameCn": "剑",
     "subtitle": "ATTACK RIDE",
-    "crest": "FAIZ",
-    "primaryColor": "#facc15",
+    "crest": "BLADE",
+    "primaryColor": "#3b82f6",
     "secondaryColor": "#f8fafc",
-    "glowColor": "#facc15",
+    "glowColor": "#3b82f6",
     "voicePrefix": "ATTACK RIDE",
-    "voiceName": "KAIXA SIDE BASSHAR",
-    "voiceJp": "カイザ",
-    "barcode": "100010101101011000",
+    "voiceName": "BLADE MACH",
+    "voiceJp": "ブレイド",
+    "barcode": "010101100011110110",
     "sfxProfile": "DECADE",
-    "imageUrl": "/cards/attackride_kaixa_side_basshar_png.webp",
+    "imageUrl": "/cards/attackride_blade_mach_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_atk_side_basshar.mp3",
+      "real_prefix_attackride.wav",
       "attack.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · 凯撒 (913)·机动边车 (KAIXA SIDE BASSHAR) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "ATTACK RIDE · 剑 (BLADE MACH) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
-    "id": "kaijinride_eagle_undead_png",
-    "code": "AR-367",
+    "id": "attackride_blade_metal_png",
+    "code": "AR-354",
     "category": "ATTACK_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "EAGLE UNDEAD",
-    "nameJp": "イーグルアンデッド",
-    "nameCn": "怪人驾驭·鹰不死兽",
-    "subtitle": "KAIJIN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#eab308",
+    "era": "HEISEI_P1",
+    "nameEn": "BLADE METAL",
+    "nameJp": "ブレイド",
+    "nameCn": "剑",
+    "subtitle": "ATTACK RIDE",
+    "crest": "BLADE",
+    "primaryColor": "#3b82f6",
     "secondaryColor": "#f8fafc",
-    "glowColor": "#eab308",
-    "voicePrefix": "KAIJIN RIDE",
-    "voiceName": "EAGLE UNDEAD",
-    "voiceJp": "イーグルアンデッド",
-    "barcode": "000111000110011001",
+    "glowColor": "#3b82f6",
+    "voicePrefix": "ATTACK RIDE",
+    "voiceName": "BLADE METAL",
+    "voiceJp": "ブレイド",
+    "barcode": "001101100010001001",
     "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kaijinride_eagle_undead_png.webp",
+    "imageUrl": "/cards/attackride_blade_metal_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_rider_eagle_undead.mp3",
+      "real_prefix_attackride.wav",
       "attack.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAIJIN RIDE · 怪人驾驭·鹰不死兽 (EAGLE UNDEAD) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "ATTACK RIDE · 剑 (BLADE METAL) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
-    "id": "kaijinride_moose_fangire_png",
-    "code": "AR-367",
+    "id": "attackride_hibiki_ongekibou_rekka_png",
+    "code": "AR-355",
     "category": "ATTACK_RIDE",
-    "era": "SECONDARY",
-    "nameEn": "MOOSE FANGIRE",
-    "nameJp": "ムースファンガイア",
-    "nameCn": "怪人驾驭·驼鹿牙血鬼",
-    "subtitle": "KAIJIN RIDE",
-    "crest": "DECADE",
-    "primaryColor": "#94a3b8",
+    "era": "HEISEI_P1",
+    "nameEn": "HIBIKI ONGEKIBOU REKKA",
+    "nameJp": "ヒビキ",
+    "nameCn": "响鬼",
+    "subtitle": "ATTACK RIDE",
+    "crest": "HIBIKI",
+    "primaryColor": "#a855f7",
     "secondaryColor": "#f8fafc",
-    "glowColor": "#94a3b8",
-    "voicePrefix": "KAIJIN RIDE",
-    "voiceName": "MOOSE FANGIRE",
-    "voiceJp": "ムースファンガイア",
-    "barcode": "001001010010000110",
+    "glowColor": "#a855f7",
+    "voicePrefix": "ATTACK RIDE",
+    "voiceName": "HIBIKI ONGEKIBOU REKKA",
+    "voiceJp": "ヒビキ",
+    "barcode": "111010001110000100",
     "sfxProfile": "DECADE",
-    "imageUrl": "/cards/kaijinride_moose_fangire_png.webp",
+    "imageUrl": "/cards/attackride_hibiki_ongekibou_rekka_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_rider_moose_fangire.mp3",
+      "real_prefix_attackride.wav",
       "attack.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "KAIJIN RIDE · 怪人驾驭·驼鹿牙血鬼 (MOOSE FANGIRE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": false,
+    "description": "ATTACK RIDE · 响鬼 (HIBIKI ONGEKIBOU REKKA) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "attackride_hibiki_onibi_png",
+    "code": "AR-355",
+    "category": "ATTACK_RIDE",
+    "era": "HEISEI_P1",
+    "nameEn": "HIBIKI ONIBI",
+    "nameJp": "ヒビキ",
+    "nameCn": "响鬼",
+    "subtitle": "ATTACK RIDE",
+    "crest": "HIBIKI",
+    "primaryColor": "#a855f7",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#a855f7",
+    "voicePrefix": "ATTACK RIDE",
+    "voiceName": "HIBIKI ONIBI",
+    "voiceJp": "ヒビキ",
+    "barcode": "001010110110100111",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/attackride_hibiki_onibi_png.webp",
+    "audioClips": [
+      "real_prefix_attackride.wav",
+      "attack.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "ATTACK RIDE · 响鬼 (HIBIKI ONIBI) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "attackride_den-o_bokuni_tsurarete_miru_png",
+    "code": "AR-357",
+    "category": "ATTACK_RIDE",
+    "era": "HEISEI_P1",
+    "nameEn": "DEN-O BOKUNI TSURARETE MIRU",
+    "nameJp": "デンオウ",
+    "nameCn": "电王·你愿意上钩吗?",
+    "subtitle": "ATTACK RIDE",
+    "crest": "DENO",
+    "primaryColor": "#fb7185",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#fb7185",
+    "voicePrefix": "ATTACK RIDE",
+    "voiceName": "DEN-O BOKUNI TSURARETE MIRU",
+    "voiceJp": "デンオウ",
+    "barcode": "011000010001001001",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/attackride_den-o_bokuni_tsurarete_miru_png.webp",
+    "audioClips": [
+      "real_prefix_attackride.wav",
+      "attack.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "ATTACK RIDE · 电王·你愿意上钩吗? (DEN-O BOKUNI TSURARETE MIRU) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "attackride_den-o_kotaewa_kiite_nai_png",
+    "code": "AR-357",
+    "category": "ATTACK_RIDE",
+    "era": "HEISEI_P1",
+    "nameEn": "DEN-O KOTAEWA KIITE NAI",
+    "nameJp": "デンオウ",
+    "nameCn": "电王·我不听回答!",
+    "subtitle": "ATTACK RIDE",
+    "crest": "DENO",
+    "primaryColor": "#fb7185",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#fb7185",
+    "voicePrefix": "ATTACK RIDE",
+    "voiceName": "DEN-O KOTAEWA KIITE NAI",
+    "voiceJp": "デンオウ",
+    "barcode": "011010111111011110",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/attackride_den-o_kotaewa_kiite_nai_png.webp",
+    "audioClips": [
+      "real_prefix_attackride.wav",
+      "attack.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "ATTACK RIDE · 电王·我不听回答! (DEN-O KOTAEWA KIITE NAI) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "attackride_den-o_nakerude_png",
+    "code": "AR-357",
+    "category": "ATTACK_RIDE",
+    "era": "HEISEI_P1",
+    "nameEn": "DEN-O NAKERUDE",
+    "nameJp": "デンオウ",
+    "nameCn": "电王·为你哭泣!",
+    "subtitle": "ATTACK RIDE",
+    "crest": "DENO",
+    "primaryColor": "#fb7185",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#fb7185",
+    "voicePrefix": "ATTACK RIDE",
+    "voiceName": "DEN-O NAKERUDE",
+    "voiceJp": "デンオウ",
+    "barcode": "100101100111011111",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/attackride_den-o_nakerude_png.webp",
+    "audioClips": [
+      "real_prefix_attackride.wav",
+      "attack.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "ATTACK RIDE · 电王·为你哭泣! (DEN-O NAKERUDE) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "attackride_den-o_ore_sanjou_png",
+    "code": "AR-357",
+    "category": "ATTACK_RIDE",
+    "era": "HEISEI_P1",
+    "nameEn": "DEN-O ORE SANJOU",
+    "nameJp": "デンオウ",
+    "nameCn": "电王·老子参上!",
+    "subtitle": "ATTACK RIDE",
+    "crest": "DENO",
+    "primaryColor": "#fb7185",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#fb7185",
+    "voicePrefix": "ATTACK RIDE",
+    "voiceName": "DEN-O ORE SANJOU",
+    "voiceJp": "デンオウ",
+    "barcode": "110001010000001100",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/attackride_den-o_ore_sanjou_png.webp",
+    "audioClips": [
+      "real_prefix_attackride.wav",
+      "attack.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "ATTACK RIDE · 电王·老子参上! (DEN-O ORE SANJOU) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "attackride_den-o_tsuppari_png",
+    "code": "AR-357",
+    "category": "ATTACK_RIDE",
+    "era": "HEISEI_P1",
+    "nameEn": "DEN-O TSUPPARI",
+    "nameJp": "デンオウ",
+    "nameCn": "电王",
+    "subtitle": "ATTACK RIDE",
+    "crest": "DENO",
+    "primaryColor": "#fb7185",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#fb7185",
+    "voicePrefix": "ATTACK RIDE",
+    "voiceName": "DEN-O TSUPPARI",
+    "voiceJp": "デンオウ",
+    "barcode": "010010100101010001",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/attackride_den-o_tsuppari_png.webp",
+    "audioClips": [
+      "real_prefix_attackride.wav",
+      "attack.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "ATTACK RIDE · 电王 (DEN-O TSUPPARI) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "attackride_den-o_utchari_png",
+    "code": "AR-357",
+    "category": "ATTACK_RIDE",
+    "era": "HEISEI_P1",
+    "nameEn": "DEN-O UTCHARI",
+    "nameJp": "デンオウ",
+    "nameCn": "电王",
+    "subtitle": "ATTACK RIDE",
+    "crest": "DENO",
+    "primaryColor": "#fb7185",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#fb7185",
+    "voicePrefix": "ATTACK RIDE",
+    "voiceName": "DEN-O UTCHARI",
+    "voiceJp": "デンオウ",
+    "barcode": "010100011000111000",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/attackride_den-o_utchari_png.webp",
+    "audioClips": [
+      "real_prefix_attackride.wav",
+      "attack.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "ATTACK RIDE · 电王 (DEN-O UTCHARI) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "attackride_gekijyouban_png",
@@ -6867,7 +6226,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "era": "SECONDARY",
     "nameEn": "GEKIJYOUBAN",
     "nameJp": "GEKIJYOUBAN",
-    "nameCn": "Gekijyouban",
+    "nameCn": "Gekijyouban·剧场版",
     "subtitle": "ATTACK RIDE",
     "crest": "DECADE",
     "primaryColor": "#e60064",
@@ -6880,13 +6239,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/attackride_gekijyouban_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_attackride.wav",
       "effect_gekijoban.mp3",
       "attack.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · Gekijyouban (GEKIJYOUBAN) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "ATTACK RIDE · Gekijyouban·剧场版 (GEKIJYOUBAN) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "attackride_televikun_png",
@@ -6895,7 +6253,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "era": "SECONDARY",
     "nameEn": "TELEVIKUN",
     "nameJp": "TELEVIKUN",
-    "nameCn": "Televikun",
+    "nameCn": "Televikun·电视君",
     "subtitle": "ATTACK RIDE",
     "crest": "DECADE",
     "primaryColor": "#e60064",
@@ -6908,13 +6266,142 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/attackride_televikun_png.webp",
     "audioClips": [
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_attackride.wav",
       "effect_terebikun.mp3",
       "attack.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "ATTACK RIDE · Televikun (TELEVIKUN) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "ATTACK RIDE · Televikun·电视君 (TELEVIKUN) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
+  },
+  {
+    "id": "attackride_diend_barrier_png",
+    "code": "AR-390",
+    "category": "ATTACK_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "DIEND BARRIER",
+    "nameJp": "ディエンド",
+    "nameCn": "终骑 (Diend)·屏障",
+    "subtitle": "ATTACK RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#06b6d4",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#06b6d4",
+    "voicePrefix": "ATTACK RIDE",
+    "voiceName": "DIEND BARRIER",
+    "voiceJp": "ディエンド",
+    "barcode": "010101000100110010",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/attackride_diend_barrier_png.webp",
+    "audioClips": [
+      "real_prefix_attackride.wav",
+      "attack.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "ATTACK RIDE · 终骑 (Diend)·屏障 (DIEND BARRIER) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "attackride_diend_crossattack_png",
+    "code": "AR-390",
+    "category": "ATTACK_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "DIEND CROSSATTACK",
+    "nameJp": "ディエンド",
+    "nameCn": "终骑 (Diend)·交叉攻击",
+    "subtitle": "ATTACK RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#06b6d4",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#06b6d4",
+    "voicePrefix": "ATTACK RIDE",
+    "voiceName": "DIEND CROSSATTACK",
+    "voiceJp": "ディエンド",
+    "barcode": "110101001001000010",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/attackride_diend_crossattack_png.webp",
+    "audioClips": [
+      "real_prefix_attackride.wav",
+      "attack.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "ATTACK RIDE · 终骑 (Diend)·交叉攻击 (DIEND CROSSATTACK) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "attackride_diend_neo_barrier_png",
+    "code": "AR-390",
+    "category": "ATTACK_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "DIEND NEO BARRIER",
+    "nameJp": "ディエンド",
+    "nameCn": "终骑 (Diend)·屏障",
+    "subtitle": "ATTACK RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#06b6d4",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#06b6d4",
+    "voicePrefix": "ATTACK RIDE",
+    "voiceName": "DIEND NEO BARRIER",
+    "voiceJp": "ディエンド",
+    "barcode": "100110100100110111",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/attackride_diend_neo_barrier_png.webp",
+    "audioClips": [
+      "real_prefix_attackride.wav",
+      "attack.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "ATTACK RIDE · 终骑 (Diend)·屏障 (DIEND NEO BARRIER) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "attackride_diend_neo_crossattack_png",
+    "code": "AR-390",
+    "category": "ATTACK_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "DIEND NEO CROSSATTACK",
+    "nameJp": "ディエンド",
+    "nameCn": "终骑 (Diend)·交叉攻击",
+    "subtitle": "ATTACK RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#06b6d4",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#06b6d4",
+    "voicePrefix": "ATTACK RIDE",
+    "voiceName": "DIEND NEO CROSSATTACK",
+    "voiceJp": "ディエンド",
+    "barcode": "000001101010101100",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/attackride_diend_neo_crossattack_png.webp",
+    "audioClips": [
+      "real_prefix_attackride.wav",
+      "attack.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "ATTACK RIDE · 终骑 (Diend)·交叉攻击 (DIEND NEO CROSSATTACK) — 真实剧版卡面（配原版通用变身器音效）。"
+  },
+  {
+    "id": "attackride_kaixa_side_basshar_png",
+    "code": "AR-396",
+    "category": "ATTACK_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "KAIXA SIDE BASSHAR",
+    "nameJp": "カイザ",
+    "nameCn": "凯撒 (913)",
+    "subtitle": "ATTACK RIDE",
+    "crest": "FAIZ",
+    "primaryColor": "#facc15",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#facc15",
+    "voicePrefix": "ATTACK RIDE",
+    "voiceName": "KAIXA SIDE BASSHAR",
+    "voiceJp": "カイザ",
+    "barcode": "100010101101011000",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/attackride_kaixa_side_basshar_png.webp",
+    "audioClips": [
+      "real_prefix_attackride.wav",
+      "attack.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "ATTACK RIDE · 凯撒 (913) (KAIXA SIDE BASSHAR) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "final_formride_all_rider_png",
@@ -6936,13 +6423,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/final_formride_all_rider_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_raido.mp3",
-      "lap_effect_decade.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_ffr.wav",
+      "real_ffr_allriders.wav",
+      "real_transform_ffr.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL FORM RIDE · 最终形态·全骑士合体 (ALL RIDER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL FORM RIDE · 最终形态·全骑士合体 (ALL RIDER) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_formride_decadriver_png",
@@ -6964,13 +6450,38 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/final_formride_decadriver_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_raido.mp3",
+      "real_prefix_ffr.wav",
       "lap_effect_decade.mp3",
-      "effect_finalform2.mp3"
+      "real_transform_ffr.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL FORM RIDE · 最终形态·帝骑驱动器 (DECADRIVER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL FORM RIDE · 最终形态·帝骑驱动器 (DECADRIVER) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
+  },
+  {
+    "id": "kaijinride_eagle_undead_png",
+    "code": "AR-410",
+    "category": "ATTACK_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "EAGLE UNDEAD",
+    "nameJp": "EAGLE UNDEAD",
+    "nameCn": "Eagle Undead",
+    "subtitle": "KAIJIN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAIJIN RIDE",
+    "voiceName": "EAGLE UNDEAD",
+    "voiceJp": "EAGLE UNDEAD",
+    "barcode": "000111000110011001",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kaijinride_eagle_undead_png.webp",
+    "audioClips": [
+      "real_prefix_attackride.wav",
+      "attack.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAIJIN RIDE · Eagle Undead (EAGLE UNDEAD) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "final_formride_kuuga_gouram_png",
@@ -6992,13 +6503,38 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/final_formride_kuuga_gouram_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_raido.mp3",
+      "real_prefix_ffr.wav",
       "lap_effect_kuga.mp3",
-      "effect_finalform2.mp3"
+      "real_transform_ffr.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL FORM RIDE · 最终形态·空我哥莱姆 (KUUGA GOURAM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL FORM RIDE · 最终形态·空我哥莱姆 (KUUGA GOURAM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
+  },
+  {
+    "id": "kaijinride_moose_fangire_png",
+    "code": "AR-410",
+    "category": "ATTACK_RIDE",
+    "era": "SECONDARY",
+    "nameEn": "MOOSE FANGIRE",
+    "nameJp": "MOOSE FANGIRE",
+    "nameCn": "Moose Fangire",
+    "subtitle": "KAIJIN RIDE",
+    "crest": "DECADE",
+    "primaryColor": "#e60064",
+    "secondaryColor": "#f8fafc",
+    "glowColor": "#ff1f7a",
+    "voicePrefix": "KAIJIN RIDE",
+    "voiceName": "MOOSE FANGIRE",
+    "voiceJp": "MOOSE FANGIRE",
+    "barcode": "001001010010000110",
+    "sfxProfile": "DECADE",
+    "imageUrl": "/cards/kaijinride_moose_fangire_png.webp",
+    "audioClips": [
+      "real_prefix_attackride.wav",
+      "attack.mp3"
+    ],
+    "hasOriginalVoice": false,
+    "description": "KAIJIN RIDE · Moose Fangire (MOOSE FANGIRE) — 真实剧版卡面（配原版通用变身器音效）。"
   },
   {
     "id": "final_formride_agito_tornador_png",
@@ -7020,13 +6556,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/final_formride_agito_tornador_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_raido.mp3",
+      "real_prefix_ffr.wav",
       "lap_effect_agito.mp3",
-      "effect_finalform2.mp3"
+      "real_transform_ffr.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL FORM RIDE · 最终形态·亚极陀龙卷风 (AGITO TORNADOR) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL FORM RIDE · 最终形态·亚极陀龙卷风 (AGITO TORNADOR) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_formride_ryuki_dragreder_png",
@@ -7048,13 +6583,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/final_formride_ryuki_dragreder_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_raido.mp3",
+      "real_prefix_ffr.wav",
       "lap_effect_ruki.mp3",
-      "effect_finalform2.mp3"
+      "real_transform_ffr.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL FORM RIDE · 最终形态·龙骑无双龙 (RYUKI DRAGREDER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL FORM RIDE · 最终形态·龙骑无双龙 (RYUKI DRAGREDER) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_formride_faiz_blaster_png",
@@ -7076,13 +6610,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/final_formride_faiz_blaster_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_raido.mp3",
+      "real_prefix_ffr.wav",
       "lap_effect_555.mp3",
-      "effect_finalform2.mp3"
+      "real_transform_ffr.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL FORM RIDE · 最终形态·555爆裂炮 (FAIZ BLASTER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL FORM RIDE · 最终形态·555爆裂炮 (FAIZ BLASTER) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_formride_blade_blade_png",
@@ -7104,13 +6637,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/final_formride_blade_blade_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_raido.mp3",
+      "real_prefix_ffr.wav",
       "lap_effect_blade.mp3",
-      "effect_finalform2.mp3"
+      "real_transform_ffr.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL FORM RIDE · 最终形态·剑之巨刃 (BLADE BLADE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL FORM RIDE · 最终形态·剑之巨刃 (BLADE BLADE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_formride_hibiki_ongekiko_png",
@@ -7132,13 +6664,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/final_formride_hibiki_ongekiko_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_raido.mp3",
+      "real_prefix_ffr.wav",
       "lap_effect_hibiki.mp3",
-      "effect_finalform2.mp3"
+      "real_transform_ffr.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL FORM RIDE · 最终形态·响鬼音击鼓 (HIBIKI ONGEKIKO) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL FORM RIDE · 最终形态·响鬼音击鼓 (HIBIKI ONGEKIKO) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_formride_zecter_kabuto_png",
@@ -7160,13 +6691,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/final_formride_zecter_kabuto_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_raido.mp3",
+      "real_prefix_ffr.wav",
       "lap_effect_kabuto.mp3",
-      "effect_finalform2.mp3"
+      "real_transform_ffr.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL FORM RIDE · 最终形态·甲斗昆虫仪 (ZECTER KABUTO) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL FORM RIDE · 最终形态·甲斗昆虫仪 (ZECTER KABUTO) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_formride_denliner_png",
@@ -7188,13 +6718,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/final_formride_denliner_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_raido.mp3",
+      "real_prefix_ffr.wav",
       "lap_effect_denoh.mp3",
-      "effect_finalform2.mp3"
+      "real_transform_ffr.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL FORM RIDE · 最终形态·电班列 (DENLINER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL FORM RIDE · 最终形态·电班列 (DENLINER) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_formride_momotaros_png",
@@ -7216,13 +6745,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/final_formride_momotaros_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_raido.mp3",
+      "real_prefix_ffr.wav",
       "lap_effect_denoh.mp3",
-      "effect_finalform2.mp3"
+      "real_transform_ffr.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL FORM RIDE · 最终形态·桃塔罗斯 (MOMOTAROS) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL FORM RIDE · 最终形态·桃塔罗斯 (MOMOTAROS) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_formride_kiva_arrow_png",
@@ -7244,13 +6772,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/final_formride_kiva_arrow_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_raido.mp3",
+      "real_prefix_ffr.wav",
       "lap_effect_kiva.mp3",
-      "effect_finalform2.mp3"
+      "real_transform_ffr.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL FORM RIDE · 最终形态·月骑魔皇弓 (KIVA ARROW) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL FORM RIDE · 最终形态·月骑魔皇弓 (KIVA ARROW) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_formride_kamen_rider_w_png",
@@ -7272,13 +6799,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "DECADE",
     "imageUrl": "/cards/final_formride_kamen_rider_w_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_raido.mp3",
-      "lap_effect_riderw.mp3",
-      "effect_finalform2.mp3"
+      "real_prefix_ffr.wav",
+      "real_far_w.wav",
+      "real_transform_ffr.wav"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL FORM RIDE · 最终形态·W分体 (KAMEN RIDER W) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL FORM RIDE · 最终形态·W分体 (KAMEN RIDER W) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_decade_png",
@@ -7300,14 +6826,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_decade_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_decade.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·帝骑 (DECADE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·帝骑 (DECADE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_kuuga_png",
@@ -7329,14 +6853,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_kuuga_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_kuga.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·空我 (KUUGA) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·空我 (KUUGA) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_agito_png",
@@ -7358,14 +6880,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_agito_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_agito.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·亚极陀 (AGITO) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·亚极陀 (AGITO) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_ryuki_png",
@@ -7387,14 +6907,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_ryuki_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_ruki.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·龙骑 (RYUKI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·龙骑 (RYUKI) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_faiz_png",
@@ -7416,14 +6934,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_faiz_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_555.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士555 (FAIZ) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士555 (FAIZ) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_blade_png",
@@ -7445,14 +6961,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_blade_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_blade.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·剑 (BLADE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·剑 (BLADE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_hibiki_png",
@@ -7474,14 +6988,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_hibiki_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_hibiki.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·响鬼 (HIBIKI) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·响鬼 (HIBIKI) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_kabuto_png",
@@ -7503,14 +7015,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_kabuto_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_kabuto.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·甲斗 (KABUTO) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·甲斗 (KABUTO) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_den-o_png",
@@ -7532,14 +7042,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_den-o_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_denoh.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·电王 (DEN-O) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·电王 (DEN-O) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_kiva_png",
@@ -7561,14 +7069,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_kiva_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_kiva.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·月骑 (KIVA) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·月骑 (KIVA) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_w_png",
@@ -7590,14 +7096,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_w_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "lap_effect_riderw.mp3",
+      "real_prefix_far.wav",
+      "real_far_w.wav",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士W (W) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士W (W) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_ooo_png",
@@ -7619,14 +7123,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_ooo_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "lap_effect_ooo.mp3",
+      "real_prefix_far.wav",
+      "real_far_ooo.wav",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·欧兹 (OOO) (OOO) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·欧兹 (OOO) (OOO) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_fourze_png",
@@ -7648,14 +7150,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_fourze_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_lap_fourze.mp3",
+      "real_prefix_far.wav",
+      "real_far_fourze.wav",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·卌骑 (Fourze) (FOURZE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·卌骑 (Fourze) (FOURZE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_wizard_png",
@@ -7677,14 +7177,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_wizard_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_lap_wizard.mp3",
+      "real_prefix_far.wav",
+      "real_far_wizard.wav",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·巫骑 (Wizard) (WIZARD) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·巫骑 (Wizard) (WIZARD) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_gaim_png",
@@ -7692,7 +7190,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "FINAL_ATTACK_RIDE",
     "era": "HEISEI_P2",
     "nameEn": "GAIM",
-    "nameJp": "ガイム",
+    "nameJp": "鎧武",
     "nameCn": "最终必杀·铠武",
     "subtitle": "FINAL ATTACK RIDE",
     "crest": "DECADE",
@@ -7701,19 +7199,17 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#f97316",
     "voicePrefix": "FINAL ATTACK RIDE",
     "voiceName": "GAIM",
-    "voiceJp": "ガイム",
+    "voiceJp": "鎧武",
     "barcode": "110000000000100100",
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_gaim_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_lap_gaim.mp3",
+      "real_prefix_far.wav",
+      "real_far_gaim.wav",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·铠武 (GAIM) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·铠武 (GAIM) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_drive_png",
@@ -7735,14 +7231,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_drive_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_lap_drive.mp3",
+      "real_prefix_far.wav",
+      "real_far_drive.wav",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·驰骑 (Drive) (DRIVE) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·驰骑 (Drive) (DRIVE) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_ghost_png",
@@ -7764,14 +7258,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_ghost_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_lap_ghost.mp3",
+      "real_prefix_far.wav",
+      "real_far_ghost.wav",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·灵骑 (Ghost) (GHOST) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·灵骑 (Ghost) (GHOST) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_ex-aid_png",
@@ -7793,14 +7285,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_ex-aid_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_lap_ex_aid.mp3",
+      "real_prefix_far.wav",
+      "real_far_exaid.wav",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·艾克赛德 (EX-AID) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·艾克赛德 (EX-AID) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_build_png",
@@ -7822,14 +7312,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_build_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_lap_build.mp3",
+      "real_prefix_far.wav",
+      "real_far_build.wav",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·创骑 (Build) (BUILD) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·创骑 (Build) (BUILD) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_zi-o_png",
@@ -7851,14 +7339,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_zi-o_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "v_lap_zi_o.mp3",
+      "real_prefix_far.wav",
+      "real_far_zio.wav",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·时王 (Zi-O) (ZI-O) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·时王 (Zi-O) (ZI-O) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_1_png",
@@ -7880,14 +7366,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_1_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_1go.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士1号 (1) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士1号 (1) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_2_png",
@@ -7909,14 +7393,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_2_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_2go.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士2号 (2) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士2号 (2) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_v3_png",
@@ -7924,7 +7406,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "FINAL_ATTACK_RIDE",
     "era": "SHOWA",
     "nameEn": "V3",
-    "nameJp": "ブイスリー",
+    "nameJp": "V3",
     "nameCn": "最终必杀·假面骑士V3",
     "subtitle": "FINAL ATTACK RIDE",
     "crest": "DECADE",
@@ -7933,19 +7415,17 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#22c55e",
     "voicePrefix": "FINAL ATTACK RIDE",
     "voiceName": "V3",
-    "voiceJp": "ブイスリー",
+    "voiceJp": "V3",
     "barcode": "001010001000100001",
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_v3_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_v3.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士V3 (V3) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士V3 (V3) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_riderman_png",
@@ -7967,14 +7447,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_riderman_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_riderman.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·骑士人 (RIDERMAN) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·骑士人 (RIDERMAN) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_amazon_png",
@@ -7996,14 +7474,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_amazon_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_amazon.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·亚马逊 (AMAZON) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·亚马逊 (AMAZON) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_x_png",
@@ -8011,7 +7487,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "FINAL_ATTACK_RIDE",
     "era": "SHOWA",
     "nameEn": "X",
-    "nameJp": "エックス",
+    "nameJp": "Xライダー",
     "nameCn": "最终必杀·假面骑士X",
     "subtitle": "FINAL ATTACK RIDE",
     "crest": "DECADE",
@@ -8020,19 +7496,17 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#cbd5e1",
     "voicePrefix": "FINAL ATTACK RIDE",
     "voiceName": "X",
-    "voiceJp": "エックス",
+    "voiceJp": "Xライダー",
     "barcode": "101001100101111110",
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_x_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_xrider.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士X (X) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士X (X) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_stronger_png",
@@ -8054,14 +7528,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_stronger_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_stronger.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·强人 (STRONGER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·强人 (STRONGER) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_sky_rider_png",
@@ -8083,14 +7555,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_sky_rider_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_skyrider.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·天空骑士 (SKY RIDER) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·天空骑士 (SKY RIDER) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_super_1_png",
@@ -8098,7 +7568,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "FINAL_ATTACK_RIDE",
     "era": "SHOWA",
     "nameEn": "SUPER 1",
-    "nameJp": "スーパーワン",
+    "nameJp": "スーパー1",
     "nameCn": "最终必杀·Super-1",
     "subtitle": "FINAL ATTACK RIDE",
     "crest": "DECADE",
@@ -8107,19 +7577,17 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#e2e8f0",
     "voicePrefix": "FINAL ATTACK RIDE",
     "voiceName": "SUPER 1",
-    "voiceJp": "スーパーワン",
+    "voiceJp": "スーパー1",
     "barcode": "000000000110101001",
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_super_1_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_superone.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·Super-1 (SUPER 1) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·Super-1 (SUPER 1) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_black_png",
@@ -8141,14 +7609,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_black_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_black.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士Black (BLACK) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士Black (BLACK) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_zx_png",
@@ -8156,7 +7622,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "FINAL_ATTACK_RIDE",
     "era": "SHOWA",
     "nameEn": "ZX",
-    "nameJp": "ゼクロス",
+    "nameJp": "ZX",
     "nameCn": "最终必杀·假面骑士ZX",
     "subtitle": "FINAL ATTACK RIDE",
     "crest": "DECADE",
@@ -8165,19 +7631,17 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#ef4444",
     "voicePrefix": "FINAL ATTACK RIDE",
     "voiceName": "ZX",
-    "voiceJp": "ゼクロス",
+    "voiceJp": "ZX",
     "barcode": "111100100001001100",
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_zx_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_zx.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士ZX (ZX) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士ZX (ZX) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_black_rx_png",
@@ -8185,7 +7649,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "FINAL_ATTACK_RIDE",
     "era": "SHOWA",
     "nameEn": "BLACK RX",
-    "nameJp": "ブラックアールエックス",
+    "nameJp": "ブラックRX",
     "nameCn": "最终必杀·假面骑士Black RX",
     "subtitle": "FINAL ATTACK RIDE",
     "crest": "DECADE",
@@ -8194,19 +7658,17 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#10b981",
     "voicePrefix": "FINAL ATTACK RIDE",
     "voiceName": "BLACK RX",
-    "voiceJp": "ブラックアールエックス",
+    "voiceJp": "ブラックRX",
     "barcode": "110010000010010001",
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_black_rx_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_rx.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士Black RX (BLACK RX) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士Black RX (BLACK RX) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_shin_png",
@@ -8228,14 +7690,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_shin_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_sin.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士真 (SHIN) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士真 (SHIN) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_zo_png",
@@ -8243,7 +7703,7 @@ export const RIDER_CARDS: RiderCard[] = [
     "category": "FINAL_ATTACK_RIDE",
     "era": "SHOWA",
     "nameEn": "ZO",
-    "nameJp": "ゼットオー",
+    "nameJp": "ZO",
     "nameCn": "最终必杀·假面骑士ZO",
     "subtitle": "FINAL ATTACK RIDE",
     "crest": "DECADE",
@@ -8252,19 +7712,17 @@ export const RIDER_CARDS: RiderCard[] = [
     "glowColor": "#34d399",
     "voicePrefix": "FINAL ATTACK RIDE",
     "voiceName": "ZO",
-    "voiceJp": "ゼットオー",
+    "voiceJp": "ZO",
     "barcode": "001111101101010100",
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_zo_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_zo.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士ZO (ZO) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士ZO (ZO) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_j_png",
@@ -8286,14 +7744,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_j_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
+      "real_prefix_far.wav",
       "lap_effect_riderj.mp3",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士J (J) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·假面骑士J (J) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   },
   {
     "id": "final_attackride_diend_png",
@@ -8315,14 +7771,12 @@ export const RIDER_CARDS: RiderCard[] = [
     "sfxProfile": "FINAL_ATTACK",
     "imageUrl": "/cards/final_attackride_diend_png.webp",
     "audioClips": [
-      "effect_final.mp3",
-      "effect_attac.mp3",
-      "effect_raido.mp3",
-      "lap_effect_diend.mp3",
+      "real_prefix_far.wav",
+      "real_far_diend.wav",
       "effect4.mp3"
     ],
-    "needsSpeechName": false,
-    "description": "FINAL ATTACK RIDE · 最终必杀·终骑 (Diend) (DIEND) — 剧版/CSM 1:1 真实卡面与专属唱名音效。"
+    "hasOriginalVoice": true,
+    "description": "FINAL ATTACK RIDE · 最终必杀·终骑 (Diend) (DIEND) — 收录 100% 真实剧版 / CSM / Neo 原版专属唱名与变身音效。"
   }
 ];
 

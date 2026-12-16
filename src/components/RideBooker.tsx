@@ -62,12 +62,14 @@ export const RideBooker: React.FC<RideBookerProps> = ({
 }) => {
   const [filter, setFilter] = useState<'ALL' | CardCategory>('ALL');
   const [eraFilter, setEraFilter] = useState<'ALL' | CardEra>('ALL');
+  const [onlyOriginalVoice, setOnlyOriginalVoice] = useState(false);
   const [search, setSearch] = useState('');
   const [showMobileSearch, setShowMobileSearch] = useState(false);
 
   const visibleCards = useMemo(() => {
     const q = search.trim().toLowerCase();
     return cards.filter((c) => {
+      if (onlyOriginalVoice && !c.hasOriginalVoice) return false;
       if (filter !== 'ALL' && c.category !== filter) return false;
       if (eraFilter !== 'ALL' && c.era !== eraFilter) return false;
       if (q) {
@@ -80,7 +82,7 @@ export const RideBooker: React.FC<RideBookerProps> = ({
       }
       return true;
     });
-  }, [cards, filter, eraFilter, search]);
+  }, [cards, filter, eraFilter, onlyOriginalVoice, search]);
 
   return (
     <section
@@ -285,6 +287,24 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                   </button>
                 );
               })}
+
+              <button
+                className="btn-tactile"
+                onClick={() => setOnlyOriginalVoice((v) => !v)}
+                style={{
+                  flexShrink: 0,
+                  padding: '3px 8px',
+                  fontSize: 11,
+                  whiteSpace: 'nowrap',
+                  border: onlyOriginalVoice
+                    ? '1px solid #4ade80'
+                    : '1px solid rgba(255,255,255,0.12)',
+                  background: onlyOriginalVoice ? 'rgba(74, 222, 128, 0.22)' : 'transparent',
+                  color: onlyOriginalVoice ? '#4ade80' : '#94a3b8'
+                }}
+              >
+                仅专属原声
+              </button>
             </div>
           )}
         </div>
@@ -369,6 +389,22 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                   </button>
                 );
               })}
+              <button
+                className="btn-tactile"
+                onClick={() => setOnlyOriginalVoice((v) => !v)}
+                title="只显示具备专属原版唱名/变身录音的 190 张卡牌"
+                style={{
+                  padding: '3px 8px',
+                  fontSize: 11,
+                  border: onlyOriginalVoice
+                    ? '1px solid #4ade80'
+                    : '1px solid rgba(255,255,255,0.12)',
+                  background: onlyOriginalVoice ? 'rgba(74, 222, 128, 0.2)' : 'transparent',
+                  color: onlyOriginalVoice ? '#4ade80' : '#94a3b8'
+                }}
+              >
+                仅专属原声
+              </button>
             </div>
 
             <div
