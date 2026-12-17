@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
 import {
+  Aperture,
   Camera,
+  Clapperboard,
   Eye,
   EyeOff,
   Music,
   MessageSquareQuote,
+  Video,
+  VideoOff,
   Volume2,
   VolumeX,
   Mic,
@@ -12,13 +16,17 @@ import {
   ChevronDown,
   Square
 } from 'lucide-react';
-import { CameraPreset, DriverEdition } from '../types/rider';
+import { CameraPreset, DeviceMode } from '../types/rider';
 import { BGM_TRACKS, BgmTrackId } from '../audio/soundEngine';
+import { ComboScript } from '../data/combos';
+import { ComboTheaterMenu } from './ComboTheaterMenu';
 
 interface HudTopBarProps {
   isMobile: boolean;
-  edition: DriverEdition;
-  onEditionChange: (ed: DriverEdition) => void;
+  deviceMode: DeviceMode;
+  onDeviceModeChange: (mode: DeviceMode) => void;
+  cinematicEnabled: boolean;
+  onToggleCinematic: () => void;
   cameraPreset: CameraPreset;
   onCameraPreset: (preset: CameraPreset) => void;
   muted: boolean;
@@ -30,6 +38,10 @@ interface HudTopBarProps {
   onSelectBgmTrack: (trackId: BgmTrackId) => void;
   onStopBgm: () => void;
   onPlayQuote: () => void;
+  activeComboId: string | null;
+  onStartCombo: (script: ComboScript) => void;
+  onStopCombo: () => void;
+  onCapturePhoto: () => void;
   hudHidden: boolean;
   onToggleHud: () => void;
 }
@@ -44,8 +56,10 @@ const CAMERA_OPTIONS: { id: CameraPreset; label: string; short: string }[] = [
 
 export const HudTopBar: React.FC<HudTopBarProps> = ({
   isMobile,
-  edition,
-  onEditionChange,
+  deviceMode,
+  onDeviceModeChange,
+  cinematicEnabled,
+  onToggleCinematic,
   cameraPreset,
   onCameraPreset,
   muted,
@@ -57,10 +71,15 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
   onSelectBgmTrack,
   onStopBgm,
   onPlayQuote,
+  activeComboId,
+  onStartCombo,
+  onStopCombo,
+  onCapturePhoto,
   hudHidden,
   onToggleHud
 }) => {
   const [bgmMenuOpen, setBgmMenuOpen] = useState(false);
+  const [comboMenuOpen, setComboMenuOpen] = useState(false);
   const activeTrack = BGM_TRACKS.find((t) => t.id === bgmTrackId) ?? BGM_TRACKS[0];
 
   const renderBgmMenu = () => {
@@ -265,7 +284,7 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
               DECADE
             </span>
 
-            {/* White / Neo compact pill */}
+            {/* White / Neo / K-Touch / K-Touch 21 compact pill */}
             <div
               style={{
                 display: 'flex',
@@ -275,48 +294,45 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
                 gap: 2
               }}
             >
-              <button
-                className="btn-tactile"
-                onClick={() => onEditionChange('CLASSIC')}
-                style={{
-                  padding: '3px 6px',
-                  fontSize: 10.5,
-                  whiteSpace: 'nowrap',
-                  border: 'none',
-                  borderRadius: 5,
-                  background:
-                    edition === 'CLASSIC' ? 'rgba(241, 245, 249, 0.94)' : 'transparent',
-                  color: edition === 'CLASSIC' ? '#0f172a' : '#94a3b8'
-                }}
-              >
-                白帝
-              </button>
-              <button
-                className="btn-tactile"
-                onClick={() => onEditionChange('NEO')}
-                style={{
-                  padding: '3px 6px',
-                  fontSize: 10.5,
-                  whiteSpace: 'nowrap',
-                  border: 'none',
-                  borderRadius: 5,
-                  background:
-                    edition === 'NEO'
-                      ? 'linear-gradient(135deg, #e60064, #b8004f)'
-                      : 'transparent',
-                  color: edition === 'NEO' ? '#ffffff' : '#94a3b8'
-                }}
-              >
-                品红
-              </button>
+              {(
+                [
+                  { id: 'CLASSIC', label: '白帝', bg: 'rgba(241, 245, 249, 0.94)', fg: '#0f172a' },
+                  { id: 'NEO', label: '品红', bg: 'linear-gradient(135deg, #e60064, #b8004f)', fg: '#ffffff' },
+                  { id: 'KTOUCH', label: '神主', bg: 'linear-gradient(135deg, #0284c7, #2563eb)', fg: '#ffffff' },
+                  { id: 'KTOUCH_21', label: '21', bg: 'linear-gradient(135deg, #d97706, #e60064)', fg: '#ffffff' }
+                ] as const
+              ).map((m) => {
+                const active = deviceMode === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    className="btn-tactile"
+                    onClick={() => onDeviceModeChange(m.id)}
+                    style={{
+                      padding: '3px 5px',
+                      fontSize: 10,
+                      whiteSpace: 'nowrap',
+                      border: 'none',
+                      borderRadius: 5,
+                      background: active ? m.bg : 'transparent',
+                      color: active ? m.fg : '#94a3b8'
+                    }}
+                  >
+                    {m.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Compact Audio & Zen controls */}
+          {/* Compact Audio, Theater, Camera & Zen controls */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 3, flexShrink: 0 }}>
             <button
               className={`btn-tactile ${bgmPlaying ? 'btn-magenta' : ''}`}
-              onClick={() => setBgmMenuOpen((o) => !o)}
+              onClick={() => {
+                setComboMenuOpen(false);
+                setBgmMenuOpen((o) => !o);
+              }}
               aria-label="选择战斗BGM与处刑曲"
               style={{ padding: '5px 6px', fontSize: 10.5, gap: 3, whiteSpace: 'nowrap' }}
             >
@@ -324,10 +340,32 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
               <span>{bgmPlaying ? activeTrack.shortLabel : 'BGM'}</span>
             </button>
             <button
+              className={`btn-tactile ${activeComboId ? 'btn-magenta' : ''}`}
+              onClick={() => {
+                setBgmMenuOpen(false);
+                setComboMenuOpen((o) => !o);
+              }}
+              aria-label="剧版连招剧场"
+              style={{
+                padding: '5px 6px',
+                color: activeComboId ? '#ffffff' : '#facc15'
+              }}
+            >
+              <Clapperboard size={13} />
+            </button>
+            <button
+              className="btn-tactile"
+              onClick={onCapturePhoto}
+              aria-label="门矢士相机拍照"
+              style={{ padding: '5px 6px', color: '#38bdf8' }}
+            >
+              <Aperture size={13} />
+            </button>
+            <button
               className="btn-tactile"
               onClick={onPlayQuote}
               aria-label="台词"
-              style={{ padding: '5px 7px', color: '#ff5ca1' }}
+              style={{ padding: '5px 6px', color: '#ff5ca1' }}
             >
               <MessageSquareQuote size={13} />
             </button>
@@ -336,7 +374,7 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
               onClick={onToggleVoice}
               aria-label="唱名"
               style={{
-                padding: '5px 7px',
+                padding: '5px 6px',
                 color: voiceEnabled ? '#38bdf8' : '#64748b'
               }}
             >
@@ -347,7 +385,7 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
               onClick={onToggleMute}
               aria-label="静音"
               style={{
-                padding: '5px 7px',
+                padding: '5px 6px',
                 color: muted ? '#ef4444' : '#f8fafc'
               }}
             >
@@ -357,7 +395,7 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
               className="btn-tactile"
               onClick={onToggleHud}
               aria-label="纯净模式"
-              style={{ padding: '5px 7px' }}
+              style={{ padding: '5px 6px' }}
             >
               {hudHidden ? <Eye size={13} /> : <EyeOff size={13} />}
             </button>
@@ -404,10 +442,37 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
                   </button>
                 );
               })}
+              <button
+                className="btn-tactile"
+                onClick={onToggleCinematic}
+                aria-label="特摄运镜开关"
+                style={{
+                  flexShrink: 0,
+                  padding: '4px 7px',
+                  fontSize: 10.5,
+                  whiteSpace: 'nowrap',
+                  border: cinematicEnabled
+                    ? '1px solid rgba(34, 211, 238, 0.65)'
+                    : '1px solid rgba(255,255,255,0.1)',
+                  background: cinematicEnabled ? 'rgba(6, 182, 212, 0.25)' : 'transparent',
+                  color: cinematicEnabled ? '#67e8f9' : '#94a3b8'
+                }}
+              >
+                {cinematicEnabled ? <Video size={11} /> : <VideoOff size={11} />}
+                <span>运镜</span>
+              </button>
             </div>
           </div>
         )}
         {renderBgmMenu()}
+        <ComboTheaterMenu
+          isMobile={isMobile}
+          open={comboMenuOpen}
+          activeComboId={activeComboId}
+          onClose={() => setComboMenuOpen(false)}
+          onStartCombo={onStartCombo}
+          onStopCombo={onStopCombo}
+        />
       </header>
     );
   }
@@ -416,16 +481,16 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
     <header
       style={{
         position: 'fixed',
-        top: 14,
-        left: 16,
-        right: 16,
+        top: 12,
+        left: 14,
+        right: 14,
         zIndex: 30,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        gap: 12,
+        gap: 8,
         pointerEvents: 'none',
-        flexWrap: 'wrap'
+        flexWrap: 'nowrap'
       }}
     >
       {/* Left Brand + Edition Switcher */}
@@ -435,32 +500,34 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
           pointerEvents: 'auto',
           display: 'flex',
           alignItems: 'center',
-          gap: 14,
-          padding: '8px 14px',
-          borderRadius: 12
+          gap: 10,
+          padding: '6px 10px',
+          borderRadius: 12,
+          flexShrink: 0
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <div
             className="decade-barcode-bar"
-            style={{ width: 26, height: 28, borderRadius: 4, flexShrink: 0 }}
+            style={{ width: 20, height: 24, borderRadius: 4, flexShrink: 0 }}
           />
           <div>
             <div
               className="font-display"
               style={{
-                fontSize: 15,
+                fontSize: 13.5,
                 fontWeight: 900,
-                letterSpacing: '0.1em',
+                letterSpacing: '0.08em',
                 color: '#ffffff',
-                lineHeight: 1.1
+                lineHeight: 1.1,
+                whiteSpace: 'nowrap'
               }}
             >
               DECADRIVER{' '}
-              <span style={{ color: '#ff1f7a', fontSize: 12 }}>CSM 1:1</span>
+              <span style={{ color: '#ff1f7a', fontSize: 11 }}>CSM</span>
             </div>
-            <div style={{ fontSize: 11, color: '#94a3b8', letterSpacing: '0.06em' }}>
-              假面骑士帝骑 · 3D仿真变身模拟器
+            <div style={{ fontSize: 10, color: '#94a3b8', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>
+              假面骑士帝骑 · 3D仿真变身器
             </div>
           </div>
         </div>
@@ -468,55 +535,77 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
         <div
           style={{
             width: 1,
-            height: 26,
+            height: 22,
             background: 'rgba(255,255,255,0.14)'
           }}
         />
 
-        {/* Classic White vs Neo Magenta Switch */}
+        {/* Classic White / Neo Magenta / K-Touch / K-Touch 21 Switch */}
         <div
           style={{
             display: 'flex',
             background: 'rgba(0,0,0,0.45)',
             borderRadius: 8,
-            padding: 3,
-            gap: 3
+            padding: 2,
+            gap: 2
           }}
         >
-          <button
-            className="btn-tactile"
-            onClick={() => onEditionChange('CLASSIC')}
-            style={{
-              padding: '4px 10px',
-              fontSize: 12,
-              border: 'none',
-              background:
-                edition === 'CLASSIC' ? 'rgba(241, 245, 249, 0.92)' : 'transparent',
-              color: edition === 'CLASSIC' ? '#0f172a' : '#94a3b8'
-            }}
-          >
-            经典白 (2009)
-          </button>
-          <button
-            className="btn-tactile"
-            onClick={() => onEditionChange('NEO')}
-            style={{
-              padding: '4px 10px',
-              fontSize: 12,
-              border: 'none',
-              background:
-                edition === 'NEO'
-                  ? 'linear-gradient(135deg, #e60064, #b8004f)'
-                  : 'transparent',
-              color: edition === 'NEO' ? '#ffffff' : '#94a3b8'
-            }}
-          >
-            品红 NEO (2019)
-          </button>
+          {(
+            [
+              {
+                id: 'CLASSIC',
+                label: '白帝',
+                title: '2009 经典白帝骑驱动器',
+                bg: 'rgba(241, 245, 249, 0.92)',
+                fg: '#0f172a'
+              },
+              {
+                id: 'NEO',
+                label: '品红',
+                title: '2019 品红 NEO 帝骑驱动器',
+                bg: 'linear-gradient(135deg, #e60064, #b8004f)',
+                fg: '#ffffff'
+              },
+              {
+                id: 'KTOUCH',
+                label: '神主牌',
+                title: '2009 1:1 CSM K-Touch 神主牌触控模式（原腰带自动侧挂右腰）',
+                bg: 'linear-gradient(135deg, #0284c7, #2563eb)',
+                fg: '#ffffff'
+              },
+              {
+                id: 'KTOUCH_21',
+                label: '神主21',
+                title: '2021 Neo K-Touch 21 神主牌21触控模式',
+                bg: 'linear-gradient(135deg, #ca8a04, #e60064)',
+                fg: '#ffffff'
+              }
+            ] as const
+          ).map((m) => {
+            const active = deviceMode === m.id;
+            return (
+              <button
+                key={m.id}
+                className="btn-tactile"
+                onClick={() => onDeviceModeChange(m.id)}
+                title={m.title}
+                style={{
+                  padding: '4px 7px',
+                  fontSize: 11,
+                  whiteSpace: 'nowrap',
+                  border: 'none',
+                  background: active ? m.bg : 'transparent',
+                  color: active ? m.fg : '#94a3b8'
+                }}
+              >
+                {m.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Center Camera Presets */}
+      {/* Center Camera Presets + Cinematic Director + Dimension Wall */}
       {!hudHidden && (
         <div
           className="hud-glass"
@@ -524,12 +613,13 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
             pointerEvents: 'auto',
             display: 'flex',
             alignItems: 'center',
-            gap: 4,
-            padding: '6px 8px',
-            borderRadius: 12
+            gap: 3,
+            padding: '5px 7px',
+            borderRadius: 12,
+            flexShrink: 0
           }}
         >
-          <Camera size={14} style={{ color: '#94a3b8', marginLeft: 4, marginRight: 4 }} />
+          <Camera size={13} style={{ color: '#94a3b8', marginLeft: 3, marginRight: 2 }} />
           {CAMERA_OPTIONS.map((cam) => {
             const active = cameraPreset === cam.id;
             return (
@@ -537,9 +627,11 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
                 key={cam.id}
                 className="btn-tactile"
                 onClick={() => onCameraPreset(cam.id)}
+                title={cam.label}
                 style={{
-                  padding: '4px 9px',
-                  fontSize: 12,
+                  padding: '4px 7px',
+                  fontSize: 11.5,
+                  whiteSpace: 'nowrap',
                   border: active
                     ? '1px solid rgba(255, 31, 122, 0.65)'
                     : '1px solid transparent',
@@ -547,47 +639,95 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
                   color: active ? '#ffffff' : '#94a3b8'
                 }}
               >
-                {cam.label}
+                {cam.short}
               </button>
             );
           })}
+
+          <div style={{ width: 1, height: 16, background: 'rgba(255,255,255,0.14)', margin: '0 2px' }} />
+
+          <button
+            className="btn-tactile"
+            onClick={onToggleCinematic}
+            title={cinematicEnabled ? '关闭特摄自动运镜' : '开启特摄自动运镜'}
+            style={{
+              padding: '4px 7px',
+              fontSize: 11.5,
+              whiteSpace: 'nowrap',
+              border: cinematicEnabled
+                ? '1px solid rgba(34, 211, 238, 0.65)'
+                : '1px solid transparent',
+              background: cinematicEnabled ? 'rgba(6, 182, 212, 0.24)' : 'transparent',
+              color: cinematicEnabled ? '#67e8f9' : '#94a3b8'
+            }}
+          >
+            {cinematicEnabled ? <Video size={13} /> : <VideoOff size={13} />}
+            <span>运镜</span>
+          </button>
         </div>
       )}
 
-      {/* Right CSM Sound, BGM, Quotes & Zen Toggle */}
+      {/* Right CSM Sound, BGM, Theater, Quotes, Camera & Zen Toggle */}
       <div
         className="hud-glass"
         style={{
           pointerEvents: 'auto',
           display: 'flex',
           alignItems: 'center',
-          gap: 6,
-          padding: '6px 10px',
+          gap: 4,
+          padding: '5px 8px',
           borderRadius: 12,
-          position: 'relative'
+          position: 'relative',
+          flexShrink: 0
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
           <button
             className={`btn-tactile ${bgmPlaying ? 'btn-magenta' : ''}`}
-            onClick={() => setBgmMenuOpen((o) => !o)}
+            onClick={() => {
+              setComboMenuOpen(false);
+              setBgmMenuOpen((o) => !o);
+            }}
             title="选择战斗 BGM / 处刑曲 (快捷键 B 切换)"
-            style={{ padding: '5px 10px', fontSize: 12 }}
+            style={{ padding: '4px 8px', fontSize: 11.5, whiteSpace: 'nowrap' }}
           >
-            <Music size={14} />
-            <span>{bgmPlaying ? `BGM · ${activeTrack.shortLabel}` : 'BGM / 处刑曲'}</span>
-            <ChevronDown size={13} />
+            <Music size={13} />
+            <span>{bgmPlaying ? activeTrack.shortLabel : 'BGM'}</span>
+            <ChevronDown size={12} />
           </button>
         </div>
+
+        <button
+          className={`btn-tactile ${activeComboId ? 'btn-magenta' : ''}`}
+          onClick={() => {
+            setBgmMenuOpen(false);
+            setComboMenuOpen((o) => !o);
+          }}
+          title="一键播放剧版经典连招剧场"
+          style={{ padding: '4px 8px', fontSize: 11.5, whiteSpace: 'nowrap' }}
+        >
+          <Clapperboard size={13} style={{ color: activeComboId ? '#ffffff' : '#facc15' }} />
+          <span>{activeComboId ? '演播中' : '连招'}</span>
+        </button>
 
         <button
           className="btn-tactile"
           onClick={onPlayQuote}
           title="播放门矢士经典台词 (快捷键 V)"
-          style={{ padding: '5px 10px', fontSize: 12 }}
+          style={{ padding: '4px 8px', fontSize: 11.5, whiteSpace: 'nowrap' }}
         >
-          <MessageSquareQuote size={14} style={{ color: '#ff5ca1' }} />
+          <MessageSquareQuote size={13} style={{ color: '#ff5ca1' }} />
           <span>台词</span>
+        </button>
+
+        <button
+          className="btn-tactile"
+          onClick={onCapturePhoto}
+          title="门矢士双反相机拍照 (快捷键 P)"
+          style={{ padding: '4px 8px', fontSize: 11.5, whiteSpace: 'nowrap' }}
+        >
+          <Aperture size={13} style={{ color: '#38bdf8' }} />
+          <span>拍照</span>
         </button>
 
         <button
@@ -595,11 +735,11 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
           onClick={onToggleVoice}
           title={voiceEnabled ? '关闭腰带语音播报' : '开启腰带语音播报'}
           style={{
-            padding: '5px 8px',
+            padding: '4px 6px',
             color: voiceEnabled ? '#38bdf8' : '#64748b'
           }}
         >
-          {voiceEnabled ? <Mic size={15} /> : <MicOff size={15} />}
+          {voiceEnabled ? <Mic size={14} /> : <MicOff size={14} />}
         </button>
 
         <button
@@ -607,23 +747,31 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
           onClick={onToggleMute}
           title={muted ? '取消静音' : '静音'}
           style={{
-            padding: '5px 8px',
+            padding: '4px 6px',
             color: muted ? '#ef4444' : '#f8fafc'
           }}
         >
-          {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+          {muted ? <VolumeX size={14} /> : <Volume2 size={14} />}
         </button>
 
         <button
           className="btn-tactile"
           onClick={onToggleHud}
           title={hudHidden ? '显示交互界面' : '纯净 3D 展示模式'}
-          style={{ padding: '5px 8px' }}
+          style={{ padding: '4px 6px' }}
         >
-          {hudHidden ? <Eye size={15} /> : <EyeOff size={15} />}
+          {hudHidden ? <Eye size={14} /> : <EyeOff size={14} />}
         </button>
       </div>
       {renderBgmMenu()}
+      <ComboTheaterMenu
+        isMobile={isMobile}
+        open={comboMenuOpen}
+        activeComboId={activeComboId}
+        onClose={() => setComboMenuOpen(false)}
+        onStartCombo={onStartCombo}
+        onStopCombo={onStopCombo}
+      />
     </header>
   );
 };

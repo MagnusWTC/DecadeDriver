@@ -255,3 +255,27 @@ body,
   background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
   border-color: #67e8f9;
 }
+
+/* Camera shutter flash animation */
+@keyframes cameraFlashFade {
+  0% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.camera-shutter-flash {
+  animation: cameraFlashFade 0.36s ease-out forwards;
+}
+
+/* CSM Holographic Foil Overlay inside 3D Card Inspector */
+.csm-holo-foil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  mix-blend-mode: color-dodge;
+  transition: opacity 0.2s ease;
+}

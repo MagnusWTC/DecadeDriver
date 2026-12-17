@@ -2,8 +2,10 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronDown,
   ChevronUp,
+  Clock,
   Eye,
   Sparkles,
+  Star,
   ArrowDownToLine,
   ArrowUp,
   Search,
@@ -11,8 +13,9 @@ import {
 } from 'lucide-react';
 import { CardCategory, CardEra, RiderCard } from '../types/rider';
 import { CATEGORY_LABELS, ERA_LABELS } from '../data/cards';
-import { getCardFrontDataUrl } from '../textures/cardTexture';
+import { getCardFrontDataUrl, prefetchCardTexture } from '../textures/cardTexture';
 import { soundEngine } from '../audio/soundEngine';
+import { haptics } from '../utils/haptics';
 
 export interface MobileSwipePreview {
   card: RiderCard;
@@ -41,6 +44,9 @@ interface RideBookerProps {
   cards: RiderCard[];
   selectedCard: RiderCard;
   loadedCardId: string | null;
+  favoriteCardIds: string[];
+  recentCardIds: string[];
+  onToggleFavorite: (cardId: string) => void;
   onSelectCard: (card: RiderCard) => void;
   onInsertCard: (card: RiderCard) => void;
   onAutoHenshinCard: (card: RiderCard) => void;
@@ -77,6 +83,9 @@ export const RideBooker: React.FC<RideBookerProps> = ({
   cards,
   selectedCard,
   loadedCardId,
+  favoriteCardIds,
+  recentCardIds,
+  onToggleFavorite,
   onSelectCard,
   onInsertCard,
   onAutoHenshinCard,
@@ -89,9 +98,17 @@ export const RideBooker: React.FC<RideBookerProps> = ({
 }) => {
   const [filter, setFilter] = useState<'ALL' | CardCategory>('ALL');
   const [eraFilter, setEraFilter] = useState<'ALL' | CardEra>('ALL');
+  const [deckMode, setDeckMode] = useState<'ALL' | 'FAVORITES' | 'RECENT'>('ALL');
   const [onlyOriginalVoice, setOnlyOriginalVoice] = useState(false);
   const [search, setSearch] = useState('');
   const [showMobileSearch, setShowMobileSearch] = useState(false);
+
+  const favoriteSet = useMemo(() => new Set(favoriteCardIds), [favoriteCardIds]);
+  const recentOrderMap = useMemo(() => {
+    const map = new Map<string, number>();
+    recentCardIds.forEach((id, idx) => map.set(id, idx));
+    return map;
+  }, [recentCardIds]);
 
   const stripRef = useRef<HTMLDivElement | null>(null);
   const suppressClickUntilRef = useRef(0);
@@ -253,7 +270,9 @@ export const RideBooker: React.FC<RideBookerProps> = ({
 
   const visibleCards = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return cards.filter((c) => {
+    const list = cards.filter((c) => {
+      if (deckMode === 'FAVORITES' && !favoriteSet.has(c.id)) return false;
+      if (deckMode === 'RECENT' && !recentOrderMap.has(c.id)) return false;
       if (onlyOriginalVoice && !c.hasOriginalVoice) return false;
       if (filter !== 'ALL' && c.category !== filter) return false;
       if (eraFilter !== 'ALL' && c.era !== eraFilter) return false;
@@ -267,7 +286,13 @@ export const RideBooker: React.FC<RideBookerProps> = ({
       }
       return true;
     });
-  }, [cards, filter, eraFilter, onlyOriginalVoice, search]);
+    if (deckMode === 'RECENT') {
+      return [...list].sort(
+        (a, b) => (recentOrderMap.get(a.id) ?? 999) - (recentOrderMap.get(b.id) ?? 999)
+      );
+    }
+    return list;
+  }, [cards, deckMode, favoriteSet, recentOrderMap, filter, eraFilter, onlyOriginalVoice, search]);
 
   return (
     <section
@@ -434,6 +459,64 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                 borderBottom: '1px solid rgba(255,255,255,0.06)'
               }}
             >
+              <button
+                className="btn-tactile"
+                onClick={() => {
+                  haptics.tap();
+                  setDeckMode((m) => (m === 'FAVORITES' ? 'ALL' : 'FAVORITES'));
+                }}
+                style={{
+                  flexShrink: 0,
+                  padding: '3px 8px',
+                  fontSize: 11,
+                  whiteSpace: 'nowrap',
+                  border:
+                    deckMode === 'FAVORITES'
+                      ? '1px solid #facc15'
+                      : '1px solid rgba(255,255,255,0.1)',
+                  background:
+                    deckMode === 'FAVORITES' ? 'rgba(250, 204, 21, 0.22)' : 'rgba(255,255,255,0.04)',
+                  color: deckMode === 'FAVORITES' ? '#fde047' : '#cbd5e1'
+                }}
+              >
+                <Star size={11} fill={deckMode === 'FAVORITES' ? '#fde047' : 'none'} />
+                <span>收藏({favoriteCardIds.length})</span>
+              </button>
+
+              <button
+                className="btn-tactile"
+                onClick={() => {
+                  haptics.tap();
+                  setDeckMode((m) => (m === 'RECENT' ? 'ALL' : 'RECENT'));
+                }}
+                style={{
+                  flexShrink: 0,
+                  padding: '3px 8px',
+                  fontSize: 11,
+                  whiteSpace: 'nowrap',
+                  border:
+                    deckMode === 'RECENT'
+                      ? '1px solid #38bdf8'
+                      : '1px solid rgba(255,255,255,0.1)',
+                  background:
+                    deckMode === 'RECENT' ? 'rgba(56, 189, 248, 0.22)' : 'rgba(255,255,255,0.04)',
+                  color: deckMode === 'RECENT' ? '#7dd3fc' : '#cbd5e1'
+                }}
+              >
+                <Clock size={11} />
+                <span>最近({recentCardIds.length})</span>
+              </button>
+
+              <div
+                style={{
+                  width: 1,
+                  height: 14,
+                  background: 'rgba(255,255,255,0.18)',
+                  flexShrink: 0,
+                  margin: '0 2px'
+                }}
+              />
+
               {FILTER_TABS.map((tab) => {
                 const info = CATEGORY_LABELS[tab];
                 const active = filter === tab;
@@ -441,7 +524,10 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                   <button
                     key={tab}
                     className="btn-tactile"
-                    onClick={() => setFilter(tab)}
+                    onClick={() => {
+                      setFilter(tab);
+                      if (tab === 'ALL') setDeckMode('ALL');
+                    }}
                     style={{
                       flexShrink: 0,
                       padding: '3px 8px',
@@ -546,6 +632,48 @@ export const RideBooker: React.FC<RideBookerProps> = ({
             </div>
 
             <div style={{ display: 'flex', gap: 3, flexWrap: 'wrap' }}>
+              <button
+                className="btn-tactile"
+                onClick={() => {
+                  haptics.tap();
+                  setDeckMode((m) => (m === 'FAVORITES' ? 'ALL' : 'FAVORITES'));
+                }}
+                title="只查看收藏的常用骑士卡"
+                style={{
+                  padding: '3px 8px',
+                  fontSize: 11,
+                  border:
+                    deckMode === 'FAVORITES'
+                      ? '1px solid #facc15'
+                      : '1px solid rgba(255,255,255,0.12)',
+                  background: deckMode === 'FAVORITES' ? 'rgba(250, 204, 21, 0.2)' : 'transparent',
+                  color: deckMode === 'FAVORITES' ? '#fde047' : '#cbd5e1'
+                }}
+              >
+                <Star size={11} fill={deckMode === 'FAVORITES' ? '#fde047' : 'none'} />
+                <span>收藏 {favoriteCardIds.length > 0 ? `(${favoriteCardIds.length})` : ''}</span>
+              </button>
+              <button
+                className="btn-tactile"
+                onClick={() => {
+                  haptics.tap();
+                  setDeckMode((m) => (m === 'RECENT' ? 'ALL' : 'RECENT'));
+                }}
+                title="按最近插卡变身顺序查看"
+                style={{
+                  padding: '3px 8px',
+                  fontSize: 11,
+                  border:
+                    deckMode === 'RECENT'
+                      ? '1px solid #38bdf8'
+                      : '1px solid rgba(255,255,255,0.12)',
+                  background: deckMode === 'RECENT' ? 'rgba(56, 189, 248, 0.2)' : 'transparent',
+                  color: deckMode === 'RECENT' ? '#7dd3fc' : '#cbd5e1'
+                }}
+              >
+                <Clock size={11} />
+                <span>最近 {recentCardIds.length > 0 ? `(${recentCardIds.length})` : ''}</span>
+              </button>
               {FILTER_TABS.map((tab) => {
                 const info = CATEGORY_LABELS[tab];
                 const active = filter === tab;
@@ -553,7 +681,10 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                   <button
                     key={tab}
                     className="btn-tactile"
-                    onClick={() => setFilter(tab)}
+                    onClick={() => {
+                      setFilter(tab);
+                      if (tab === 'ALL') setDeckMode('ALL');
+                    }}
                     style={{
                       padding: '3px 8px',
                       fontSize: 11,
@@ -714,12 +845,17 @@ export const RideBooker: React.FC<RideBookerProps> = ({
         >
           {visibleCards.length === 0 ? (
             <div style={{ width: '100%', textAlign: 'center', color: '#94a3b8', fontSize: 12 }}>
-              没有找到匹配的骑士卡片，试试切换时代或清空搜索词。
+              {deckMode === 'FAVORITES'
+                ? '还没有收藏卡片，点击任意卡片右上角 ★ 即可加入常用卡组！'
+                : deckMode === 'RECENT'
+                  ? '暂无最近使用记录，插入或变身任意卡片后会自动记录在这里。'
+                  : '没有找到匹配的骑士卡片，试试切换时代或清空搜索词。'}
             </div>
           ) : (
             visibleCards.map((card) => {
               const isSelected = card.id === selectedCard.id;
               const isLoaded = card.id === loadedCardId;
+              const isFav = favoriteSet.has(card.id);
               const isSwipingOut = isMobile && mobileSwipingCardId === card.id;
               const imgUrl = getCardFrontDataUrl(card);
 
@@ -739,6 +875,7 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                   onTouchStart={(e) => {
                     if (!isMobile || !e.touches || e.touches.length !== 1) return;
                     soundEngine.prefetchCard(card);
+                    prefetchCardTexture(card);
                     const touch = e.touches[0];
                     const imgBox = (e.currentTarget.firstElementChild as HTMLElement | null) ?? e.currentTarget;
                     const rect = imgBox.getBoundingClientRect();
@@ -782,6 +919,7 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                     if (!isMobile) {
                       soundEngine.playCardHover();
                       soundEngine.prefetchCard(card);
+                      prefetchCardTexture(card);
                     }
                   }}
                   onClick={() => {
@@ -833,6 +971,39 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                         display: 'block'
                       }}
                     />
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        haptics.tap();
+                        onToggleFavorite(card.id);
+                      }}
+                      onTouchStart={(e) => e.stopPropagation()}
+                      onPointerDown={(e) => e.stopPropagation()}
+                      aria-label={isFav ? '取消收藏' : '收藏卡片'}
+                      title={isFav ? '取消收藏' : '加入收藏卡组'}
+                      style={{
+                        position: 'absolute',
+                        top: 3,
+                        right: 3,
+                        width: isMobile ? 20 : 22,
+                        height: isMobile ? 20 : 22,
+                        borderRadius: '50%',
+                        border: isFav
+                          ? '1px solid rgba(250, 204, 21, 0.8)'
+                          : '1px solid rgba(255, 255, 255, 0.22)',
+                        background: isFav ? 'rgba(15, 12, 5, 0.84)' : 'rgba(8, 9, 16, 0.56)',
+                        color: isFav ? '#fde047' : 'rgba(226, 232, 240, 0.72)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer',
+                        padding: 0,
+                        zIndex: 3
+                      }}
+                    >
+                      <Star size={isMobile ? 10 : 11} fill={isFav ? '#fde047' : 'none'} />
+                    </button>
                     {isLoaded && (
                       <div
                         className="font-display"

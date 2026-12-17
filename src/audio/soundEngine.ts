@@ -90,6 +90,8 @@ class DecadeSoundEngine {
   private sequenceToken = 0;
   private bgmToken = 0;
   private quoteToken = 0;
+  private duckRestoreTimer: number | null = null;
+  private isDucked = false;
 
   private volume = 0.85;
   private muted = false;
@@ -359,6 +361,39 @@ class DecadeSoundEngine {
     src.start(ctx.currentTime);
   }
 
+  private updateBgmDucking(forceDuck = false) {
+    if (!this.ctx || !this.bgmGain) return;
+    const shouldDuck =
+      forceDuck || this.activeSequenceSources.length > 0 || this.quoteSource !== null;
+    const baseGain = this.getCurrentBgmTrack().gain;
+
+    if (shouldDuck) {
+      if (this.duckRestoreTimer !== null) {
+        window.clearTimeout(this.duckRestoreTimer);
+        this.duckRestoreTimer = null;
+      }
+      if (!this.isDucked) {
+        this.isDucked = true;
+        this.bgmGain.gain.cancelScheduledValues(this.ctx.currentTime);
+        this.bgmGain.gain.setTargetAtTime(baseGain * 0.28, this.ctx.currentTime, 0.06);
+      }
+    } else if (this.isDucked) {
+      if (this.duckRestoreTimer !== null) {
+        window.clearTimeout(this.duckRestoreTimer);
+      }
+      this.duckRestoreTimer = window.setTimeout(() => {
+        this.duckRestoreTimer = null;
+        if (this.activeSequenceSources.length > 0 || this.quoteSource !== null) return;
+        this.isDucked = false;
+        if (this.ctx && this.bgmGain) {
+          const targetGain = this.getCurrentBgmTrack().gain;
+          this.bgmGain.gain.cancelScheduledValues(this.ctx.currentTime);
+          this.bgmGain.gain.setTargetAtTime(targetGain, this.ctx.currentTime, 0.24);
+        }
+      }, 280);
+    }
+  }
+
   public stopActiveSequence() {
     this.sequenceToken++;
     for (const src of this.activeSequenceSources) {
@@ -369,27 +404,37 @@ class DecadeSoundEngine {
       }
     }
     this.activeSequenceSources = [];
+    this.updateBgmDucking();
   }
 
   /**
    * Sample-accurately schedules a chain of genuine TV Decadriver audio clips with tight trimmed transitions.
+   * Fires optional `onEnded` right when the final clip finishes (only if not cancelled/interrupted).
    */
-  private async playSequence(steps: SequenceStep[]) {
+  private async playSequence(steps: SequenceStep[], onEnded?: () => void) {
     this.stopActiveSequence();
     const token = this.sequenceToken;
 
     const ctx = this.ensureContext();
-    if (!ctx || !this.masterGain) return;
+    if (!ctx || !this.masterGain) {
+      if (onEnded) window.setTimeout(() => { if (token === this.sequenceToken) onEnded(); }, 1800);
+      return;
+    }
+
+    this.updateBgmDucking(true);
 
     // Decode all clips in parallel first so scheduling is 100% glitch-free!
     const buffers = await Promise.all(steps.map((s) => this.loadBuffer(s.file)));
     if (token !== this.sequenceToken) return; // cancelled while loading
 
     let cursor = ctx.currentTime + 0.02;
+    let scheduledAny = false;
+    let lastScheduledSrc: AudioBufferSourceNode | null = null;
 
     steps.forEach((step, idx) => {
       const buf = buffers[idx];
       if (!buf) return;
+      scheduledAny = true;
 
       const { start, duration } = this.getTrimmedBounds(buf);
       const overlap = idx === 0 ? 0 : (step.overlap ?? 0.06);
@@ -405,9 +450,15 @@ class DecadeSoundEngine {
       g.connect(this.masterGain!);
 
       this.activeSequenceSources.push(src);
+      lastScheduledSrc = src;
+
       src.onended = () => {
         const pos = this.activeSequenceSources.indexOf(src);
         if (pos >= 0) this.activeSequenceSources.splice(pos, 1);
+        this.updateBgmDucking();
+        if (src === lastScheduledSrc && token === this.sequenceToken) {
+          onEnded?.();
+        }
       };
 
       // Play trimmed segment for voice clips, full tail for final SFX clip
@@ -420,6 +471,11 @@ class DecadeSoundEngine {
 
       cursor = startAt + duration;
     });
+
+    if (!scheduledAny) {
+      this.updateBgmDucking();
+      if (onEnded) window.setTimeout(() => { if (token === this.sequenceToken) onEnded(); }, 1200);
+    }
   }
 
   // ==================== VOLUME / MUTE / ANALYSER ====================
@@ -466,6 +522,76 @@ class DecadeSoundEngine {
     return this.freqData;
   }
 
+  /**
+   * Returns normalized [0..1] audio band energies for driving 3D stage lighting,
+   * floor rings, particles, and Bloom pulses in real time.
+   */
+  public getAudioEnergy(): { bass: number; mid: number; high: number; total: number } {
+    if (!this.analyser || this.muted) {
+      return { bass: 0, mid: 0, high: 0, total: 0 };
+    }
+    this.analyser.getByteFrequencyData(this.freqData);
+    const len = this.freqData.length;
+    if (len === 0) return { bass: 0, mid: 0, high: 0, total: 0 };
+
+    let bassSum = 0;
+    let midSum = 0;
+    let highSum = 0;
+    const bassEnd = Math.min(8, len);
+    const midEnd = Math.min(26, len);
+    const highEnd = Math.min(52, len);
+
+    for (let i = 0; i < bassEnd; i++) bassSum += this.freqData[i];
+    for (let i = bassEnd; i < midEnd; i++) midSum += this.freqData[i];
+    for (let i = midEnd; i < highEnd; i++) highSum += this.freqData[i];
+
+    const bass = bassSum / (Math.max(1, bassEnd) * 255);
+    const mid = midSum / (Math.max(1, midEnd - bassEnd) * 255);
+    const high = highSum / (Math.max(1, highEnd - midEnd) * 255);
+    const total = bass * 0.5 + mid * 0.35 + high * 0.15;
+    return { bass, mid, high, total };
+  }
+
+  /**
+   * Procedural crisp mechanical twin-lens reflex shutter sound for Tsukasa's camera!
+   */
+  public playCameraShutter() {
+    const ctx = this.ensureContext();
+    if (!ctx || !this.masterGain) return;
+
+    const now = ctx.currentTime;
+    const makeClick = (offset: number, freq: number, dur: number, gainPeak: number) => {
+      const sampleCount = Math.floor(ctx.sampleRate * dur);
+      const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < sampleCount; i++) {
+        const env = Math.exp((-i / sampleCount) * 7.5);
+        data[i] = (Math.random() * 2 - 1) * env;
+      }
+
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = freq;
+      filter.Q.value = 1.6;
+
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(gainPeak, now + offset);
+      g.gain.exponentialRampToValueAtTime(0.001, now + offset + dur);
+
+      noise.connect(filter);
+      filter.connect(g);
+      g.connect(this.masterGain!);
+      noise.start(now + offset);
+    };
+
+    // Twin-lens leaf shutter: crisp release click + mechanical return snap
+    makeClick(0, 2600, 0.045, 0.9);
+    makeClick(0.055, 1800, 0.06, 0.72);
+  }
+
   // ==================== REAL TV DECADRIVER MECHANICAL SFX ====================
 
   public playPowerOn() {
@@ -498,6 +624,18 @@ class DecadeSoundEngine {
 
   public playCardDraw() {
     void this.playOneShot('effect_touch.mp3', 0.55);
+  }
+
+  public playRideBookerMorph() {
+    void this.playOneShot('real_open_close.wav', 0.68);
+  }
+
+  public playRideBookerSlash() {
+    void this.playOneShot('attack.mp3', 0.92);
+  }
+
+  public playRideBookerBlast() {
+    void this.playOneShot('effect4.mp3', 0.82);
   }
 
   /** Real CSM Decadriver card insert & optical barcode scan "ガシャン!" sound */
@@ -575,9 +713,39 @@ class DecadeSoundEngine {
     });
   }
 
-  public playTransformation(card: RiderCard, prefixAlreadyPlayed = false) {
+  public playTransformation(card: RiderCard, prefixAlreadyPlayed = false, onEnded?: () => void) {
     const seq = this.getCardSequence(card, prefixAlreadyPlayed);
+    void this.playSequence(seq, onEnded);
+  }
+
+  /**
+   * Plays authentic CSM K-Touch tap / Complete Form / Final Form Summon audio clips
+   * with automatic BGM ducking and zero-gap sample-accurate scheduling.
+   */
+  public playKTouchClips(clips: string[]) {
+    if (!clips || clips.length === 0) return;
+    if (!this.voiceEnabled) {
+      void this.playOneShot('effect_touch.mp3', 0.85);
+      return;
+    }
+    const seq: SequenceStep[] = clips.map((file, idx) => ({
+      file,
+      overlap: idx === 0 ? 0 : 0.08,
+      volume: idx === 0 && file === 'effect_touch.mp3' ? 0.85 : 1.08
+    }));
     void this.playSequence(seq);
+  }
+
+  public prefetchKTouchAudio(files: string[]) {
+    const unique = new Set(files);
+    unique.forEach((f) => {
+      if (this.bufferCache.has(f)) return;
+      if (this.ctx) {
+        void this.loadBuffer(f);
+      } else {
+        void this.fetchRawAudio(f, 1, 10000);
+      }
+    });
   }
 
   // ==================== REAL TV DECADE BATTLE & EXECUTION BGM ====================
@@ -640,7 +808,8 @@ class DecadeSoundEngine {
 
     this.bgmPlaying = true;
     const myBgmToken = ++this.bgmToken;
-    this.bgmGain.gain.setTargetAtTime(track.gain, ctx.currentTime, 0.04);
+    const initialGain = this.isDucked ? track.gain * 0.28 : track.gain;
+    this.bgmGain.gain.setTargetAtTime(initialGain, ctx.currentTime, 0.04);
 
     void this.loadBuffer(track.file).then((buf) => {
       if (!buf || !this.bgmPlaying || myBgmToken !== this.bgmToken || !this.ctx || !this.bgmGain) {
@@ -680,24 +849,28 @@ class DecadeSoundEngine {
       }
       this.quoteSource = null;
     }
+    this.updateBgmDucking();
   }
 
-  public playTsukasaQuote(): TsukasaQuote & { index: number; total: number } {
-    const idx = this.quoteIndex % TSUKASA_QUOTES.length;
+  public playTsukasaQuoteByIndex(targetIndex: number): TsukasaQuote & { index: number; total: number } {
+    const idx = ((targetIndex % TSUKASA_QUOTES.length) + TSUKASA_QUOTES.length) % TSUKASA_QUOTES.length;
     const quote = TSUKASA_QUOTES[idx];
-    this.quoteIndex++;
 
     this.stopTsukasaQuote();
     const myQuoteToken = this.quoteToken;
 
     const ctx = this.ensureContext();
     if (ctx && this.masterGain) {
+      this.updateBgmDucking(true);
       // Preload next quote in the background so rapid cycling feels instant
       const nextQuote = TSUKASA_QUOTES[(idx + 1) % TSUKASA_QUOTES.length];
       void this.loadBuffer(nextQuote.file);
 
       void this.loadBuffer(quote.file).then((buf) => {
-        if (!buf || myQuoteToken !== this.quoteToken || !this.ctx || !this.masterGain) return;
+        if (!buf || myQuoteToken !== this.quoteToken || !this.ctx || !this.masterGain) {
+          this.updateBgmDucking();
+          return;
+        }
         const src = this.ctx.createBufferSource();
         src.buffer = buf;
 
@@ -710,17 +883,29 @@ class DecadeSoundEngine {
           if (this.quoteSource === src) {
             this.quoteSource = null;
           }
+          this.updateBgmDucking();
         };
 
         src.start(this.ctx.currentTime);
         this.quoteSource = src;
+        this.updateBgmDucking(true);
       });
     }
 
     return { ...quote, index: idx + 1, total: TSUKASA_QUOTES.length };
   }
 
+  public playTsukasaQuote(): TsukasaQuote & { index: number; total: number } {
+    const idx = this.quoteIndex % TSUKASA_QUOTES.length;
+    this.quoteIndex++;
+    return this.playTsukasaQuoteByIndex(idx);
+  }
+
   public dispose() {
+    if (this.duckRestoreTimer !== null) {
+      window.clearTimeout(this.duckRestoreTimer);
+      this.duckRestoreTimer = null;
+    }
     this.stopStandbyLoop();
     this.stopActiveSequence();
     this.stopTsukasaQuote();

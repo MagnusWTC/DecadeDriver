@@ -19,6 +19,9 @@ export type LedMode =
 
 export class DecadriverModel {
   public readonly root = new THREE.Group();
+  /** All Decadriver buckle components (mounts cleanly onto the right-hip side holster in K-Touch mode!) */
+  public readonly buckleGroup = new THREE.Group();
+  private rightSideHolster!: THREE.Group;
 
   // Articulated groups
   public readonly leftHandleGroup = new THREE.Group();
@@ -62,11 +65,19 @@ export class DecadriverModel {
   private scanFlash = 0;
   private henshinTimer = 0;
   private hoverSide: 'LEFT' | 'RIGHT' | 'SLOT' | null = null;
+  private invisibleActive = false;
+  private cloakBlend = 0;
+  private dimensionFade = 1;
+  private materialDefaults = new WeakMap<
+    THREE.Material,
+    { transparent: boolean; opacity: number; depthWrite: boolean }
+  >();
 
   // Authentic CSM handle slide travel
   public static readonly HANDLE_TRAVEL = 0.62;
 
   constructor() {
+    this.root.add(this.buckleGroup);
     this.buildMaterials();
     this.buildBeltStraps();
     this.buildInnerRailChassis();
@@ -233,19 +244,29 @@ export class DecadriverModel {
     rearClasp.position.set(0, 0, beltCenterZ - beltRadius);
     strapGroup.add(rearClasp);
 
-    // Authentic Left-Hip Ride Booker Holster (驾驭卡盒挂扣)
+    // Sleek Left-Hip Ride Booker Mounting Clip Bracket (holds our real articulated 1:1 RideBooker3D!)
     const holster = new THREE.Group();
-    holster.position.set(-2.9, -0.05, -1.75);
-    holster.rotation.y = -0.45;
-    const hBody = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.05, 0.62), ribMat);
-    holster.add(hBody);
-    const hAccent = new THREE.Mesh(
-      new THREE.BoxGeometry(0.26, 0.16, 0.56),
-      new THREE.MeshStandardMaterial({ color: '#d4005e', metalness: 0.4, roughness: 0.35 })
-    );
-    hAccent.position.set(0, 0.26, 0);
-    holster.add(hAccent);
+    holster.position.set(-2.82, -0.05, -1.72);
+    holster.rotation.y = -0.46;
+    const hBase = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.72, 0.42), ribMat);
+    holster.add(hBase);
+    const hRail = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.48, 0.14), silverMat);
+    hRail.position.set(-0.04, 0, 0);
+    holster.add(hRail);
     strapGroup.add(holster);
+
+    // Authentic Right-Hip Decadriver Side Holder (K-Touch 模式右侧腰挂底座!)
+    const rightHolster = new THREE.Group();
+    rightHolster.position.set(2.88, -0.04, -1.72);
+    rightHolster.rotation.y = 0.46;
+    const rhBase = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.02, 0.72), ribMat);
+    rightHolster.add(rhBase);
+    const rhRail = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.68, 0.18), silverMat);
+    rhRail.position.set(0.06, 0, 0);
+    rightHolster.add(rhRail);
+    rightHolster.visible = false;
+    this.rightSideHolster = rightHolster;
+    strapGroup.add(rightHolster);
 
     this.root.add(strapGroup);
   }
@@ -281,14 +302,14 @@ export class DecadriverModel {
     coreBox.position.set(0, 0, -0.1);
     coreBox.castShadow = true;
     coreBox.receiveShadow = true;
-    this.root.add(coreBox);
+    this.buckleGroup.add(coreBox);
 
     // Corrugated mechanical accordion ribs on inner chassis (seen in the exposed sliding gap!)
     for (let x = -1.28; x <= 1.28; x += 0.13) {
       if (Math.abs(x) < 0.78) continue;
       const rib = new THREE.Mesh(new THREE.BoxGeometry(0.055, 1.12, 0.08), gunmetalMat);
       rib.position.set(x, 0, 0.11);
-      this.root.add(rib);
+      this.buckleGroup.add(rib);
     }
 
     // Twin cylindrical precision chrome telescoping rails
@@ -296,14 +317,14 @@ export class DecadriverModel {
       const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 3.25, 20), chromeMat);
       rod.rotation.z = Math.PI / 2;
       rod.position.set(0, ry, 0.08);
-      this.root.add(rod);
+      this.buckleGroup.add(rod);
     }
 
     // Signature magenta/red mechanical detent stops visible when opened
     for (const sx of [-0.98, 0.98]) {
       const tab = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.3, 0.11), redTabMat);
       tab.position.set(sx, 0, 0.14);
-      this.root.add(tab);
+      this.buckleGroup.add(tab);
     }
   }
 
@@ -530,7 +551,7 @@ export class DecadriverModel {
     greenOrb.position.set(0, 0, 0.342);
     group.add(greenOrb);
 
-    this.root.add(group);
+    this.buckleGroup.add(group);
   }
 
   /**
@@ -687,7 +708,7 @@ export class DecadriverModel {
       hoverStrip.position.set(1.99 * side, 0, 0.16);
       group.add(hoverStrip);
 
-      this.root.add(group);
+      this.buckleGroup.add(group);
     };
 
     buildSide(-1);
@@ -704,7 +725,7 @@ export class DecadriverModel {
    */
   private buildCentralTurret() {
     this.turretGroup.position.set(0, 0, 0.22);
-    this.root.add(this.turretGroup);
+    this.buckleGroup.add(this.turretGroup);
 
     const satinSilverMat = new THREE.MeshStandardMaterial({
       color: '#d4dce8',
@@ -897,7 +918,26 @@ export class DecadriverModel {
       group.add(slit);
     }
 
-    this.root.add(group);
+    this.buckleGroup.add(group);
+  }
+
+  /**
+   * TV-Accurate K-Touch Side-Holster Mounting!
+   * When K-Touch is mounted onto the front center belt dock, the 1:1 Decadriver buckle detaches
+   * and clips cleanly onto the right-hip side holder on the exact same waist belt!
+   */
+  public setBuckleHolstered(holstered: boolean) {
+    this.rightSideHolster.visible = holstered;
+    if (holstered) {
+      this.setOpenAmount(0);
+      this.buckleGroup.position.set(2.96, -0.02, -1.56);
+      this.buckleGroup.rotation.set(0, 1.18, 0);
+      this.buckleGroup.scale.setScalar(0.54);
+    } else {
+      this.buckleGroup.position.set(0, 0, 0);
+      this.buckleGroup.rotation.set(0, 0, 0);
+      this.buckleGroup.scale.setScalar(1);
+    }
   }
 
   /**
@@ -969,6 +1009,18 @@ export class DecadriverModel {
         mat.emissive.set('#d63384');
       });
     }
+
+    // Keep cached original opacity in sync for lensDomeMat across Classic (0.34) <-> Neo (0.24)
+    if (this.materialDefaults.has(this.lensDomeMat)) {
+      this.materialDefaults.set(this.lensDomeMat, {
+        transparent: true,
+        opacity: this.lensDomeMat.opacity,
+        depthWrite: false
+      });
+      if (this.dimensionFade < 0.995) {
+        this.lensDomeMat.opacity *= this.dimensionFade;
+      }
+    }
   }
 
   public getEdition(): DriverEdition {
@@ -1019,8 +1071,109 @@ export class DecadriverModel {
     this.scanFlash = 1.0;
   }
 
+  /**
+   * Toggles optical camouflage translucency for ATTACK RIDE: INVISIBLE!
+   */
+  public setInvisibleMode(active: boolean) {
+    this.invisibleActive = active;
+  }
+
+  public getDimensionFade(): number {
+    return this.dimensionFade;
+  }
+
+  /**
+   * Smoothly fades the entire Decadriver into/out of the Dimension Wall mist (0 = hidden, 1 = fully solid).
+   * Preserves every material's original transparency settings and cleanly restores them at 1.
+   */
+  public setDimensionFade(alpha: number) {
+    const clamped = THREE.MathUtils.clamp(alpha, 0, 1);
+    if (Math.abs(clamped - this.dimensionFade) < 0.001) return;
+    this.dimensionFade = clamped;
+
+    if (clamped <= 0.005) {
+      this.root.visible = false;
+      return;
+    }
+    this.root.visible = true;
+
+    const fullySolid = clamped >= 0.995;
+    this.root.traverse((obj) => {
+      if (!(obj instanceof THREE.Mesh)) return;
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      for (const mat of mats) {
+        if (!mat) continue;
+        // Skip purely hover/scan helper materials driven dynamically in update()
+        if (
+          mat === this.leftHoverGlowMat ||
+          mat === this.rightHoverGlowMat ||
+          mat === this.slotGuideGlowMat ||
+          mat === this.scannerBeamMat
+        ) {
+          continue;
+        }
+        let orig = this.materialDefaults.get(mat);
+        if (!orig) {
+          orig = {
+            transparent: mat.transparent,
+            opacity: mat.opacity,
+            depthWrite: mat.depthWrite
+          };
+          this.materialDefaults.set(mat, orig);
+        }
+
+        if (fullySolid) {
+          if (mat.transparent !== orig.transparent) {
+            mat.transparent = orig.transparent;
+            mat.needsUpdate = true;
+          }
+          mat.opacity = orig.opacity;
+          mat.depthWrite = orig.depthWrite;
+        } else {
+          if (!mat.transparent) {
+            mat.transparent = true;
+            mat.needsUpdate = true;
+          }
+          mat.opacity = orig.opacity * clamped;
+          mat.depthWrite = clamped > 0.65 ? orig.depthWrite : false;
+        }
+      }
+    });
+  }
+
   public update(dt: number, elapsed: number) {
     this.henshinTimer += dt;
+
+    // 0. Smooth Optical Camouflage Cloak transition (ATTACK RIDE: INVISIBLE)
+    const cloakTarget = this.invisibleActive ? 1 : 0;
+    if (
+      this.dimensionFade >= 0.99 &&
+      (Math.abs(this.cloakBlend - cloakTarget) > 0.002 || this.cloakBlend > 0.002)
+    ) {
+      this.cloakBlend = THREE.MathUtils.lerp(this.cloakBlend, cloakTarget, 1 - Math.exp(-7 * dt));
+      if (this.cloakBlend < 0.005 && !this.invisibleActive) {
+        this.cloakBlend = 0;
+      }
+      const shimmer = this.cloakBlend > 0 ? Math.sin(elapsed * 18) * 0.04 * this.cloakBlend : 0;
+      const bodyOpacity = THREE.MathUtils.clamp(1 - this.cloakBlend * 0.78 + shimmer, 0.16, 1);
+      const isTranslucent = this.cloakBlend > 0.01;
+
+      const cloakMats = [
+        this.armorShellMat,
+        this.faceplateMat,
+        this.wingFrameMat,
+        this.buttonDomeMat,
+        this.bezelEmblemMat,
+        this.handleGripMat
+      ];
+      for (const m of cloakMats) {
+        if (m.transparent !== isTranslucent) {
+          m.transparent = isTranslucent;
+          m.needsUpdate = true;
+        }
+        m.opacity = bodyOpacity;
+      }
+    }
 
     // 1. Hover glow
     this.leftHoverGlowMat.opacity = THREE.MathUtils.lerp(
@@ -1151,7 +1304,7 @@ export class DecadriverModel {
     }
 
     this.lensCoreLight.color.copy(this.activeColor);
-    this.lensCoreLight.intensity = coreIntensity;
+    this.lensCoreLight.intensity = coreIntensity * this.dimensionFade;
     const brightness =
       this.ledMode === 'TRANSFORMED' ||
       this.ledMode === 'HENSHIN' ||

@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
-import { RotateCw, X, ArrowDownToLine, Sparkles } from 'lucide-react';
+import { RotateCw, X, ArrowDownToLine, Sparkles, Star } from 'lucide-react';
 import { RiderCard } from '../types/rider';
 import { getCardBackDataUrl, getCardFrontDataUrl } from '../textures/cardTexture';
+import { haptics } from '../utils/haptics';
 
 interface CardInspectorModalProps {
   card: RiderCard | null;
+  isFavorite: boolean;
+  onToggleFavorite: (cardId: string) => void;
   onClose: () => void;
   onInsert: (card: RiderCard) => void;
   onAutoHenshin: (card: RiderCard) => void;
@@ -12,12 +15,14 @@ interface CardInspectorModalProps {
 
 export const CardInspectorModal: React.FC<CardInspectorModalProps> = ({
   card,
+  isFavorite,
+  onToggleFavorite,
   onClose,
   onInsert,
   onAutoHenshin
 }) => {
   const [flipped, setFlipped] = useState(false);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
 
   if (!card) return null;
 
@@ -26,9 +31,17 @@ export const CardInspectorModal: React.FC<CardInspectorModalProps> = ({
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -ny * 26, ry: nx * 26 });
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    const nx = px - 0.5;
+    const ny = py - 0.5;
+    setTilt({
+      rx: -ny * 26,
+      ry: nx * 26,
+      gx: Math.round(px * 100),
+      gy: Math.round(py * 100),
+      active: true
+    });
   };
 
   return (
@@ -65,12 +78,15 @@ export const CardInspectorModal: React.FC<CardInspectorModalProps> = ({
           boxShadow: `0 24px 64px rgba(0,0,0,0.75), 0 0 42px ${card.glowColor}33`
         }}
       >
-        {/* Interactive 3D Tilting & Flipping Rider Card */}
+        {/* Interactive 3D Tilting & Flipping Rider Card with CSM Holographic Foil */}
         <div
           className="flip-scene"
           onMouseMove={handleMouseMove}
-          onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-          onClick={() => setFlipped((f) => !f)}
+          onMouseLeave={() => setTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false })}
+          onClick={() => {
+            haptics.tap();
+            setFlipped((f) => !f);
+          }}
           style={{
             width: 'min(220px, 52vw)',
             aspectRatio: '59 / 86',
@@ -99,6 +115,14 @@ export const CardInspectorModal: React.FC<CardInspectorModalProps> = ({
                   alt={card.nameEn}
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
+                {/* Dynamic CSM Prismatic Metallic Foil Sheen */}
+                <div
+                  className="csm-holo-foil"
+                  style={{
+                    opacity: tilt.active ? 0.62 : 0.18,
+                    background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.65) 0%, rgba(255,31,122,0.28) 24%, rgba(34,211,238,0.22) 48%, rgba(250,204,21,0.16) 66%, transparent 82%), linear-gradient(${115 + tilt.ry * 2.2}deg, transparent 22%, rgba(255,255,255,0.28) 48%, rgba(255,77,166,0.22) 54%, transparent 74%)`
+                  }}
+                />
               </div>
               <div
                 className="flip-face flip-face-back"
@@ -110,6 +134,13 @@ export const CardInspectorModal: React.FC<CardInspectorModalProps> = ({
                   src={backUrl}
                   alt="Decade Card Back"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+                <div
+                  className="csm-holo-foil"
+                  style={{
+                    opacity: tilt.active ? 0.48 : 0.12,
+                    background: `radial-gradient(circle at ${100 - tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.5) 0%, rgba(255,31,122,0.22) 35%, transparent 72%)`
+                  }}
                 />
               </div>
             </div>
@@ -188,7 +219,28 @@ export const CardInspectorModal: React.FC<CardInspectorModalProps> = ({
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 4 }}>
             <button
               className="btn-tactile"
-              onClick={() => setFlipped((f) => !f)}
+              onClick={() => {
+                haptics.tap();
+                onToggleFavorite(card.id);
+              }}
+              style={{
+                padding: '8px 12px',
+                fontSize: 12,
+                borderColor: isFavorite ? 'rgba(250, 204, 21, 0.7)' : undefined,
+                background: isFavorite ? 'rgba(250, 204, 21, 0.18)' : undefined,
+                color: isFavorite ? '#fde047' : undefined
+              }}
+            >
+              <Star size={14} fill={isFavorite ? '#fde047' : 'none'} />
+              <span>{isFavorite ? '已收藏' : '收藏卡片'}</span>
+            </button>
+
+            <button
+              className="btn-tactile"
+              onClick={() => {
+                haptics.tap();
+                setFlipped((f) => !f);
+              }}
               style={{ padding: '8px 12px', fontSize: 12 }}
             >
               <RotateCw size={14} />

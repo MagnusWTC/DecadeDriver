@@ -1935,11 +1935,33 @@ export function getCardFrontTexture(card: RiderCard): THREE.Texture {
   if (existing) return existing;
 
   // Load the REAL 1:1 official TV-prop Rider Card image directly as WebGL texture!
-  const tex = textureLoader.load(resolvePublicAsset(card.imageUrl));
+  const url = resolvePublicAsset(card.imageUrl);
+  const tex = textureLoader.load(
+    url,
+    (loaded) => {
+      loaded.needsUpdate = true;
+    },
+    undefined,
+    () => {
+      // Evict failed texture from cache so a transient fetch glitch never permanently locks a card white!
+      if (frontTextureCache.get(card.id) === tex) {
+        frontTextureCache.delete(card.id);
+      }
+    }
+  );
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
   frontTextureCache.set(card.id, tex);
   return tex;
+}
+
+/**
+ * Prefetches a Rider Card's 3D WebGL front texture on hover/selection so slide-in animations
+ * never flash blank white on slow or cold connections.
+ */
+export function prefetchCardTexture(card: RiderCard) {
+  getCardFrontTexture(card);
+  getCardBackTexture();
 }
 
 export function getCardFrontDataUrl(card: RiderCard): string {

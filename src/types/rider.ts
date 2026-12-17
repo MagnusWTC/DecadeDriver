@@ -9,6 +9,12 @@ export type CardEra = 'HEISEI_P1' | 'HEISEI_P2' | 'REIWA' | 'SHOWA' | 'SECONDARY
 
 export type DriverEdition = 'CLASSIC' | 'NEO';
 
+export type DeviceMode = 'CLASSIC' | 'NEO' | 'KTOUCH' | 'KTOUCH_21';
+
+export type KTouchVariant = 'KTOUCH' | 'KTOUCH_21';
+
+export type DimensionStageId = 'STUDIO' | 'DIMENSION_RIFT' | 'HIKARI_STUDIO';
+
 export type DriverPhase =
   | 'CLOSED'
   | 'OPENING'

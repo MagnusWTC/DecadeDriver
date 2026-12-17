@@ -1,13 +1,40 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Square } from 'lucide-react';
 import { RIDER_CARDS } from './data/cards';
-import { CameraPreset, DriverEdition, DriverPhase, RiderCard } from './types/rider';
+import { ComboScript } from './data/combos';
+import { CameraPreset, DeviceMode, DriverEdition, DriverPhase, RiderCard } from './types/rider';
 import { DecadeScene } from './three/DecadeScene';
+import { RideBookerMode } from './three/RideBooker3D';
 import { BgmTrackId, soundEngine } from './audio/soundEngine';
+import { prefetchCardTexture } from './textures/cardTexture';
 import { HudTopBar } from './components/HudTopBar';
-import { ControlPanel } from './components/ControlPanel';
+import { ControlPanel, KTouchUiState } from './components/ControlPanel';
 import { MobileSwipeCommit, MobileSwipePreview, RideBooker } from './components/RideBooker';
 import { CardInspectorModal } from './components/CardInspectorModal';
+import { CameraPhotoModal } from './components/CameraPhotoModal';
 import { BootLoader } from './components/BootLoader';
+import { haptics } from './utils/haptics';
+
+const STORAGE_FAV_KEY = 'decade_fav_cards_v1';
+const STORAGE_RECENT_KEY = 'decade_recent_cards_v1';
+const DEFAULT_FAVORITES = [
+  'kamenride_decade_png',
+  'decade_complete_21_card_png',
+  'attackride_decade_slash_png',
+  'final_attackride_decade_png'
+];
+
+function loadStoredCardIds(key: string, fallback: string[]): string[] {
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 interface AnnouncementState {
   title: string;
@@ -49,6 +76,15 @@ export const App: React.FC = () => {
   const sceneRef = useRef<DecadeScene | null>(null);
 
   const [edition, setEdition] = useState<DriverEdition>('CLASSIC');
+  const [deviceMode, setDeviceMode] = useState<DeviceMode>('CLASSIC');
+  const [rideBookerMode, setRideBookerMode] = useState<RideBookerMode>('HOLSTERED');
+  const [kTouchState, setKTouchState] = useState<KTouchUiState>({
+    litCount: 0,
+    totalRiders: 9,
+    transformed: false,
+    autoRunning: false
+  });
+  const [cinematicEnabled, setCinematicEnabled] = useState(true);
   const [phase, setPhase] = useState<DriverPhase>('CLOSED');
   const [loadedCard, setLoadedCard] = useState<RiderCard | null>(null);
   const [selectedCard, setSelectedCard] = useState<RiderCard>(RIDER_CARDS[0]);
@@ -83,10 +119,52 @@ export const App: React.FC = () => {
   const [quoteToast, setQuoteToast] = useState<QuoteToastState | null>(null);
   const [bgmToast, setBgmToast] = useState<BgmToastState | null>(null);
 
+  // Module D: Favorites, Recent Deck, Combo Theater & Tsukasa Camera
+  const [favoriteCardIds, setFavoriteCardIds] = useState<string[]>(() =>
+    loadStoredCardIds(STORAGE_FAV_KEY, DEFAULT_FAVORITES)
+  );
+  const [recentCardIds, setRecentCardIds] = useState<string[]>(() =>
+    loadStoredCardIds(STORAGE_RECENT_KEY, [])
+  );
+  const [activeCombo, setActiveCombo] = useState<{
+    script: ComboScript;
+    stepIndex: number;
+    stepLabel: string;
+  } | null>(null);
+  const [cameraPhotoRaw, setCameraPhotoRaw] = useState<string | null>(null);
+  const [cameraFlashKey, setCameraFlashKey] = useState<number | null>(null);
+
   const announceTimerRef = useRef<number | null>(null);
   const quoteTimerRef = useRef<number | null>(null);
   const bgmToastTimerRef = useRef<number | null>(null);
   const flyingRafRef = useRef<number | null>(null);
+  const comboTimerRef = useRef<number | null>(null);
+  const comboRunIdRef = useRef(0);
+
+  const recordRecentCard = useCallback((cardId: string) => {
+    setRecentCardIds((prev) => {
+      const next = [cardId, ...prev.filter((id) => id !== cardId)].slice(0, 20);
+      try {
+        window.localStorage.setItem(STORAGE_RECENT_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage quota
+      }
+      return next;
+    });
+  }, []);
+
+  const handleToggleFavorite = useCallback((cardId: string) => {
+    setFavoriteCardIds((prev) => {
+      const exists = prev.includes(cardId);
+      const next = exists ? prev.filter((id) => id !== cardId) : [cardId, ...prev];
+      try {
+        window.localStorage.setItem(STORAGE_FAV_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage quota
+      }
+      return next;
+    });
+  }, []);
 
   const showAnnouncement = useCallback((title: string, subtitle: string, color: string) => {
     setAnnouncement({ title, subtitle, color, key: Date.now() });
@@ -137,6 +215,7 @@ export const App: React.FC = () => {
   const handleSelectCard = useCallback((card: RiderCard) => {
     setSelectedCard(card);
     soundEngine.prefetchCard(card);
+    prefetchCardTexture(card);
   }, []);
 
   const handleCycleBgm = useCallback(() => {
@@ -151,14 +230,93 @@ export const App: React.FC = () => {
     );
   }, [showBgmToast]);
 
+  const showQuoteResult = useCallback(
+    (q: { jp: string; cn: string; durationMs: number; index: number; total: number }) => {
+      setQuoteToast({ jp: q.jp, cn: q.cn, index: q.index, total: q.total, key: Date.now() });
+      if (quoteTimerRef.current) window.clearTimeout(quoteTimerRef.current);
+      quoteTimerRef.current = window.setTimeout(() => {
+        setQuoteToast(null);
+      }, Math.max(3800, q.durationMs + 1400));
+    },
+    []
+  );
+
   const handlePlayQuote = useCallback(() => {
     soundEngine.unlock();
+    haptics.tap();
     const q = soundEngine.playTsukasaQuote();
-    setQuoteToast({ jp: q.jp, cn: q.cn, index: q.index, total: q.total, key: Date.now() });
-    if (quoteTimerRef.current) window.clearTimeout(quoteTimerRef.current);
-    quoteTimerRef.current = window.setTimeout(() => {
-      setQuoteToast(null);
-    }, Math.max(3800, q.durationMs + 1400));
+    showQuoteResult(q);
+  }, [showQuoteResult]);
+
+  const handleStopCombo = useCallback(() => {
+    comboRunIdRef.current++;
+    if (comboTimerRef.current) {
+      window.clearTimeout(comboTimerRef.current);
+      comboTimerRef.current = null;
+    }
+    setActiveCombo(null);
+  }, []);
+
+  const handleStartCombo = useCallback(
+    (script: ComboScript) => {
+      soundEngine.unlock();
+      haptics.tap();
+      handleStopCombo();
+      const myRunId = ++comboRunIdRef.current;
+
+      const runStep = (idx: number) => {
+        if (myRunId !== comboRunIdRef.current) return;
+        if (idx >= script.steps.length) {
+          setActiveCombo(null);
+          return;
+        }
+        const step = script.steps[idx];
+        setActiveCombo({ script, stepIndex: idx, stepLabel: step.label });
+
+        if (step.type === 'BGM') {
+          soundEngine.startBgm(step.trackId);
+          const track = soundEngine.getCurrentBgmTrack();
+          setBgmPlaying(true);
+          setBgmTrackId(track.id);
+          showBgmToast(`♪ ${track.title}`, track.subtitle, true);
+        } else if (step.type === 'EDITION') {
+          sceneRef.current?.setEdition(step.edition);
+        } else if (step.type === 'CAMERA') {
+          setCameraPreset(step.preset);
+          sceneRef.current?.setCameraPreset(step.preset);
+        } else if (step.type === 'QUOTE') {
+          const q = soundEngine.playTsukasaQuoteByIndex(step.quoteIndex);
+          showQuoteResult(q);
+        } else if (step.type === 'HENSHIN') {
+          const targetCard = RIDER_CARDS.find((c) => c.id === step.cardId);
+          if (targetCard) {
+            setSelectedCard(targetCard);
+            recordRecentCard(targetCard.id);
+            sceneRef.current?.insertCard(targetCard, true);
+          }
+        }
+
+        comboTimerRef.current = window.setTimeout(() => {
+          runStep(idx + 1);
+        }, step.waitMs);
+      };
+
+      runStep(0);
+    },
+    [handleStopCombo, recordRecentCard, showBgmToast, showQuoteResult]
+  );
+
+  const handleCapturePhoto = useCallback(() => {
+    soundEngine.unlock();
+    const canvas = sceneRef.current?.captureFrameCanvas();
+    if (!canvas) return;
+    haptics.cameraShutter();
+    soundEngine.playCameraShutter();
+    setCameraFlashKey(Date.now());
+    const raw = canvas.toDataURL('image/png');
+    window.setTimeout(() => {
+      setCameraPhotoRaw(raw);
+    }, 110);
   }, []);
 
   // Initialize Three.js DecadeScene once
@@ -169,6 +327,13 @@ export const App: React.FC = () => {
       onPhaseChange: (p) => setPhase(p),
       onCardChange: (c) => setLoadedCard(c),
       onEditionChange: (ed) => setEdition(ed),
+      onDeviceModeChange: (m) => setDeviceMode(m),
+      onRideBookerModeChange: (rm) => setRideBookerMode(rm),
+      onKTouchStateChange: (st) => setKTouchState(st),
+      onEasterEggQuote: (idx) => {
+        const q = soundEngine.playTsukasaQuoteByIndex(idx);
+        showQuoteResult(q);
+      },
       onCsmBgmClick: () => handleCycleBgm(),
       onCsmVoiceClick: () => handlePlayQuote(),
       onAnnouncement: (title, subtitle, color) => showAnnouncement(title, subtitle, color)
@@ -177,17 +342,52 @@ export const App: React.FC = () => {
 
     return () => {
       if (flyingRafRef.current) cancelAnimationFrame(flyingRafRef.current);
+      if (comboTimerRef.current) window.clearTimeout(comboTimerRef.current);
       scene.dispose();
       sceneRef.current = null;
       soundEngine.stopStandbyLoop();
       soundEngine.stopBgm();
     };
-  }, [handlePlayQuote, handleCycleBgm, showAnnouncement]);
+  }, [handlePlayQuote, handleCycleBgm, showAnnouncement, showQuoteResult]);
 
   // Actions
-  const handleEditionChange = useCallback((ed: DriverEdition) => {
+  const handleDeviceModeChange = useCallback((mode: DeviceMode) => {
     soundEngine.unlock();
-    sceneRef.current?.setEdition(ed);
+    sceneRef.current?.setDeviceMode(mode);
+  }, []);
+
+  const handleRideBookerModeChange = useCallback((mode: RideBookerMode) => {
+    soundEngine.unlock();
+    sceneRef.current?.setRideBookerMode(mode);
+  }, []);
+
+  const handleTriggerRideBookerAction = useCallback(() => {
+    soundEngine.unlock();
+    sceneRef.current?.triggerRideBookerAction();
+  }, []);
+
+  const handleAutoCompleteKTouch = useCallback(() => {
+    soundEngine.unlock();
+    sceneRef.current?.autoCompleteKTouch();
+  }, []);
+
+  const handleTriggerKTouchFinal = useCallback(() => {
+    soundEngine.unlock();
+    sceneRef.current?.triggerKTouchFinalNow();
+  }, []);
+
+  const handleResetKTouch = useCallback(() => {
+    soundEngine.unlock();
+    sceneRef.current?.resetKTouch();
+  }, []);
+
+  const handleToggleCinematic = useCallback(() => {
+    haptics.tap();
+    setCinematicEnabled((prev) => {
+      const next = !prev;
+      sceneRef.current?.setCinematicEnabled(next);
+      return next;
+    });
   }, []);
 
   const handleCameraPreset = useCallback((preset: CameraPreset) => {
@@ -208,8 +408,9 @@ export const App: React.FC = () => {
   const handleInsertCard = useCallback((card: RiderCard) => {
     soundEngine.unlock();
     setSelectedCard(card);
+    recordRecentCard(card.id);
     sceneRef.current?.insertCard(card, false);
-  }, []);
+  }, [recordRecentCard]);
 
   /**
    * Mobile swipe-up card launch: opens belt immediately if closed, smoothly flies the card
@@ -220,6 +421,7 @@ export const App: React.FC = () => {
     soundEngine.unlock();
     soundEngine.playCardDraw();
     setSelectedCard(commit.card);
+    recordRecentCard(commit.card.id);
     setMobileSwipePreview(null);
 
     if (flyingRafRef.current) {
@@ -279,14 +481,15 @@ export const App: React.FC = () => {
     };
 
     flyingRafRef.current = requestAnimationFrame(step);
-  }, []);
+  }, [recordRecentCard]);
 
   const handleAutoHenshin = useCallback((card?: RiderCard) => {
     soundEngine.unlock();
     const target = card ?? selectedCard;
     setSelectedCard(target);
+    recordRecentCard(target.id);
     sceneRef.current?.insertCard(target, true);
-  }, [selectedCard]);
+  }, [selectedCard, recordRecentCard]);
 
   const handleEjectCard = useCallback(() => {
     soundEngine.unlock();
@@ -327,6 +530,10 @@ export const App: React.FC = () => {
         handleCycleBgm();
       } else if (e.key === 'v' || e.key === 'V') {
         handlePlayQuote();
+      } else if (e.key === 'p' || e.key === 'P') {
+        handleCapturePhoto();
+      } else if ((e.key === 'f' || e.key === 'F') && rideBookerMode !== 'HOLSTERED') {
+        handleTriggerRideBookerAction();
       } else if (e.key >= '1' && e.key <= '9') {
         const idx = parseInt(e.key, 10) - 1;
         if (RIDER_CARDS[idx]) {
@@ -337,7 +544,7 @@ export const App: React.FC = () => {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [appReady, phase, handleOpenDriver, handleCloseDriver, handleEjectCard, handleCycleBgm, handlePlayQuote]);
+  }, [appReady, phase, rideBookerMode, handleOpenDriver, handleCloseDriver, handleEjectCard, handleCycleBgm, handlePlayQuote, handleCapturePhoto, handleTriggerRideBookerAction]);
 
   // Drag & Drop Card directly onto 3D Decadriver Viewport!
   const handleViewportDragOver = (e: React.DragEvent) => {
@@ -428,8 +635,10 @@ export const App: React.FC = () => {
       {/* Top HUD Bar */}
       <HudTopBar
         isMobile={isMobile}
-        edition={edition}
-        onEditionChange={handleEditionChange}
+        deviceMode={deviceMode}
+        onDeviceModeChange={handleDeviceModeChange}
+        cinematicEnabled={cinematicEnabled}
+        onToggleCinematic={handleToggleCinematic}
         cameraPreset={cameraPreset}
         onCameraPreset={handleCameraPreset}
         muted={muted}
@@ -441,9 +650,76 @@ export const App: React.FC = () => {
         onSelectBgmTrack={handleSelectBgmTrack}
         onStopBgm={handleStopBgm}
         onPlayQuote={handlePlayQuote}
+        activeComboId={activeCombo?.script.id ?? null}
+        onStartCombo={handleStartCombo}
+        onStopCombo={handleStopCombo}
+        onCapturePhoto={handleCapturePhoto}
         hudHidden={hudHidden}
         onToggleHud={() => setHudHidden((h) => !h)}
       />
+
+      {/* Active Combo Theater Progress Pill */}
+      {activeCombo && (
+        <div
+          className="hud-glass"
+          style={{
+            position: 'fixed',
+            top: isMobile ? 104 : 74,
+            right: isMobile ? 8 : 16,
+            zIndex: 42,
+            borderRadius: 12,
+            padding: '7px 10px',
+            maxWidth: isMobile ? 'calc(100vw - 16px)' : 300,
+            borderColor: `${activeCombo.script.accent}88`,
+            boxShadow: `0 0 24px ${activeCombo.script.accent}44`,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 10
+          }}
+        >
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <div
+              className="font-display"
+              style={{
+                fontSize: 10,
+                fontWeight: 800,
+                color: activeCombo.script.accent,
+                letterSpacing: '0.08em'
+              }}
+            >
+              COMBO · {activeCombo.stepIndex + 1}/{activeCombo.script.steps.length}
+            </div>
+            <div
+              style={{
+                fontSize: 11.5,
+                fontWeight: 700,
+                color: '#ffffff',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                marginTop: 1
+              }}
+            >
+              {activeCombo.stepLabel}
+            </div>
+          </div>
+          <button
+            className="btn-tactile"
+            onClick={handleStopCombo}
+            style={{
+              padding: '4px 8px',
+              fontSize: 10.5,
+              borderColor: 'rgba(239, 68, 68, 0.5)',
+              background: 'rgba(239, 68, 68, 0.2)',
+              color: '#fca5a5',
+              flexShrink: 0
+            }}
+          >
+            <Square size={10} />
+            <span>停止</span>
+          </button>
+        </div>
+      )}
 
       {/* Mobile Swipe-Up Live Drag Preview (unclipped full-screen overlay) */}
       {mobileSwipePreview && (
@@ -671,6 +947,9 @@ export const App: React.FC = () => {
           <ControlPanel
             isMobile={isMobile}
             bookerCollapsed={bookerCollapsed}
+            deviceMode={deviceMode}
+            rideBookerMode={rideBookerMode}
+            kTouchState={kTouchState}
             phase={phase}
             loadedCard={loadedCard}
             selectedCard={selectedCard}
@@ -678,6 +957,11 @@ export const App: React.FC = () => {
             onCloseDriver={handleCloseDriver}
             onEjectCard={handleEjectCard}
             onAutoHenshin={() => handleAutoHenshin()}
+            onRideBookerModeChange={handleRideBookerModeChange}
+            onTriggerRideBookerAction={handleTriggerRideBookerAction}
+            onAutoCompleteKTouch={handleAutoCompleteKTouch}
+            onTriggerKTouchFinal={handleTriggerKTouchFinal}
+            onResetKTouch={handleResetKTouch}
           />
 
           <RideBooker
@@ -687,6 +971,9 @@ export const App: React.FC = () => {
             cards={RIDER_CARDS}
             selectedCard={selectedCard}
             loadedCardId={loadedCard?.id ?? null}
+            favoriteCardIds={favoriteCardIds}
+            recentCardIds={recentCardIds}
+            onToggleFavorite={handleToggleFavorite}
             onSelectCard={handleSelectCard}
             onInsertCard={handleInsertCard}
             onAutoHenshinCard={(c) => handleAutoHenshin(c)}
@@ -706,10 +993,36 @@ export const App: React.FC = () => {
       {/* 3D Card Inspector Modal */}
       <CardInspectorModal
         card={inspectCard}
+        isFavorite={inspectCard ? favoriteCardIds.includes(inspectCard.id) : false}
+        onToggleFavorite={handleToggleFavorite}
         onClose={() => setInspectCard(null)}
         onInsert={handleInsertCard}
         onAutoHenshin={(c) => handleAutoHenshin(c)}
       />
+
+      {/* Tsukasa Twin-Lens Camera Photo Modal */}
+      <CameraPhotoModal
+        rawDataUrl={cameraPhotoRaw}
+        edition={edition}
+        loadedCard={loadedCard}
+        onClose={() => setCameraPhotoRaw(null)}
+      />
+
+      {/* Crisp Camera Shutter White Flash Overlay */}
+      {cameraFlashKey && (
+        <div
+          key={cameraFlashKey}
+          className="camera-shutter-flash"
+          onAnimationEnd={() => setCameraFlashKey(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 80,
+            background: '#ffffff',
+            pointerEvents: 'none'
+          }}
+        />
+      )}
 
       {/* Full-Screen Stage 1 Resource Preloader & Web Audio Unlock Gate */}
       {!appReady && <BootLoader onEnter={handleEnterApp} />}

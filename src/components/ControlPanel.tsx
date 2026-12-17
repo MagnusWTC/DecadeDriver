@@ -1,17 +1,32 @@
 import React, { useEffect, useRef } from 'react';
 import {
   ArrowLeftRight,
+  BookOpen,
+  Crosshair,
   LogOut,
+  RotateCcw,
+  Sword,
   Zap,
   Sparkles,
   Hand
 } from 'lucide-react';
-import { DriverPhase, RiderCard } from '../types/rider';
+import { DeviceMode, DriverPhase, RiderCard } from '../types/rider';
+import { RideBookerMode } from '../three/RideBooker3D';
 import { soundEngine } from '../audio/soundEngine';
+
+export interface KTouchUiState {
+  litCount: number;
+  totalRiders: number;
+  transformed: boolean;
+  autoRunning: boolean;
+}
 
 interface ControlPanelProps {
   isMobile: boolean;
   bookerCollapsed: boolean;
+  deviceMode: DeviceMode;
+  rideBookerMode: RideBookerMode;
+  kTouchState: KTouchUiState;
   phase: DriverPhase;
   loadedCard: RiderCard | null;
   selectedCard: RiderCard;
@@ -19,6 +34,11 @@ interface ControlPanelProps {
   onCloseDriver: () => void;
   onEjectCard: () => void;
   onAutoHenshin: () => void;
+  onRideBookerModeChange: (mode: RideBookerMode) => void;
+  onTriggerRideBookerAction: () => void;
+  onAutoCompleteKTouch: () => void;
+  onTriggerKTouchFinal: () => void;
+  onResetKTouch: () => void;
 }
 
 const PHASE_BADGES: Record<DriverPhase, { label: string; short: string; color: string }> = {
@@ -34,17 +54,38 @@ const PHASE_BADGES: Record<DriverPhase, { label: string; short: string; color: s
 export const ControlPanel: React.FC<ControlPanelProps> = ({
   isMobile,
   bookerCollapsed,
+  deviceMode,
+  rideBookerMode,
+  kTouchState,
   phase,
   loadedCard,
   selectedCard,
   onOpenDriver,
   onCloseDriver,
   onEjectCard,
-  onAutoHenshin
+  onAutoHenshin,
+  onRideBookerModeChange,
+  onTriggerRideBookerAction,
+  onAutoCompleteKTouch,
+  onTriggerKTouchFinal,
+  onResetKTouch
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const isKTouch = deviceMode === 'KTOUCH' || deviceMode === 'KTOUCH_21';
   const isOpen = phase === 'OPEN' || phase === 'CARD_LOADED' || phase === 'INSERTING';
-  const badge = PHASE_BADGES[phase];
+  const badge = isKTouch
+    ? kTouchState.transformed
+      ? {
+          label: deviceMode === 'KTOUCH_21' ? '神主牌 21 · COMPLETE ACTIVE' : '神主牌 · COMPLETE ACTIVE',
+          short: '神主激活 · 点骑士召唤最终!',
+          color: '#4ade80'
+        }
+      : {
+          label: `K-TOUCH 触屏就绪 (${kTouchState.litCount}/${kTouchState.totalRiders})`,
+          short: `点按3D屏幕 (${kTouchState.litCount}/${kTouchState.totalRiders})`,
+          color: deviceMode === 'KTOUCH_21' ? '#facc15' : '#ff1f7a'
+        }
+    : PHASE_BADGES[phase];
 
   // Real-time Web Audio Spectrum Visualizer
   useEffect(() => {
@@ -154,62 +195,94 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
             justifyContent: 'center'
           }}
         >
-          {!isOpen ? (
-            <button
-              className="btn-tactile btn-cyan"
-              onClick={onOpenDriver}
-              style={{ flex: 1, padding: '9px 10px', fontSize: 12 }}
-            >
-              <ArrowLeftRight size={14} />
-              <span>拉开腰带</span>
-            </button>
+          {isKTouch ? (
+            <>
+              <button
+                className="btn-tactile btn-magenta"
+                onClick={onAutoCompleteKTouch}
+                disabled={kTouchState.autoRunning}
+                style={{ flex: 1.25, padding: '9px 10px', fontSize: 12 }}
+              >
+                <Sparkles size={13} />
+                <span>{kTouchState.autoRunning ? '自动连按中...' : '一键连按神主!'}</span>
+              </button>
+              <button
+                className="btn-tactile btn-cyan"
+                onClick={onTriggerKTouchFinal}
+                style={{ flex: 0.95, padding: '9px 10px', fontSize: 12 }}
+              >
+                <Zap size={13} />
+                <span>直接按 F</span>
+              </button>
+              <button
+                className="btn-tactile"
+                onClick={onResetKTouch}
+                aria-label="重置触屏"
+                style={{ padding: '9px 10px', background: 'rgba(15, 16, 26, 0.84)' }}
+              >
+                <RotateCcw size={14} />
+              </button>
+            </>
           ) : (
-            <button
-              className={`btn-tactile btn-magenta ${phase === 'CARD_LOADED' ? 'pulse-magenta' : ''}`}
-              onClick={onCloseDriver}
-              disabled={phase === 'INSERTING'}
-              style={{ flex: 1, padding: '9px 10px', fontSize: 12 }}
-            >
-              <Zap size={14} />
-              <span>{loadedCard ? '合拢变身!' : '合拢腰带'}</span>
-            </button>
-          )}
+            <>
+              {!isOpen ? (
+                <button
+                  className="btn-tactile btn-cyan"
+                  onClick={onOpenDriver}
+                  style={{ flex: 1, padding: '9px 10px', fontSize: 12 }}
+                >
+                  <ArrowLeftRight size={14} />
+                  <span>拉开腰带</span>
+                </button>
+              ) : (
+                <button
+                  className={`btn-tactile btn-magenta ${phase === 'CARD_LOADED' ? 'pulse-magenta' : ''}`}
+                  onClick={onCloseDriver}
+                  disabled={phase === 'INSERTING'}
+                  style={{ flex: 1, padding: '9px 10px', fontSize: 12 }}
+                >
+                  <Zap size={14} />
+                  <span>{loadedCard ? '合拢变身!' : '合拢腰带'}</span>
+                </button>
+              )}
 
-          <button
-            className="btn-tactile"
-            onClick={onAutoHenshin}
-            style={{
-              flex: 1.15,
-              padding: '9px 10px',
-              fontSize: 12,
-              borderColor: 'rgba(255, 31, 122, 0.5)',
-              background: 'rgba(18, 12, 22, 0.84)',
-              color: '#ffd1e5',
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis'
-            }}
-          >
-            <Sparkles size={13} style={{ color: '#ff4da6', flexShrink: 0 }} />
-            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
-              变身:{selectedCard.nameCn}
-            </span>
-          </button>
+              <button
+                className="btn-tactile"
+                onClick={onAutoHenshin}
+                style={{
+                  flex: 1.15,
+                  padding: '9px 10px',
+                  fontSize: 12,
+                  borderColor: 'rgba(255, 31, 122, 0.5)',
+                  background: 'rgba(18, 12, 22, 0.84)',
+                  color: '#ffd1e5',
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis'
+                }}
+              >
+                <Sparkles size={13} style={{ color: '#ff4da6', flexShrink: 0 }} />
+                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  变身:{selectedCard.nameCn}
+                </span>
+              </button>
 
-          {loadedCard && (
-            <button
-              className="btn-tactile"
-              onClick={onEjectCard}
-              aria-label="退卡"
-              style={{
-                padding: '9px 11px',
-                fontSize: 12,
-                background: 'rgba(15, 16, 26, 0.84)',
-                flexShrink: 0
-              }}
-            >
-              <LogOut size={14} />
-            </button>
+              {loadedCard && (
+                <button
+                  className="btn-tactile"
+                  onClick={onEjectCard}
+                  aria-label="退卡"
+                  style={{
+                    padding: '9px 11px',
+                    fontSize: 12,
+                    background: 'rgba(15, 16, 26, 0.84)',
+                    flexShrink: 0
+                  }}
+                >
+                  <LogOut size={14} />
+                </button>
+              )}
+            </>
           )}
         </div>
       </div>
@@ -308,54 +381,184 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
         )}
       </div>
 
-      {/* Primary Mechanical Controls */}
+      {/* Primary Mechanical Controls (Decadriver vs 3D K-Touch Mode) */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        {!isOpen ? (
-          <button
-            className="btn-tactile btn-cyan"
-            onClick={onOpenDriver}
-            style={{ padding: '10px 12px', fontSize: 13 }}
-          >
-            <ArrowLeftRight size={16} />
-            <span>拉开驱动器 (Space)</span>
-          </button>
-        ) : (
-          <button
-            className={`btn-tactile btn-magenta ${phase === 'CARD_LOADED' ? 'pulse-magenta' : ''}`}
-            onClick={onCloseDriver}
-            disabled={phase === 'INSERTING'}
-            style={{ padding: '10px 12px', fontSize: 13 }}
-          >
-            <Zap size={16} />
-            <span>
-              {loadedCard ? '合拢腰带 · 变身! (Space)' : '合拢驱动器 (Space)'}
-            </span>
-          </button>
-        )}
+        {isKTouch ? (
+          <>
+            <button
+              className={`btn-tactile btn-magenta ${!kTouchState.transformed && !kTouchState.autoRunning ? 'pulse-magenta' : ''}`}
+              onClick={onAutoCompleteKTouch}
+              disabled={kTouchState.autoRunning}
+              style={{ padding: '10px 12px', fontSize: 13 }}
+            >
+              <Sparkles size={15} />
+              <span>
+                {kTouchState.autoRunning
+                  ? '剧版连按演播中...'
+                  : deviceMode === 'KTOUCH_21'
+                    ? '一键连按 · 神主21变身!'
+                    : '一键连按 · 神主牌变身!'}
+              </span>
+            </button>
 
-        <button
-          className="btn-tactile"
-          onClick={onAutoHenshin}
+            <button
+              className="btn-tactile btn-cyan"
+              onClick={onTriggerKTouchFinal}
+              style={{ padding: '8px 12px', fontSize: 12 }}
+            >
+              <Zap size={14} />
+              <span>直接按下 [F] 最终变身</span>
+            </button>
+
+            <button
+              className="btn-tactile"
+              onClick={onResetKTouch}
+              style={{ padding: '7px 12px', fontSize: 12 }}
+            >
+              <RotateCcw size={14} />
+              <span>重置 K-Touch 触屏 (C)</span>
+            </button>
+          </>
+        ) : (
+          <>
+            {!isOpen ? (
+              <button
+                className="btn-tactile btn-cyan"
+                onClick={onOpenDriver}
+                style={{ padding: '10px 12px', fontSize: 13 }}
+              >
+                <ArrowLeftRight size={16} />
+                <span>拉开驱动器 (Space)</span>
+              </button>
+            ) : (
+              <button
+                className={`btn-tactile btn-magenta ${phase === 'CARD_LOADED' ? 'pulse-magenta' : ''}`}
+                onClick={onCloseDriver}
+                disabled={phase === 'INSERTING'}
+                style={{ padding: '10px 12px', fontSize: 13 }}
+              >
+                <Zap size={16} />
+                <span>
+                  {loadedCard ? '合拢腰带 · 变身! (Space)' : '合拢驱动器 (Space)'}
+                </span>
+              </button>
+            )}
+
+            <button
+              className="btn-tactile"
+              onClick={onAutoHenshin}
+              style={{
+                padding: '9px 12px',
+                fontSize: 12,
+                borderColor: 'rgba(255, 31, 122, 0.45)',
+                background: 'rgba(230, 0, 100, 0.14)',
+                color: '#ffd1e5'
+              }}
+            >
+              <Sparkles size={14} style={{ color: '#ff4da6' }} />
+              <span>一键变身: {selectedCard.nameCn}</span>
+            </button>
+
+            {loadedCard && (
+              <button
+                className="btn-tactile"
+                onClick={onEjectCard}
+                style={{ padding: '7px 12px', fontSize: 12 }}
+              >
+                <LogOut size={14} />
+                <span>退出当前卡片 (E)</span>
+              </button>
+            )}
+          </>
+        )}
+      </div>
+
+      {/* 1:1 3D Ride Booker Weapon Morph Bar (Book / Sword / Gun) */}
+      <div>
+        <div
           style={{
-            padding: '9px 12px',
-            fontSize: 12,
-            borderColor: 'rgba(255, 31, 122, 0.45)',
-            background: 'rgba(230, 0, 100, 0.14)',
-            color: '#ffd1e5'
+            display: 'flex',
+            justifyContent: 'space-between',
+            fontSize: 10,
+            color: '#94a3b8',
+            marginBottom: 4
+          }}
+          className="font-display"
+        >
+          <span>RIDE BOOKER 3D</span>
+          <span style={{ color: rideBookerMode === 'HOLSTERED' ? '#64748b' : '#ff6ba9' }}>
+            {rideBookerMode === 'HOLSTERED'
+              ? '左腰挂扣'
+              : rideBookerMode === 'BOOK_OPEN'
+                ? '书盒展开'
+                : rideBookerMode === 'SWORD'
+                  ? '剑形态'
+                  : '枪形态'}
+          </span>
+        </div>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(4, 1fr)',
+            gap: 4
           }}
         >
-          <Sparkles size={14} style={{ color: '#ff4da6' }} />
-          <span>一键变身: {selectedCard.nameCn}</span>
-        </button>
-
-        {loadedCard && (
+          {(
+            [
+              { id: 'HOLSTERED', label: '腰挂', icon: null },
+              { id: 'BOOK_OPEN', label: '书', icon: <BookOpen size={11} /> },
+              { id: 'SWORD', label: '剑', icon: <Sword size={11} /> },
+              { id: 'GUN', label: '枪', icon: <Crosshair size={11} /> }
+            ] as const
+          ).map((item) => {
+            const active = rideBookerMode === item.id;
+            return (
+              <button
+                key={item.id}
+                className="btn-tactile"
+                onClick={() => onRideBookerModeChange(item.id)}
+                style={{
+                  padding: '5px 4px',
+                  fontSize: 11,
+                  gap: 3,
+                  borderColor: active ? 'rgba(255, 31, 122, 0.7)' : 'rgba(255,255,255,0.1)',
+                  background: active ? 'rgba(230, 0, 100, 0.28)' : 'rgba(255,255,255,0.04)',
+                  color: active ? '#ffffff' : '#cbd5e1'
+                }}
+              >
+                {item.icon}
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+        {rideBookerMode !== 'HOLSTERED' && (
           <button
-            className="btn-tactile"
-            onClick={onEjectCard}
-            style={{ padding: '7px 12px', fontSize: 12 }}
+            className="btn-tactile btn-magenta"
+            onClick={onTriggerRideBookerAction}
+            style={{
+              width: '100%',
+              marginTop: 6,
+              padding: '7px 10px',
+              fontSize: 11.5
+            }}
           >
-            <LogOut size={14} />
-            <span>退出当前卡片 (E)</span>
+            {rideBookerMode === 'SWORD' ? (
+              <>
+                <Sword size={13} />
+                <span>挥剑斩击 · SLASH! (F / 点击武器)</span>
+              </>
+            ) : rideBookerMode === 'GUN' ? (
+              <>
+                <Crosshair size={13} />
+                <span>扣扳机射击 · BLAST! (F / 点击武器)</span>
+              </>
+            ) : (
+              <>
+                <BookOpen size={13} />
+                <span>随机抽卡插入腰带 (F / 点击卡叠)</span>
+              </>
+            )}
           </button>
         )}
       </div>
@@ -404,7 +607,15 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
       >
         <Hand size={14} style={{ color: '#ff4da6', flexShrink: 0, marginTop: 2 }} />
         <span>
-          可直接用鼠标<strong style={{ color: '#f1f5f9' }}>拖拽3D腰带左右拉手</strong>拉开/合拢，或将下方卡片<strong style={{ color: '#f1f5f9' }}>直接拖到腰带上</strong>插卡！点击底部按键可触发 CSM 台词/BGM。
+          {isKTouch ? (
+            <>
+              直接点击 <strong style={{ color: '#f1f5f9' }}>3D K-Touch 屏幕上的骑士纹章</strong> 依次点亮并按下 [F] 变身！变身后点击任意主骑即可<strong style={{ color: '#fde047' }}>召唤最终形态</strong>，拖动旋转视角还可看到侧挂在右腰的 1:1 帝骑驱动器！
+            </>
+          ) : (
+            <>
+              可直接用鼠标<strong style={{ color: '#f1f5f9' }}>拖拽3D腰带左右拉手</strong>拉开/合拢，或将下方卡片<strong style={{ color: '#f1f5f9' }}>直接拖到腰带上</strong>插卡！点击底部按键可触发 CSM 台词/BGM。
+            </>
+          )}
         </span>
       </div>
     </aside>

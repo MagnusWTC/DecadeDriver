@@ -7,15 +7,40 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 
 import { DecadriverModel } from './DecadriverModel';
+import { KTouchModel } from './KTouchModel';
+import { RideBooker3D, RideBookerMode } from './RideBooker3D';
 import { HologramFX } from './HologramFX';
-import { CameraPreset, DriverEdition, DriverPhase, RiderCard } from '../types/rider';
+import { AuroraCurtainFX } from './shaders/AuroraCurtainShader';
+import { CmyBarcodeGhostFX } from './shaders/CmyBarcodeGhostFX';
+import { CinematicDirector } from './CinematicDirector';
+import {
+  CameraPreset,
+  DeviceMode,
+  DimensionStageId,
+  DriverEdition,
+  DriverPhase,
+  RiderCard
+} from '../types/rider';
+import { RIDER_CARDS } from '../data/cards';
+import { KTouchKeySpec } from '../data/ktouch';
 import { getCardBackTexture, getCardFrontTexture } from '../textures/cardTexture';
 import { soundEngine } from '../audio/soundEngine';
+import { haptics } from '../utils/haptics';
 
 export interface SceneCallbacks {
   onPhaseChange: (phase: DriverPhase) => void;
   onCardChange: (card: RiderCard | null) => void;
   onEditionChange: (edition: DriverEdition) => void;
+  onDeviceModeChange?: (mode: DeviceMode) => void;
+  onRideBookerModeChange?: (mode: RideBookerMode) => void;
+  onKTouchStateChange?: (state: {
+    litCount: number;
+    totalRiders: number;
+    transformed: boolean;
+    autoRunning: boolean;
+  }) => void;
+  onStageChange?: (stage: DimensionStageId) => void;
+  onEasterEggQuote?: (quoteIndex: number) => void;
   onCsmBgmClick: () => void;
   onCsmVoiceClick: () => void;
   onAnnouncement: (title: string, subtitle: string, color: string) => void;
@@ -40,8 +65,31 @@ export class DecadeScene {
   private composer!: EffectComposer;
 
   private driver!: DecadriverModel;
+  private kTouch!: KTouchModel;
+  private rideBooker3D!: RideBooker3D;
   private fx!: HologramFX;
+  private cmyGhost!: CmyBarcodeGhostFX;
+  private auroraCurtain!: AuroraCurtainFX;
+  private cinematic = new CinematicDirector();
+  private hemiLight!: THREE.HemisphereLight;
+  private keyLight!: THREE.DirectionalLight;
+  private fillLight!: THREE.DirectionalLight;
+  private backRimLight!: THREE.DirectionalLight;
   private accentRimLight!: THREE.PointLight;
+  private floorMat!: THREE.MeshStandardMaterial;
+  private bloomPass!: UnrealBloomPass;
+  private smoothedAudio = { bass: 0, mid: 0, high: 0, total: 0 };
+  private baseAccentIntensity = 0.85;
+  private currentStage: DimensionStageId = 'STUDIO';
+  private deviceMode: DeviceMode = 'CLASSIC';
+  private pendingDeviceMode: DeviceMode | null = null;
+  private rigDimensionFade = 1;
+  private kTouchAutoTimer: number | null = null;
+  private kTouchAutoToken = 0;
+  private kTouchAutoRunning = false;
+  private driverZOffset = 0;
+  private cloakTimer: number | null = null;
+  private farImpactTimer: number | null = null;
 
   // 3D Physical Card Mesh currently loaded/inserting
   private activeCardMesh: THREE.Mesh | null = null;
@@ -135,10 +183,12 @@ export class DecadeScene {
     this.controls.target.copy(initialCam.target);
     this.controls.addEventListener('start', () => {
       this.camLerpActive = false;
+      this.cinematic.cancel();
     });
 
     // Three-point collector studio lights
     const hemi = new THREE.HemisphereLight('#d8e2ff', '#1a0a18', 0.55);
+    this.hemiLight = hemi;
     this.scene.add(hemi);
 
     const keyLight = new THREE.DirectionalLight('#ffffff', 2.2);
@@ -146,14 +196,17 @@ export class DecadeScene {
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
     keyLight.shadow.bias = -0.0005;
+    this.keyLight = keyLight;
     this.scene.add(keyLight);
 
     const fillLight = new THREE.DirectionalLight('#93c5fd', 0.85);
     fillLight.position.set(-4.5, 2.0, 3.0);
+    this.fillLight = fillLight;
     this.scene.add(fillLight);
 
     const backRim = new THREE.DirectionalLight('#ff1f7a', 1.45);
     backRim.position.set(0, 3.2, -5.0);
+    this.backRimLight = backRim;
     this.scene.add(backRim);
 
     this.accentRimLight = new THREE.PointLight('#cbd5e1', 0.85, 10, 1.6);
@@ -166,18 +219,41 @@ export class DecadeScene {
       metalness: 0.6,
       roughness: 0.35
     });
+    this.floorMat = floorMat;
     const floor = new THREE.Mesh(new THREE.CircleGeometry(14, 64), floorMat);
     floor.rotation.x = -Math.PI / 2;
     floor.position.set(0, -1.68, 0);
     floor.receiveShadow = true;
     this.scene.add(floor);
 
-    // Build 1:1 Decadriver & Hologram FX
+    // Build 1:1 Decadriver, 1:1 K-Touch, 1:1 Articulated RideBooker3D, CMY Ghost FX, Hologram FX & GLSL Aurora Curtain
     this.driver = new DecadriverModel();
     this.scene.add(this.driver.root);
 
+    this.kTouch = new KTouchModel();
+    this.kTouch.setMounted(false);
+    this.scene.add(this.kTouch.root);
+
+    this.rideBooker3D = new RideBooker3D();
+    this.scene.add(this.rideBooker3D.root);
+
     this.fx = new HologramFX();
     this.scene.add(this.fx.root);
+
+    this.cmyGhost = new CmyBarcodeGhostFX();
+    this.scene.add(this.cmyGhost.root);
+
+    this.auroraCurtain = new AuroraCurtainFX();
+    this.scene.add(this.auroraCurtain.root);
+
+    // Pre-compile all custom GLSL shaders & models at full opacity so first activation has 0ms stall!
+    this.auroraCurtain.root.visible = true;
+    this.cmyGhost.root.visible = true;
+    this.kTouch.root.visible = true;
+    this.renderer.compile(this.scene, this.camera);
+    this.auroraCurtain.root.visible = false;
+    this.cmyGhost.root.visible = false;
+    this.kTouch.setMounted(false);
   }
 
   private initPostProcessing() {
@@ -188,6 +264,7 @@ export class DecadeScene {
     this.composer.addPass(new RenderPass(this.scene, this.camera));
 
     const bloom = new UnrealBloomPass(new THREE.Vector2(w, h), 0.24, 0.28, 0.88);
+    this.bloomPass = bloom;
     this.composer.addPass(bloom);
     this.composer.addPass(new OutputPass());
   }
@@ -206,8 +283,15 @@ export class DecadeScene {
     this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
   }
 
+  private isKTouchMode(): boolean {
+    return this.deviceMode === 'KTOUCH' || this.deviceMode === 'KTOUCH_21';
+  }
+
   private getHitTargets(): THREE.Object3D[] {
-    const list = [...this.driver.interactiveMeshes];
+    if (this.isKTouchMode()) {
+      return [...this.kTouch.interactiveMeshes, ...this.rideBooker3D.interactiveMeshes];
+    }
+    const list = [...this.driver.interactiveMeshes, ...this.rideBooker3D.interactiveMeshes];
     if (this.activeCardMesh) {
       list.push(this.activeCardMesh);
     }
@@ -240,6 +324,12 @@ export class DecadeScene {
 
     if (hits.length > 0) {
       const type = hits[0].object.userData.interactType;
+      if (type === 'KTOUCH_SCREEN') {
+        const key = hits[0].uv ? this.kTouch.hitTestUV(hits[0].uv) : null;
+        this.kTouch.setHoveredKey(key?.id ?? null);
+        this.renderer.domElement.style.cursor = key ? 'pointer' : 'default';
+        return;
+      }
       if (type === 'HANDLE') {
         const side = hits[0].object.userData.side as 'LEFT' | 'RIGHT';
         this.driver.setHoverSide(side);
@@ -251,13 +341,14 @@ export class DecadeScene {
         this.renderer.domElement.style.cursor = 'pointer';
         return;
       }
-      if (type === 'SLOT' || type === 'CSM_BGM' || type === 'CSM_VOICE' || type === 'LENS') {
+      if (type === 'SLOT' || type === 'CSM_BGM' || type === 'CSM_VOICE' || type === 'LENS' || type === 'RIDE_BOOKER') {
         this.driver.setHoverSide(type === 'SLOT' ? 'SLOT' : null);
         this.renderer.domElement.style.cursor = 'pointer';
         return;
       }
     }
 
+    this.kTouch.setHoveredKey(null);
     this.driver.setHoverSide(null);
     this.renderer.domElement.style.cursor = 'default';
   };
@@ -273,6 +364,25 @@ export class DecadeScene {
 
     const hit = hits[0].object;
     const type = hit.userData.interactType;
+
+    if (type === 'KTOUCH_SCREEN' && hits[0].uv) {
+      const key = this.kTouch.hitTestUV(hits[0].uv);
+      if (key) {
+        this.stopKTouchAuto();
+        this.pressKTouchKey(key);
+      }
+      return;
+    }
+
+    if (type === 'RIDE_BOOKER') {
+      const curMode = this.rideBooker3D.getMode();
+      if (curMode === 'HOLSTERED') {
+        this.setRideBookerMode('BOOK_OPEN');
+      } else {
+        this.triggerRideBookerAction();
+      }
+      return;
+    }
 
     if (type === 'HANDLE') {
       const side = hit.userData.side as 'LEFT' | 'RIGHT';
@@ -377,17 +487,435 @@ export class DecadeScene {
   // ==================== PUBLIC DRIVER ACTIONS ====================
 
   public setEdition(edition: DriverEdition) {
-    this.driver.setEdition(edition);
-    if (!this.activeCard) {
-      this.accentRimLight.color.set(edition === 'NEO' ? '#ff1f7a' : '#cbd5e1');
-      this.accentRimLight.intensity = edition === 'NEO' ? 1.45 : 0.85;
+    this.setDeviceMode(edition);
+  }
+
+  private applyRigDimensionFade(alpha: number) {
+    this.rigDimensionFade = THREE.MathUtils.clamp(alpha, 0, 1);
+    this.driver.setDimensionFade(this.rigDimensionFade);
+    this.kTouch.setDimensionFade(this.rigDimensionFade);
+    this.rideBooker3D.setDimensionFade(this.rigDimensionFade);
+  }
+
+  public setRideBookerMode(mode: RideBookerMode) {
+    haptics.handleOpen();
+    soundEngine.playRideBookerMorph();
+    this.rideBooker3D.setMode(mode);
+    this.callbacks.onRideBookerModeChange?.(mode);
+  }
+
+  /**
+   * Scheme A Interactive Weapon Play:
+   * - BOOK_OPEN: Draws a random authentic Rider Card from the open Ride Booker & inserts it into the Decadriver!
+   * - SWORD: Executes an alternating 3D diagonal cross-slash swing with glowing plasma arcs & slash SFX!
+   * - GUN: Pulls the trigger for an instant recoil blast with plasma bolts, muzzle flash & blast SFX!
+   */
+  public triggerRideBookerAction() {
+    const mode = this.rideBooker3D.getMode();
+    if (mode === 'HOLSTERED') {
+      this.setRideBookerMode('BOOK_OPEN');
+      return;
     }
+
+    if (mode === 'SWORD') {
+      haptics.henshinSlam();
+      soundEngine.playRideBookerSlash();
+      this.rideBooker3D.triggerManualSlash();
+      this.fx.triggerManualSlashFX('#ff1f7a');
+      this.shakeIntensity = 0.12;
+      this.callbacks.onAnnouncement('ATTACK RIDE!', 'DECADE SLASH!  (卡盒剑斩击)', '#ff1f7a');
+      return;
+    }
+
+    if (mode === 'GUN') {
+      haptics.cardLock();
+      soundEngine.playRideBookerBlast();
+      this.rideBooker3D.triggerManualShot();
+      this.fx.triggerManualGunShotFX('#ff1f7a');
+      this.shakeIntensity = 0.095;
+      this.callbacks.onAnnouncement('ATTACK RIDE!', 'DECADE BLAST!  (卡盒枪射击)', '#38bdf8');
+      return;
+    }
+
+    if (mode === 'BOOK_OPEN') {
+      const pool = RIDER_CARDS.filter(
+        (c) => c.hasOriginalVoice && c.category === 'KAMEN_RIDE' && c.id !== this.activeCard?.id
+      );
+      const chosen =
+        pool.length > 0 ? pool[Math.floor(Math.random() * pool.length)] : RIDER_CARDS[0];
+
+      haptics.cardLock();
+      soundEngine.playCardDraw();
+      this.rideBooker3D.triggerCardDrawAnim();
+      this.callbacks.onAnnouncement(
+        'RIDE BOOKER DRAW!',
+        `随机抽取: ${chosen.nameCn} (${chosen.nameEn})`,
+        chosen.glowColor
+      );
+
+      window.setTimeout(() => {
+        if (this.disposed) return;
+        this.callbacks.onRideBookerModeChange?.('HOLSTERED');
+        this.insertCard(chosen, false);
+      }, 420);
+    }
+  }
+
+  /**
+   * Switches seamlessly between CLASSIC (2009 White), NEO (2019 Magenta), KTOUCH (Complete Form),
+   * and KTOUCH_21 (Complete 21) using ONE unified 4-stage silver-grey Aurora Curtain transition!
+   */
+  public setDeviceMode(mode: DeviceMode, options?: { autoActivateComplete?: boolean }) {
+    const currentEffective = this.pendingDeviceMode ?? this.deviceMode;
+    if (currentEffective === mode && !options?.autoActivateComplete) return;
+
+    this.stopKTouchAuto();
+    const startFade = this.rigDimensionFade;
+    const startZ = this.driverZOffset;
+
+    this.pendingDeviceMode = mode;
+    this.callbacks.onDeviceModeChange?.(mode);
+    if (mode === 'CLASSIC' || mode === 'NEO') {
+      this.callbacks.onEditionChange(mode);
+    } else {
+      this.callbacks.onEditionChange(mode === 'KTOUCH_21' ? 'NEO' : 'CLASSIC');
+    }
+
+    // Prefetch K-Touch audio immediately if transitioning into K-Touch mode
+    if (mode === 'KTOUCH' || mode === 'KTOUCH_21') {
+      const files: string[] = ['effect_touch.mp3', 'effect_cancel.mp3'];
+      const keys = this.kTouch.getVariant() === mode ? this.kTouch.getKeys() : [];
+      keys.forEach((k) => {
+        files.push(...k.tapClips);
+        if (k.finalFormClips) files.push(...k.finalFormClips);
+      });
+      soundEngine.prefetchKTouchAudio(files);
+    }
+
+    haptics.tap();
     soundEngine.playEditionSwitch();
-    this.fx.spawnShockwave(edition === 'NEO' ? '#ff006e' : '#e2e8f0', 1);
-    this.callbacks.onEditionChange(edition);
+
+    this.auroraCurtain.trigger({
+      duration: 2.85,
+      onProgress: (p) => {
+        if (p < 0.34) {
+          // Phase 1 (0.08 -> 0.34): Old belt smoothly vanishes into the descending silver-grey curtain!
+          const vanishT = THREE.MathUtils.smoothstep(p, 0.08, 0.34);
+          this.applyRigDimensionFade(startFade * (1 - vanishT));
+          this.driverZOffset = THREE.MathUtils.lerp(startZ, -0.38, vanishT);
+        } else if (p < 0.72) {
+          // Phase 2 (0.34 -> 0.72): Entire rig stays 100% HIDDEN inside the curtain while mode swaps silently!
+          this.applyRigDimensionFade(0);
+          this.driverZOffset = -0.38;
+        } else if (p < 0.86) {
+          // Phase 3 (0.72 -> 0.86): Curtain dissolves final wisps; new rig begins soft misty reveal (0 -> 0.38)
+          const hintT = THREE.MathUtils.smoothstep(p, 0.72, 0.86);
+          this.applyRigDimensionFade(hintT * 0.38);
+          this.driverZOffset = THREE.MathUtils.lerp(-0.38, -0.18, hintT);
+        } else {
+          // Phase 4 (0.86 -> 1.00): Curtain is 100% GONE! New rig completes smooth solid reveal (0.38 -> 1.00)!
+          const finalT = THREE.MathUtils.smoothstep(p, 0.86, 1.0);
+          this.applyRigDimensionFade(THREE.MathUtils.lerp(0.38, 1.0, finalT));
+          this.driverZOffset = THREE.MathUtils.lerp(-0.18, 0, finalT);
+        }
+      },
+      onMidpoint: () => {
+        const target = this.pendingDeviceMode ?? mode;
+        this.deviceMode = target;
+        this.fx.clearHoloCards();
+
+        if (target === 'KTOUCH' || target === 'KTOUCH_21') {
+          const matchingEd: DriverEdition = target === 'KTOUCH_21' ? 'NEO' : 'CLASSIC';
+          this.driver.setEdition(matchingEd);
+          this.driver.setBuckleHolstered(true);
+          this.kTouch.setVariant(target);
+          if (options?.autoActivateComplete) {
+            this.kTouch.setCompleteActive();
+          }
+          // Mounted stays completely hidden (visible=false) because rigDimensionFade === 0!
+          this.kTouch.setMounted(true);
+
+          const files: string[] = [];
+          this.kTouch.getKeys().forEach((k) => {
+            files.push(...k.tapClips);
+            if (k.finalFormClips) files.push(...k.finalFormClips);
+          });
+          soundEngine.prefetchKTouchAudio(files);
+
+          this.baseAccentIntensity = target === 'KTOUCH_21' ? 1.55 : 1.15;
+          this.accentRimLight.color.set(target === 'KTOUCH_21' ? '#facc15' : '#ff1f7a');
+          this.backRimLight.color.set('#ff1f7a');
+          this.setCameraPreset('FRONT');
+          this.emitKTouchState();
+        } else {
+          this.driver.setBuckleHolstered(false);
+          this.driver.setEdition(target);
+          this.kTouch.setMounted(false);
+          this.kTouch.resetSelection();
+          this.baseAccentIntensity = target === 'NEO' ? 1.45 : 0.85;
+          if (!this.activeCard) {
+            this.accentRimLight.color.set(target === 'NEO' ? '#ff1f7a' : '#cbd5e1');
+            this.accentRimLight.intensity = this.baseAccentIntensity;
+          }
+        }
+        // Re-assert unified 0 opacity immediately after swap
+        this.applyRigDimensionFade(0);
+      },
+      onComplete: () => {
+        this.pendingDeviceMode = null;
+        this.applyRigDimensionFade(1);
+        if (this.isKTouchMode() && options?.autoActivateComplete) {
+          this.spawnCompleteCardFan();
+        }
+        this.driverZOffset = 0;
+      }
+    });
+  }
+
+  private spawnCompleteCardFan() {
+    const riderKeys = this.kTouch
+      .getKeys()
+      .filter((k) => k.kind === 'RIDER' && k.finalFormCardId)
+      .sort((a, b) => (a.sequenceOrder ?? 99) - (b.sequenceOrder ?? 99));
+    const fanCards: RiderCard[] = [];
+    const seenIds = new Set<string>();
+    for (const rk of riderKeys) {
+      if (!rk.finalFormCardId || seenIds.has(rk.finalFormCardId)) continue;
+      seenIds.add(rk.finalFormCardId);
+      const found = RIDER_CARDS.find((c) => c.id === rk.finalFormCardId);
+      if (found) fanCards.push(found);
+    }
+    const accent = this.kTouch.getVariant() === 'KTOUCH_21' ? '#facc15' : '#ff1f7a';
+    this.fx.triggerCompleteFanFX(fanCards, accent);
+  }
+
+  private emitKTouchState() {
+    const riderKeys = this.kTouch.getKeys().filter((k) => k.kind === 'RIDER');
+    this.callbacks.onKTouchStateChange?.({
+      litCount: Math.min(riderKeys.length, this.kTouch.getLitCount()),
+      totalRiders: riderKeys.length,
+      transformed: this.kTouch.isTransformed(),
+      autoRunning: this.kTouchAutoRunning
+    });
+  }
+
+  private pressKTouchKey(key: KTouchKeySpec) {
+    const wasTransformed = this.kTouch.isTransformed();
+    this.kTouch.markKeyPressed(key);
+
+    if (key.kind === 'CANCEL') {
+      haptics.tap();
+      soundEngine.playKTouchClips(key.tapClips);
+      this.fx.clearHoloCards();
+      this.emitKTouchState();
+      return;
+    }
+
+    if (key.kind === 'FINAL') {
+      haptics.henshinSlam();
+      soundEngine.playKTouchClips(key.tapClips);
+      this.shakeIntensity = 0.16;
+
+      this.spawnCompleteCardFan();
+      const accent = this.kTouch.getVariant() === 'KTOUCH_21' ? '#facc15' : '#ff1f7a';
+
+      if (this.cinematic.isEnabled()) {
+        this.camLerpActive = false;
+        this.cinematic.play('HENSHIN', this.camera.position, this.controls.target);
+      }
+
+      this.callbacks.onAnnouncement(
+        'FINAL KAMEN RIDE!',
+        this.kTouch.getVariant() === 'KTOUCH_21'
+          ? 'DECADE COMPLETE 21!  (帝骑·神主牌21)'
+          : 'DECADE COMPLETE!  (帝骑·神主牌)',
+        accent
+      );
+      this.emitKTouchState();
+      return;
+    }
+
+    if (wasTransformed) {
+      // Already in Complete Form -> Summon this Rider's Final Form!
+      haptics.cardLock();
+      soundEngine.playKTouchClips(key.finalFormClips ?? key.tapClips);
+      this.shakeIntensity = 0.08;
+      const finalCard = key.finalFormCardId
+        ? RIDER_CARDS.find((c) => c.id === key.finalFormCardId)
+        : undefined;
+      if (finalCard) {
+        this.fx.triggerFinalFormSummonFX(finalCard);
+      } else {
+        this.fx.spawnShockwave(key.color, 2);
+      }
+      this.callbacks.onAnnouncement(
+        'FINAL KAMEN RIDE!',
+        `${key.finalFormNameEn ?? key.labelEn}!  (${key.finalFormNameCn ?? key.labelCn})`,
+        key.color
+      );
+      this.emitKTouchState();
+      return;
+    }
+
+    // Standard pre-transformation Rider crest touch
+    haptics.tap();
+    soundEngine.playKTouchClips(key.tapClips);
+    this.fx.spawnShockwave(key.color, 1);
+    this.accentRimLight.color.set(key.color);
+    this.emitKTouchState();
+  }
+
+  /**
+   * Choreographs the iconic TV-show sequential K-Touch tapping routine automatically!
+   */
+  public autoCompleteKTouch() {
+    if (!this.isKTouchMode()) return;
+    this.stopKTouchAuto();
+    this.kTouch.resetSelection();
+    this.kTouchAutoRunning = true;
+    const myToken = ++this.kTouchAutoToken;
+    this.emitKTouchState();
+
+    const keys = this.kTouch.getKeys();
+    const riderKeys = keys
+      .filter((k) => k.kind === 'RIDER')
+      .sort((a, b) => (a.sequenceOrder ?? 99) - (b.sequenceOrder ?? 99));
+    const finalKey = keys.find((k) => k.kind === 'FINAL');
+    const stepDelay = this.kTouch.getVariant() === 'KTOUCH_21' ? 380 : 420;
+
+    const run = (idx: number) => {
+      if (myToken !== this.kTouchAutoToken || !this.isKTouchMode()) return;
+      if (idx < riderKeys.length) {
+        this.pressKTouchKey(riderKeys[idx]);
+        this.kTouchAutoTimer = window.setTimeout(() => run(idx + 1), stepDelay);
+      } else if (finalKey) {
+        this.kTouchAutoRunning = false;
+        this.pressKTouchKey(finalKey);
+      } else {
+        this.kTouchAutoRunning = false;
+        this.emitKTouchState();
+      }
+    };
+
+    run(0);
+  }
+
+  public triggerKTouchFinalNow() {
+    if (!this.isKTouchMode()) return;
+    this.stopKTouchAuto();
+    const finalKey = this.kTouch.getKeys().find((k) => k.kind === 'FINAL');
+    if (finalKey) this.pressKTouchKey(finalKey);
+  }
+
+  public resetKTouch() {
+    if (!this.isKTouchMode()) return;
+    this.stopKTouchAuto();
+    const cancelKey = this.kTouch.getKeys().find((k) => k.kind === 'CANCEL');
+    if (cancelKey) this.pressKTouchKey(cancelKey);
+  }
+
+  public stopKTouchAuto() {
+    this.kTouchAutoToken++;
+    if (this.kTouchAutoTimer) {
+      window.clearTimeout(this.kTouchAutoTimer);
+      this.kTouchAutoTimer = null;
+    }
+    if (this.kTouchAutoRunning) {
+      this.kTouchAutoRunning = false;
+      this.emitKTouchState();
+    }
+  }
+
+  private applyStageAtmosphere(stage: DimensionStageId) {
+    this.currentStage = stage;
+    this.fx.setStage(stage);
+
+    if (stage === 'DIMENSION_RIFT') {
+      this.scene.background = new THREE.Color('#0c0416');
+      this.scene.fog = new THREE.FogExp2('#150526', 0.036);
+      this.hemiLight.color.set('#f0abfc');
+      this.hemiLight.groundColor.set('#1e082b');
+      this.hemiLight.intensity = 0.68;
+      this.keyLight.color.set('#fdf4ff');
+      this.keyLight.intensity = 2.1;
+      this.fillLight.color.set('#22d3ee');
+      this.fillLight.intensity = 1.15;
+      this.floorMat.color.set('#140721');
+      this.floorMat.roughness = 0.24;
+      this.floorMat.metalness = 0.78;
+    } else if (stage === 'HIKARI_STUDIO') {
+      this.scene.background = new THREE.Color('#16100d');
+      this.scene.fog = new THREE.FogExp2('#16100d', 0.038);
+      this.hemiLight.color.set('#ffe4c4');
+      this.hemiLight.groundColor.set('#261710');
+      this.hemiLight.intensity = 0.65;
+      this.keyLight.color.set('#ffd9a8');
+      this.keyLight.intensity = 2.45;
+      this.fillLight.color.set('#f59e0b');
+      this.fillLight.intensity = 0.72;
+      this.floorMat.color.set('#1c1411');
+      this.floorMat.roughness = 0.44;
+      this.floorMat.metalness = 0.42;
+    } else {
+      this.scene.background = new THREE.Color('#07070d');
+      this.scene.fog = new THREE.FogExp2('#07070d', 0.042);
+      this.hemiLight.color.set('#d8e2ff');
+      this.hemiLight.groundColor.set('#1a0a18');
+      this.hemiLight.intensity = 0.55;
+      this.keyLight.color.set('#ffffff');
+      this.keyLight.intensity = 2.2;
+      this.fillLight.color.set('#93c5fd');
+      this.fillLight.intensity = 0.85;
+      this.floorMat.color.set('#090912');
+      this.floorMat.roughness = 0.35;
+      this.floorMat.metalness = 0.6;
+    }
+  }
+
+  /**
+   * Switches between Parallel World 3D stages behind the iconic TV Aurora Curtain!
+   */
+  public setStage(stage: DimensionStageId) {
+    if (this.currentStage === stage) return;
+    haptics.tap();
+    soundEngine.playEditionSwitch();
+
+    this.auroraCurtain.trigger({
+      duration: 2.75,
+      onMidpoint: () => {
+        this.applyStageAtmosphere(stage);
+        this.callbacks.onStageChange?.(stage);
+      }
+    });
+  }
+
+  /**
+   * Manually summons Kamen Rider Decade's iconic TV Dimensional Wall ("Aurora Curtain")!
+   */
+  public summonAuroraCurtain() {
+    haptics.handleOpen();
+    soundEngine.playEditionSwitch();
+    this.auroraCurtain.trigger({
+      duration: 2.8
+    });
+  }
+
+  public setCinematicEnabled(enabled: boolean) {
+    this.cinematic.setEnabled(enabled);
+  }
+
+  /**
+   * Synchronously renders the current post-processed 3D frame and returns the WebGL canvas
+   * for Tsukasa's Twin-Lens Camera photo capture.
+   */
+  public captureFrameCanvas(): HTMLCanvasElement | null {
+    if (this.disposed) return null;
+    this.composer.render();
+    return this.renderer.domElement;
   }
 
   public setCameraPreset(preset: CameraPreset) {
+    this.cinematic.cancel();
     this.currentPreset = preset;
     const w = this.container.clientWidth || window.innerWidth;
     const h = this.container.clientHeight || window.innerHeight;
@@ -431,12 +959,14 @@ export class DecadeScene {
   }
 
   public openDriver(fromDrag = false) {
+    if (this.isKTouchMode()) return;
     if (this.cardAnimMode !== 'NONE') return;
     const alreadyOpen = this.targetOpen > 0.9 && this.phase !== 'CLOSED' && this.phase !== 'TRANSFORMED';
     if (alreadyOpen && !fromDrag) return;
 
     this.targetOpen = 1;
     this.prefixPlayedForCardId = null;
+    haptics.handleOpen();
     soundEngine.playHandleOpen();
 
     // TV-accurate: NO ding-ding standby loop when opening the belt!
@@ -455,6 +985,7 @@ export class DecadeScene {
     if (alreadyClosed && !fromDrag) return;
 
     this.targetOpen = 0;
+    haptics.henshinSlam();
     soundEngine.playHandleClose();
     this.shakeIntensity = 0.085;
 
@@ -479,16 +1010,122 @@ export class DecadeScene {
 
   private triggerHenshinBlast(card: RiderCard, skipPrefix = false) {
     const isFinalAttack = card.category === 'FINAL_ATTACK_RIDE';
+    const isFinalForm = card.category === 'FINAL_FORM_RIDE';
+    const idLower = card.id.toLowerCase();
+    const isViolent = idLower.includes('violent_emotion');
+    const isClockUp =
+      card.sfxProfile === 'ATTACK_CLOCKUP' || idLower.includes('clockup') || idLower.includes('clock_up');
+    const isInvisible =
+      card.sfxProfile === 'ATTACK_INVISIBLE' || idLower.includes('invisible');
+    const isSlash =
+      card.sfxProfile === 'ATTACK_SLASH' || idLower.includes('slash') || idLower.includes('daizantou');
+    const isBlast =
+      card.sfxProfile === 'ATTACK_BLAST' || idLower.includes('blast');
+
+    if (this.cloakTimer) {
+      window.clearTimeout(this.cloakTimer);
+      this.cloakTimer = null;
+    }
+    if (this.farImpactTimer) {
+      window.clearTimeout(this.farImpactTimer);
+      this.farImpactTimer = null;
+    }
+
+    // Optical camouflage cloak for ATTACK RIDE: INVISIBLE
+    this.driver.setInvisibleMode(isInvisible);
+    if (isInvisible) {
+      this.cloakTimer = window.setTimeout(() => {
+        this.driver.setInvisibleMode(false);
+        this.cloakTimer = null;
+      }, 4200);
+    }
+
     this.driver.setCardVisual(card);
     this.driver.setLedMode(isFinalAttack ? 'FINAL_ATTACK' : 'HENSHIN');
-    this.accentRimLight.color.set(card.glowColor);
-    this.shakeIntensity = isFinalAttack ? 0.16 : 0.11;
+    this.accentRimLight.color.set(isViolent ? '#c026d3' : isClockUp ? '#22d3ee' : card.glowColor);
+    this.backRimLight.color.set(isViolent ? '#9333ea' : isClockUp ? '#38bdf8' : card.glowColor);
+    this.shakeIntensity = isFinalAttack ? 0.16 : isViolent ? 0.15 : 0.11;
+    if (isFinalAttack) {
+      haptics.finalAttack();
+    }
 
-    soundEngine.playTransformation(card, skipPrefix);
+    // Detect Complete Form / Complete 21 cards -> auto-transform belt into 1:1 K-Touch / K-Touch 21 once audio finishes!
+    const targetKTouchMode: DeviceMode | null =
+      card.id === 'decade_complete_21_card_png'
+        ? 'KTOUCH_21'
+        : card.id === 'decade_complete_card_png' || card.id === 'kamenride_decade_complete_form_png'
+          ? 'KTOUCH'
+          : null;
+
+    const myInsertionToken = this.insertionToken;
+    soundEngine.playTransformation(
+      card,
+      skipPrefix,
+      targetKTouchMode
+        ? () => {
+            if (
+              !this.disposed &&
+              myInsertionToken === this.insertionToken &&
+              this.phase === 'TRANSFORMED' &&
+              this.activeCard?.id === card.id
+            ) {
+              this.setDeviceMode(targetKTouchMode, { autoActivateComplete: true });
+            }
+          }
+        : undefined
+    );
     this.fx.triggerCardFX(card);
 
-    if (isFinalAttack) {
+    // Module A1: Iconic CMY (Cyan / Magenta / Yellow) 3-Ghost Barcode Convergence on Rider/Form Henshin!
+    if (
+      card.category === 'KAMEN_RIDE' ||
+      card.category === 'FORM_RIDE' ||
+      card.category === 'FINAL_FORM_RIDE'
+    ) {
+      this.cmyGhost.trigger(card, () => {
+        this.shakeIntensity = Math.max(this.shakeIntensity, 0.14);
+        this.fx.spawnShockwave(card.glowColor, 2);
+      });
+    }
+
+    // Module A2: Automatic 1:1 3D Ride Booker Sword / Gun Combat Morph on SLASH & BLAST cards!
+    if (isSlash) {
+      this.rideBooker3D.triggerSlashAttack();
+      this.callbacks.onRideBookerModeChange?.('HOLSTERED');
+    } else if (isBlast) {
+      this.rideBooker3D.triggerBlastAttack();
+      this.callbacks.onRideBookerModeChange?.('HOLSTERED');
+    }
+
+    // Trigger signature Tokusatsu Cinematic Camera choreography!
+    if (this.cinematic.isEnabled()) {
+      this.camLerpActive = false;
+      if (isFinalAttack) {
+        this.cinematic.play('FINAL_ATTACK', this.camera.position, this.controls.target);
+        // Rider Kick tunnel climax impact shake right when the POV dives through all 10 cards!
+        this.farImpactTimer = window.setTimeout(() => {
+          this.shakeIntensity = 0.2;
+          this.fx.spawnShockwave(card.glowColor, 2);
+          haptics.finalAttack();
+        }, 2650);
+      } else if (isViolent) {
+        this.cinematic.play('VIOLENT_EMOTION', this.camera.position, this.controls.target);
+      } else if (isClockUp) {
+        this.cinematic.play('CLOCK_UP', this.camera.position, this.controls.target);
+      } else {
+        this.cinematic.play('HENSHIN', this.camera.position, this.controls.target);
+      }
+    } else if (isFinalAttack) {
       this.setCameraPreset('WIDE');
+    }
+
+    // Final Form Ride iconic Easter egg quote ("可能会有点痒哦")
+    if (isFinalForm) {
+      window.setTimeout(() => {
+        if (this.phase === 'TRANSFORMED' && this.activeCard?.id === card.id) {
+          this.callbacks.onEasterEggQuote?.(2);
+        }
+      }, 950);
     }
 
     this.callbacks.onAnnouncement(
@@ -511,6 +1148,20 @@ export class DecadeScene {
    */
   public insertCard(card: RiderCard, autoCloseAfter = false) {
     soundEngine.unlock();
+    // If user inserts a RideBooker card while in K-Touch mode, cleanly dock Decadriver back to center first!
+    if (this.isKTouchMode()) {
+      this.stopKTouchAuto();
+      const targetEd: DriverEdition = this.deviceMode === 'KTOUCH_21' ? 'NEO' : 'CLASSIC';
+      this.deviceMode = targetEd;
+      this.pendingDeviceMode = null;
+      this.driver.setBuckleHolstered(false);
+      this.driver.setEdition(targetEd);
+      this.kTouch.setMounted(false);
+      this.kTouch.resetSelection();
+      this.applyRigDimensionFade(1);
+      this.callbacks.onDeviceModeChange?.(targetEd);
+      this.callbacks.onEditionChange(targetEd);
+    }
     const myToken = ++this.insertionToken;
 
     // If driver is closed, open first then slide card in
@@ -546,9 +1197,15 @@ export class DecadeScene {
     myToken: number
   ) {
     this.removeActiveCardMesh();
+    this.driver.setInvisibleMode(false);
     this.activeCard = card;
     this.prefixPlayedForCardId = null;
     this.callbacks.onCardChange(card);
+
+    if (this.cinematic.isEnabled()) {
+      this.camLerpActive = false;
+      this.cinematic.play('CARD_INSERT', this.camera.position, this.controls.target);
+    }
 
     // Create crisp double-sided 1:1 Bandai CSM 3D Rider Card Mesh (59mm x 86mm ratio)
     const frontTex = getCardFrontTexture(card);
@@ -605,6 +1262,7 @@ export class DecadeScene {
     // Card engages slot rails & optical barcode reader midway through slide
     window.setTimeout(() => {
       if (myToken !== this.insertionToken) return;
+      haptics.cardLock();
       soundEngine.playCardInsert(card.barcode);
       this.driver.triggerScanFlash();
     }, 220);
@@ -732,11 +1390,20 @@ export class DecadeScene {
       }
     }
 
-    // 3. Subtle heroic idle hover micro-float of the entire belt
-    this.driver.root.position.y = Math.sin(elapsed * 1.4) * 0.032;
+    // 3. Subtle heroic idle hover micro-float of the entire belt + K-Touch + RideBooker3D synced!
+    const hoverY = Math.sin(elapsed * 1.4) * 0.032;
+    this.driver.root.position.y = hoverY;
+    this.driver.root.position.z = this.driverZOffset;
+    this.kTouch.root.position.y = hoverY;
+    this.kTouch.root.position.z = this.driverZOffset + 0.18;
+    this.rideBooker3D.root.position.y = hoverY;
+    this.rideBooker3D.root.position.z = this.driverZOffset;
 
-    // 4. Camera preset lerp + impact shake
-    if (this.camLerpActive) {
+    // 4. Tokusatsu Cinematic Director OR Camera preset lerp + impact shake
+    const aspect = (this.container.clientWidth || window.innerWidth) / Math.max(1, this.container.clientHeight || window.innerHeight);
+    const cinematicDriving = this.cinematic.update(dt, aspect, this.camera, this.controls.target);
+
+    if (!cinematicDriving && this.camLerpActive) {
       this.camera.position.lerp(this.camTargetPos, 1 - Math.exp(-5.5 * dt));
       this.controls.target.lerp(this.camTargetLook, 1 - Math.exp(-5.5 * dt));
       if (this.camera.position.distanceTo(this.camTargetPos) < 0.03) {
@@ -752,9 +1419,25 @@ export class DecadeScene {
       this.shakeIntensity *= Math.exp(-8 * dt);
     }
 
-    // 5. Update Decadriver LEDs & Hologram FX
+    // 5. Real-time audio-reactive lighting, bloom & FX
+    const rawEnergy = soundEngine.getAudioEnergy();
+    const smoothRate = 1 - Math.exp(-14 * dt);
+    this.smoothedAudio.bass = THREE.MathUtils.lerp(this.smoothedAudio.bass, rawEnergy.bass, smoothRate);
+    this.smoothedAudio.mid = THREE.MathUtils.lerp(this.smoothedAudio.mid, rawEnergy.mid, smoothRate);
+    this.smoothedAudio.high = THREE.MathUtils.lerp(this.smoothedAudio.high, rawEnergy.high, smoothRate);
+    this.smoothedAudio.total = THREE.MathUtils.lerp(this.smoothedAudio.total, rawEnergy.total, smoothRate);
+
+    this.backRimLight.intensity = 1.45 + this.smoothedAudio.bass * 1.35 + this.smoothedAudio.mid * 0.4;
+    this.accentRimLight.intensity = this.baseAccentIntensity + this.smoothedAudio.total * 1.15;
+    this.bloomPass.strength = 0.24 + this.smoothedAudio.bass * 0.13 + this.smoothedAudio.high * 0.05;
+
+    // 6. Update Decadriver LEDs, K-Touch Touchscreen, RideBooker3D, CMY Ghost FX, Hologram FX & Aurora Curtain
     this.driver.update(dt, elapsed);
-    this.fx.update(dt, elapsed);
+    this.kTouch.update(dt, elapsed);
+    this.rideBooker3D.update(dt, elapsed);
+    this.cmyGhost.update(dt, elapsed);
+    this.fx.update(dt, elapsed, this.smoothedAudio);
+    this.auroraCurtain.update(dt, elapsed, this.camera);
 
     this.composer.render();
   };
@@ -763,6 +1446,11 @@ export class DecadeScene {
     this.disposed = true;
     cancelAnimationFrame(this.rafId);
     if (this.pendingTransformTimer) window.clearTimeout(this.pendingTransformTimer);
+    if (this.cloakTimer) window.clearTimeout(this.cloakTimer);
+    if (this.farImpactTimer) window.clearTimeout(this.farImpactTimer);
+    this.stopKTouchAuto();
+    this.cmyGhost.dispose();
+    this.auroraCurtain.dispose();
 
     const dom = this.renderer.domElement;
     dom.removeEventListener('pointermove', this.onPointerMove);
