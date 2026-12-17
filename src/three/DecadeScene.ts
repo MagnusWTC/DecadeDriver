@@ -112,6 +112,7 @@ export class DecadeScene {
   private camTargetPos = new THREE.Vector3();
   private camTargetLook = new THREE.Vector3();
   private currentPreset: CameraPreset = 'HERO';
+  private hasLeftSidebar = false;
   private shakeIntensity = 0;
 
   // Pointer & Direct 3D Handle Dragging
@@ -443,6 +444,17 @@ export class DecadeScene {
     }
   };
 
+  public setHasLeftSidebar(hasSidebar: boolean) {
+    if (this.hasLeftSidebar === hasSidebar) return;
+    this.hasLeftSidebar = hasSidebar;
+    const w = this.container.clientWidth || window.innerWidth;
+    const h = this.container.clientHeight || window.innerHeight;
+    const next = this.computeResponsiveCamera(this.currentPreset, w, h);
+    this.camTargetPos.copy(next.pos);
+    this.camTargetLook.copy(next.target);
+    this.camLerpActive = true;
+  }
+
   private computeResponsiveCamera(preset: CameraPreset, w: number, h: number) {
     const cfg = CAMERA_PRESETS[preset];
     const basePos = new THREE.Vector3(...cfg.pos);
@@ -450,14 +462,26 @@ export class DecadeScene {
     const aspect = w / Math.max(1, h);
 
     if (aspect < 1.0) {
-      // Portrait mobile: pull camera back proportionally so the entire wide Decadriver & K-Touch fit with generous margins!
-      // With the slim single-row top bar and collapsible bottom drawer, center the belt cleanly in the unobstructed viewport.
+      // Portrait mobile & portrait tablet: pull camera back proportionally so the entire wide Decadriver & K-Touch fit with generous margins!
       const scale = THREE.MathUtils.clamp(1.22 / Math.max(aspect, 0.42), 1.18, 2.32);
       baseTarget.x = 0;
       baseTarget.y = preset === 'SLOT' ? 0.25 : -0.18;
 
       const offset = basePos.clone().sub(new THREE.Vector3(...cfg.target));
       offset.x *= 0.6;
+      offset.multiplyScalar(scale);
+      return {
+        pos: baseTarget.clone().add(offset),
+        target: baseTarget
+      };
+    }
+
+    if (!this.hasLeftSidebar) {
+      // Landscape tablet / touch compact layout (no left sidebar): center cleanly and ensure 4:3 / 3:2 tablets never clip wide handles
+      const scale = THREE.MathUtils.clamp(1.58 / Math.max(aspect, 1.0), 1.0, 1.38);
+      baseTarget.x = 0;
+      baseTarget.y = preset === 'SLOT' ? 0.35 : -0.12;
+      const offset = basePos.clone().sub(new THREE.Vector3(...cfg.target));
       offset.multiplyScalar(scale);
       return {
         pos: baseTarget.clone().add(offset),

@@ -193,7 +193,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           />
         </div>
 
-        {/* Single Clean Thumb Action Row */}
+        {/* Single Clean Thumb Action Row (centered cleanly on tablets) */}
         <div
           className="hud-glass"
           style={{
@@ -202,7 +202,10 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
             gap: 6,
             padding: 6,
             borderRadius: 14,
-            justifyContent: 'center'
+            justifyContent: 'center',
+            width: '100%',
+            maxWidth: 560,
+            margin: '0 auto'
           }}
         >
           {isKTouch ? (

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
 import { Square } from 'lucide-react';
 import { RIDER_CARDS } from './data/cards';
 import { ComboScript } from './data/combos';
@@ -71,6 +72,14 @@ interface FlyingCardState {
   glowStrength: number;
 }
 
+function detectCompactTouchLayout(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (Capacitor.isNativePlatform()) return true;
+  if (window.innerWidth <= 1180) return true;
+  if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return true;
+  return false;
+}
+
 export const App: React.FC = () => {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const sceneRef = useRef<DecadeScene | null>(null);
@@ -97,24 +106,29 @@ export const App: React.FC = () => {
   const [bgmTrackId, setBgmTrackId] = useState<BgmTrackId>('parallel_world');
   const [appReady, setAppReady] = useState(false);
   const [hudHidden, setHudHidden] = useState(false);
-  const [bookerCollapsed, setBookerCollapsed] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth <= 768 : false
-  );
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth <= 768 : false
-  );
+  const [isMobile, setIsMobile] = useState(() => detectCompactTouchLayout());
+  const [bookerCollapsed, setBookerCollapsed] = useState(() => detectCompactTouchLayout());
 
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 768px)');
+    const mqWidth = window.matchMedia('(max-width: 1180px)');
+    const mqCoarse = window.matchMedia('(pointer: coarse)');
     const update = () => {
-      setIsMobile(mq.matches);
-      if (mq.matches) {
+      const compact = detectCompactTouchLayout();
+      setIsMobile(compact);
+      if (compact) {
         setBookerCollapsed(true);
       }
+      sceneRef.current?.setHasLeftSidebar(!compact);
     };
     update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
+    mqWidth.addEventListener('change', update);
+    mqCoarse.addEventListener('change', update);
+    window.addEventListener('resize', update);
+    return () => {
+      mqWidth.removeEventListener('change', update);
+      mqCoarse.removeEventListener('change', update);
+      window.removeEventListener('resize', update);
+    };
   }, []);
 
   const [draggingCard, setDraggingCard] = useState<RiderCard | null>(null);
@@ -345,6 +359,7 @@ export const App: React.FC = () => {
       onCsmVoiceClick: () => handlePlayQuote(),
       onAnnouncement: (title, subtitle, color) => showAnnouncement(title, subtitle, color)
     });
+    scene.setHasLeftSidebar(!detectCompactTouchLayout());
     sceneRef.current = scene;
 
     return () => {
@@ -431,7 +446,7 @@ export const App: React.FC = () => {
     setSelectedCard(commit.card);
     recordRecentCard(commit.card.id);
     setMobileSwipePreview(null);
-    setBookerCollapsed(true);
+    if (isMobile) setBookerCollapsed(true);
 
     if (flyingRafRef.current) {
       cancelAnimationFrame(flyingRafRef.current);
@@ -490,7 +505,7 @@ export const App: React.FC = () => {
     };
 
     flyingRafRef.current = requestAnimationFrame(step);
-  }, [recordRecentCard]);
+  }, [recordRecentCard, isMobile]);
 
   const handleAutoHenshin = useCallback((card?: RiderCard) => {
     soundEngine.unlock();
@@ -647,6 +662,9 @@ export const App: React.FC = () => {
         isMobile={isMobile}
         deviceMode={deviceMode}
         onDeviceModeChange={handleDeviceModeChange}
+        rideBookerMode={rideBookerMode}
+        onRideBookerModeChange={handleRideBookerModeChange}
+        onTriggerRideBookerAction={handleTriggerRideBookerAction}
         cinematicEnabled={cinematicEnabled}
         onToggleCinematic={handleToggleCinematic}
         cameraPreset={cameraPreset}

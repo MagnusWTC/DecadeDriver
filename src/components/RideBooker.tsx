@@ -131,11 +131,12 @@ export const RideBooker: React.FC<RideBookerProps> = ({
   const callbacksRef = useRef({ onSelectCard, onMobileSwipeMove, onMobileSwipeCommit });
   callbacksRef.current = { onSelectCard, onMobileSwipeMove, onMobileSwipeCommit };
 
-  // Unified mobile swipe-up handler: uses non-passive touchmove on touchscreens (blocking vertical bounce
-  // while keeping native horizontal scrolling) + pointer events fallback for mouse/stylus in narrow viewports.
+  // Unified touch swipe-up handler: ALWAYS enabled on touchscreens (phones, tablets, 2-in-1s)
+  // regardless of viewport width! Uses non-passive touchmove to block vertical bounce while preserving
+  // smooth horizontal scrolling, plus pointer fallback for compact mouse/stylus viewports.
   useEffect(() => {
     const el = stripRef.current;
-    if (!isMobile || !el) return;
+    if (!el) return;
 
     const processMove = (clientX: number, clientY: number, preventScroll?: () => void) => {
       const s = swipeRef.current;
@@ -252,16 +253,16 @@ export const RideBooker: React.FC<RideBookerProps> = ({
       processCancel();
     };
 
-    el.addEventListener('touchmove', handleTouchMove, { passive: false });
-    el.addEventListener('touchend', handleTouchEnd, { passive: true });
-    el.addEventListener('touchcancel', handleTouchCancel, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: false });
+    window.addEventListener('touchend', handleTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', handleTouchCancel, { passive: true });
     window.addEventListener('pointermove', handlePointerMove, { passive: false });
     window.addEventListener('pointerup', handlePointerUp);
     window.addEventListener('pointercancel', handlePointerCancel);
     return () => {
-      el.removeEventListener('touchmove', handleTouchMove);
-      el.removeEventListener('touchend', handleTouchEnd);
-      el.removeEventListener('touchcancel', handleTouchCancel);
+      window.removeEventListener('touchmove', handleTouchMove);
+      window.removeEventListener('touchend', handleTouchEnd);
+      window.removeEventListener('touchcancel', handleTouchCancel);
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerup', handlePointerUp);
       window.removeEventListener('pointercancel', handlePointerCancel);
@@ -841,7 +842,7 @@ export const RideBooker: React.FC<RideBookerProps> = ({
             gap: isMobile ? 9 : 11,
             overflowX: 'auto',
             WebkitOverflowScrolling: 'touch',
-            touchAction: isMobile ? 'pan-x' : undefined,
+            touchAction: 'pan-x',
             padding: isMobile ? '9px 10px 10px 10px' : '12px 16px 10px 16px',
             alignItems: 'center',
             minHeight: isMobile ? 136 : 162
@@ -860,7 +861,7 @@ export const RideBooker: React.FC<RideBookerProps> = ({
               const isSelected = card.id === selectedCard.id;
               const isLoaded = card.id === loadedCardId;
               const isFav = favoriteSet.has(card.id);
-              const isSwipingOut = isMobile && mobileSwipingCardId === card.id;
+              const isSwipingOut = mobileSwipingCardId === card.id;
               const imgUrl = getCardFrontDataUrl(card);
 
               return (
@@ -877,7 +878,7 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                   }}
                   onDragEnd={onDragEndCard}
                   onTouchStart={(e) => {
-                    if (!isMobile || !e.touches || e.touches.length !== 1) return;
+                    if (!e.touches || e.touches.length !== 1) return;
                     soundEngine.prefetchCard(card);
                     prefetchCardTexture(card);
                     const touch = e.touches[0];
@@ -900,7 +901,8 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                     };
                   }}
                   onPointerDown={(e) => {
-                    if (!isMobile || e.pointerType === 'touch' || e.button !== 0) return;
+                    if (e.pointerType === 'touch') return;
+                    if (!isMobile || e.button !== 0) return;
                     const imgBox = (e.currentTarget.firstElementChild as HTMLElement | null) ?? e.currentTarget;
                     const rect = imgBox.getBoundingClientRect();
                     swipeRef.current = {
@@ -938,9 +940,9 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                   title={`${card.voicePrefix} · ${card.nameCn} (${card.nameEn})`}
                   style={{
                     flexShrink: 0,
-                    width: isMobile ? 74 : 92,
-                    cursor: isMobile ? 'grab' : 'grab',
-                    touchAction: isMobile ? 'pan-x' : undefined,
+                    width: isMobile ? 76 : 92,
+                    cursor: 'grab',
+                    touchAction: 'pan-x',
                     borderRadius: 9,
                     padding: 2.5,
                     opacity: isSwipingOut ? 0.22 : 1,

@@ -16,9 +16,13 @@ import {
   ChevronDown,
   Square,
   SlidersHorizontal,
-  X
+  X,
+  BookOpen,
+  Sword,
+  Crosshair
 } from 'lucide-react';
 import { CameraPreset, DeviceMode } from '../types/rider';
+import { RideBookerMode } from '../three/RideBooker3D';
 import { BGM_TRACKS, BgmTrackId } from '../audio/soundEngine';
 import { ComboScript } from '../data/combos';
 import { ComboTheaterMenu } from './ComboTheaterMenu';
@@ -27,6 +31,9 @@ interface HudTopBarProps {
   isMobile: boolean;
   deviceMode: DeviceMode;
   onDeviceModeChange: (mode: DeviceMode) => void;
+  rideBookerMode?: RideBookerMode;
+  onRideBookerModeChange?: (mode: RideBookerMode) => void;
+  onTriggerRideBookerAction?: () => void;
   cinematicEnabled: boolean;
   onToggleCinematic: () => void;
   cameraPreset: CameraPreset;
@@ -60,6 +67,9 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
   isMobile,
   deviceMode,
   onDeviceModeChange,
+  rideBookerMode = 'HOLSTERED',
+  onRideBookerModeChange,
+  onTriggerRideBookerAction,
   cinematicEnabled,
   onToggleCinematic,
   cameraPreset,
@@ -256,7 +266,7 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
           pointerEvents: 'none'
         }}
       >
-        {/* Single sleek top bar: never overflows, never blocks the 3D belt */}
+        {/* Single sleek top bar: never overflows, centered on tablets, never blocks the 3D belt */}
         <div
           className="hud-glass"
           style={{
@@ -266,7 +276,10 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
             justifyContent: 'space-between',
             gap: 6,
             padding: '5px 7px',
-            borderRadius: 12
+            borderRadius: 12,
+            width: '100%',
+            maxWidth: 640,
+            margin: '0 auto'
           }}
         >
           {/* Left: 4 Belt Mode Switcher (白帝 / 品红 / 神主 / 21) with guaranteed space */}
@@ -377,6 +390,8 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
                 top: 'calc(max(8px, env(safe-area-inset-top)) + 48px)',
                 left: 8,
                 right: 8,
+                maxWidth: 460,
+                margin: '0 auto',
                 zIndex: 58,
                 pointerEvents: 'auto',
                 borderRadius: 14,
@@ -484,6 +499,61 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
                   <span>经典台词</span>
                 </button>
               </div>
+
+              {/* 3D Ride Booker Weapon Morph (Book / Sword / Gun) */}
+              {onRideBookerModeChange && (
+                <div>
+                  <div style={{ fontSize: 10, color: '#94a3b8', marginBottom: 5 }}>
+                    卡盒武器形态 (RIDE BOOKER 3D)
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 5 }}>
+                    {(
+                      [
+                        { id: 'HOLSTERED', label: '腰挂', icon: null },
+                        { id: 'BOOK_OPEN', label: '书盒', icon: <BookOpen size={11} /> },
+                        { id: 'SWORD', label: '剑', icon: <Sword size={11} /> },
+                        { id: 'GUN', label: '枪', icon: <Crosshair size={11} /> }
+                      ] as const
+                    ).map((item) => {
+                      const active = rideBookerMode === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          className="btn-tactile"
+                          onClick={() => onRideBookerModeChange(item.id)}
+                          style={{
+                            padding: '6px 4px',
+                            fontSize: 11,
+                            gap: 3,
+                            borderColor: active ? 'rgba(255, 31, 122, 0.7)' : 'rgba(255,255,255,0.1)',
+                            background: active ? 'rgba(230, 0, 100, 0.28)' : 'rgba(255,255,255,0.04)',
+                            color: active ? '#ffffff' : '#cbd5e1'
+                          }}
+                        >
+                          {item.icon}
+                          <span>{item.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {rideBookerMode !== 'HOLSTERED' && onTriggerRideBookerAction && (
+                    <button
+                      className="btn-tactile btn-magenta"
+                      onClick={() => {
+                        onTriggerRideBookerAction();
+                        setMobileToolsOpen(false);
+                      }}
+                      style={{ width: '100%', marginTop: 6, padding: '7px 10px', fontSize: 11.5 }}
+                    >
+                      {rideBookerMode === 'SWORD'
+                        ? '挥剑斩击 · SLASH!'
+                        : rideBookerMode === 'GUN'
+                          ? '扣扳机射击 · BLAST!'
+                          : '随机抽卡插入腰带'}
+                    </button>
+                  )}
+                </div>
+              )}
 
               {/* Sound Toggles */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
