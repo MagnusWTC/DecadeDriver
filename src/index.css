@@ -131,6 +131,19 @@ body,
   animation: swipeHintFloat 1.5s ease-in-out infinite;
 }
 
+@keyframes bootRingSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.boot-ring-spin {
+  animation: bootRingSpin 3.2s linear infinite;
+}
+
 /* Announcement banner animation */
 @keyframes announceIn {
   0% {

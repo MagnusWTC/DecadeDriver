@@ -738,6 +738,7 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                   onDragEnd={onDragEndCard}
                   onTouchStart={(e) => {
                     if (!isMobile || !e.touches || e.touches.length !== 1) return;
+                    soundEngine.prefetchCard(card);
                     const touch = e.touches[0];
                     const imgBox = (e.currentTarget.firstElementChild as HTMLElement | null) ?? e.currentTarget;
                     const rect = imgBox.getBoundingClientRect();
@@ -778,7 +779,10 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                     };
                   }}
                   onMouseEnter={() => {
-                    if (!isMobile) soundEngine.playCardHover();
+                    if (!isMobile) {
+                      soundEngine.playCardHover();
+                      soundEngine.prefetchCard(card);
+                    }
                   }}
                   onClick={() => {
                     if (performance.now() < suppressClickUntilRef.current) return;

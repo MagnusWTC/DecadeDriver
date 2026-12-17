@@ -21,12 +21,12 @@ export interface BgmTrack {
 
 export const BGM_TRACKS: BgmTrack[] = [
   {
-    id: 'decade',
-    title: 'ディケイド (Decade)',
-    subtitle: '假面骑士帝骑 · 经典战斗主题曲',
-    shortLabel: '战斗曲',
-    file: 'decade_bgm.mp3',
-    gain: 0.42
+    id: 'parallel_world',
+    title: 'Parallel World',
+    subtitle: '假面骑士帝骑 · 平行世界处刑配乐',
+    shortLabel: '平行世界',
+    file: 'bgm_parallel_world.mp3',
+    gain: 0.44
   },
   {
     id: 'ride_the_wind',
@@ -37,18 +37,19 @@ export const BGM_TRACKS: BgmTrack[] = [
     gain: 0.4
   },
   {
-    id: 'parallel_world',
-    title: 'Parallel World',
-    subtitle: '假面骑士帝骑 · 平行世界处刑配乐',
-    shortLabel: '平行世界',
-    file: 'bgm_parallel_world.mp3',
-    gain: 0.44
+    id: 'decade',
+    title: 'ディケイド (Decade)',
+    subtitle: '假面骑士帝骑 · 经典战斗主题曲',
+    shortLabel: '战斗曲',
+    file: 'decade_bgm.mp3',
+    gain: 0.42
   }
 ];
 
 const SOUND_BASE = `${import.meta.env.BASE_URL}sounds/`;
 
-const PRELOAD_FILES = [
+export const CORE_PRELOAD_SOUNDS: string[] = [
+  'effect_opening.mp3',
   'real_open_close.wav',
   'real_rotation.mp3',
   'real_card_set.wav',
@@ -64,9 +65,8 @@ const PRELOAD_FILES = [
   'effect4.mp3',
   'attack.mp3',
   'effect_finalform2.mp3',
-  'tsukasa_01_toorisugari.mp3',
-  'tsukasa_02_magenta.mp3',
-  'tsukasa_03_kusuguttai.mp3'
+  ...TSUKASA_QUOTES.map((q) => q.file),
+  'bgm_parallel_world.mp3'
 ];
 
 class DecadeSoundEngine {
@@ -76,8 +76,13 @@ class DecadeSoundEngine {
   private analyser: AnalyserNode | null = null;
   private freqData: Uint8Array<ArrayBuffer> = new Uint8Array(new ArrayBuffer(64));
 
+  /** Decoded Web Audio PCM buffers (created on demand / for core SFX after gesture unlock) */
   private bufferCache = new Map<string, AudioBuffer>();
   private loadingCache = new Map<string, Promise<AudioBuffer | null>>();
+
+  /** Compact compressed ArrayBuffers prefetched immediately on page load (NO user gesture needed!) */
+  private rawBufferCache = new Map<string, ArrayBuffer>();
+  private rawLoadingCache = new Map<string, Promise<ArrayBuffer | null>>();
 
   private activeSequenceSources: AudioBufferSourceNode[] = [];
   private bgmSource: AudioBufferSourceNode | null = null;
@@ -90,8 +95,9 @@ class DecadeSoundEngine {
   private muted = false;
   private voiceEnabled = true;
   private bgmPlaying = false;
-  private currentBgmTrackId: BgmTrackId = 'ride_the_wind';
-  private preloaded = false;
+  private currentBgmTrackId: BgmTrackId = 'parallel_world';
+  private coreDecoded = false;
+  private warmupStarted = false;
   private quoteIndex = 0;
 
   private ensureContext(): AudioContext | null {
@@ -107,7 +113,7 @@ class DecadeSoundEngine {
       this.masterGain.gain.value = this.muted ? 0 : this.volume;
 
       this.bgmGain = this.ctx.createGain();
-      this.bgmGain.gain.value = 0.4;
+      this.bgmGain.gain.value = 0.44;
       this.bgmGain.connect(this.masterGain);
 
       this.analyser = this.ctx.createAnalyser();
@@ -123,9 +129,10 @@ class DecadeSoundEngine {
       this.ctx.resume().catch(() => {});
     }
 
-    if (!this.preloaded) {
-      this.preloaded = true;
-      PRELOAD_FILES.forEach((f) => {
+    if (!this.coreDecoded) {
+      this.coreDecoded = true;
+      // Immediately decode core SFX + default Parallel World BGM from already-fetched raw buffers!
+      CORE_PRELOAD_SOUNDS.forEach((f) => {
         void this.loadBuffer(f);
       });
     }
@@ -135,6 +142,137 @@ class DecadeSoundEngine {
 
   public unlock() {
     this.ensureContext();
+  }
+
+  /**
+   * Fetches compressed audio bytes into rawBufferCache WITHOUT requiring AudioContext or user gesture.
+   * Includes 1 automatic retry and per-file timeout so GitHub Pages hiccups never hang the loader.
+   */
+  public async fetchRawAudio(filename: string, retries = 1, timeoutMs = 12000): Promise<ArrayBuffer | null> {
+    if (this.bufferCache.has(filename)) return null; // already decoded & ready
+    const cachedRaw = this.rawBufferCache.get(filename);
+    if (cachedRaw) return cachedRaw;
+
+    const pending = this.rawLoadingCache.get(filename);
+    if (pending) return pending;
+
+    const task = (async () => {
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const res = await fetch(`${SOUND_BASE}${filename}`, { signal: controller.signal });
+          window.clearTimeout(timer);
+          if (!res.ok) continue;
+          const arr = await res.arrayBuffer();
+          this.rawBufferCache.set(filename, arr);
+          return arr;
+        } catch {
+          window.clearTimeout(timer);
+          if (attempt < retries) {
+            await new Promise((r) => window.setTimeout(r, 250));
+          }
+        }
+      }
+      return null;
+    })().finally(() => {
+      this.rawLoadingCache.delete(filename);
+    });
+
+    this.rawLoadingCache.set(filename, task);
+    return task;
+  }
+
+  /**
+   * Stage 1 blocking preloader: downloads all core Decadriver mechanical SFX, prefixes, Decade henshin,
+   * Tsukasa voice lines, and default Parallel World BGM with bounded concurrency.
+   */
+  public async preloadCoreAudio(
+    onProgress?: (loaded: number, total: number, filename: string) => void
+  ): Promise<{ total: number; failed: number }> {
+    const queue = [...CORE_PRELOAD_SOUNDS];
+    const total = queue.length;
+    let loaded = 0;
+    let failed = 0;
+    let cursor = 0;
+    const concurrency = 6;
+
+    const worker = async () => {
+      while (cursor < queue.length) {
+        const file = queue[cursor++];
+        const buf = await this.fetchRawAudio(file, 1, 12000);
+        if (!buf && !this.bufferCache.has(file)) {
+          failed++;
+        }
+        loaded++;
+        onProgress?.(loaded, total, file);
+      }
+    };
+
+    await Promise.all(Array.from({ length: Math.min(concurrency, total) }, () => worker()));
+    return { total, failed };
+  }
+
+  /**
+   * Stage 2 silent background warmup (runs after entering the simulator):
+   * Gently prefetches remaining BGM tracks & Rider audio files into rawBufferCache
+   * WITHOUT decoding all of them into giant PCM AudioBuffers (prevents mobile Safari OOM!).
+   */
+  public startBackgroundWarmup(cards: RiderCard[]) {
+    if (this.warmupStarted || typeof window === 'undefined') return;
+    this.warmupStarted = true;
+
+    const coreSet = new Set(CORE_PRELOAD_SOUNDS);
+    const seen = new Set<string>(coreSet);
+    const list: string[] = [];
+
+    // Prioritize remaining BGM tracks first (Ride the Wind & Decade Battle Theme)
+    for (const track of BGM_TRACKS) {
+      if (!seen.has(track.file)) {
+        seen.add(track.file);
+        list.push(track.file);
+      }
+    }
+
+    // Then collect all remaining unique Rider card clips in catalog order
+    for (const card of cards) {
+      for (const clip of card.audioClips || []) {
+        if (!seen.has(clip)) {
+          seen.add(clip);
+          list.push(clip);
+        }
+      }
+    }
+
+    let cursor = 0;
+    const concurrency = 3;
+    const worker = async () => {
+      while (cursor < list.length) {
+        const file = list[cursor++];
+        if (!this.bufferCache.has(file) && !this.rawBufferCache.has(file)) {
+          await this.fetchRawAudio(file, 0, 15000);
+          // Yield briefly so 60fps 3D rendering & active user interactions always take priority
+          await new Promise((r) => window.setTimeout(r, 45));
+        }
+      }
+    };
+
+    void Promise.all(Array.from({ length: concurrency }, () => worker()));
+  }
+
+  /**
+   * Priority prefetch when user selects, hovers, or swipes a specific card so playback is instant (<10ms).
+   */
+  public prefetchCard(card: RiderCard) {
+    if (!card.audioClips || card.audioClips.length === 0) return;
+    card.audioClips.forEach((file) => {
+      if (this.bufferCache.has(file)) return;
+      if (this.ctx) {
+        void this.loadBuffer(file);
+      } else {
+        void this.fetchRawAudio(file, 1, 10000);
+      }
+    });
   }
 
   private async loadBuffer(filename: string): Promise<AudioBuffer | null> {
@@ -149,11 +287,15 @@ class DecadeSoundEngine {
 
     const promise = (async () => {
       try {
-        const res = await fetch(`${SOUND_BASE}${filename}`);
-        if (!res.ok) return null;
-        const arr = await res.arrayBuffer();
-        const decoded = await ctx.decodeAudioData(arr);
+        let raw = this.rawBufferCache.get(filename) ?? null;
+        if (!raw) {
+          raw = await this.fetchRawAudio(filename, 1, 12000);
+        }
+        if (!raw) return null;
+        // Slice before decodeAudioData so cached raw buffer isn't detached on error
+        const decoded = await ctx.decodeAudioData(raw.slice(0));
         this.bufferCache.set(filename, decoded);
+        this.rawBufferCache.delete(filename);
         return decoded;
       } catch {
         return null;

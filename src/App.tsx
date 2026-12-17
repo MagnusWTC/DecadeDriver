@@ -7,6 +7,7 @@ import { HudTopBar } from './components/HudTopBar';
 import { ControlPanel } from './components/ControlPanel';
 import { MobileSwipeCommit, MobileSwipePreview, RideBooker } from './components/RideBooker';
 import { CardInspectorModal } from './components/CardInspectorModal';
+import { BootLoader } from './components/BootLoader';
 
 interface AnnouncementState {
   title: string;
@@ -57,7 +58,8 @@ export const App: React.FC = () => {
   const [muted, setMuted] = useState(false);
   const [voiceEnabled, setVoiceEnabled] = useState(true);
   const [bgmPlaying, setBgmPlaying] = useState(false);
-  const [bgmTrackId, setBgmTrackId] = useState<BgmTrackId>('ride_the_wind');
+  const [bgmTrackId, setBgmTrackId] = useState<BgmTrackId>('parallel_world');
+  const [appReady, setAppReady] = useState(false);
   const [hudHidden, setHudHidden] = useState(false);
   const [bookerCollapsed, setBookerCollapsed] = useState(false);
   const [isMobile, setIsMobile] = useState(() =>
@@ -119,6 +121,23 @@ export const App: React.FC = () => {
     setBgmPlaying(false);
     showBgmToast('BGM 已停止', '已关闭背景音乐', false);
   }, [showBgmToast]);
+
+  const handleEnterApp = useCallback((autoPlayParallelWorld: boolean) => {
+    setAppReady(true);
+    // Start Stage 2 gentle background warmup for remaining BGM tracks & Rider audio clips!
+    soundEngine.startBackgroundWarmup(RIDER_CARDS);
+    if (autoPlayParallelWorld) {
+      const res = soundEngine.selectBgmTrack('parallel_world');
+      setBgmPlaying(res.playing);
+      setBgmTrackId(res.track.id);
+      showBgmToast(`♪ ${res.track.title}`, res.track.subtitle, res.playing);
+    }
+  }, [showBgmToast]);
+
+  const handleSelectCard = useCallback((card: RiderCard) => {
+    setSelectedCard(card);
+    soundEngine.prefetchCard(card);
+  }, []);
 
   const handleCycleBgm = useCallback(() => {
     soundEngine.unlock();
@@ -290,9 +309,10 @@ export const App: React.FC = () => {
     });
   }, []);
 
-  // Keyboard shortcuts
+  // Keyboard shortcuts (locked until BootLoader finishes & user activates driver!)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (!appReady) return;
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.code === 'Space') {
         e.preventDefault();
@@ -317,7 +337,7 @@ export const App: React.FC = () => {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [phase, handleOpenDriver, handleCloseDriver, handleEjectCard, handleCycleBgm, handlePlayQuote]);
+  }, [appReady, phase, handleOpenDriver, handleCloseDriver, handleEjectCard, handleCycleBgm, handlePlayQuote]);
 
   // Drag & Drop Card directly onto 3D Decadriver Viewport!
   const handleViewportDragOver = (e: React.DragEvent) => {
@@ -667,7 +687,7 @@ export const App: React.FC = () => {
             cards={RIDER_CARDS}
             selectedCard={selectedCard}
             loadedCardId={loadedCard?.id ?? null}
-            onSelectCard={setSelectedCard}
+            onSelectCard={handleSelectCard}
             onInsertCard={handleInsertCard}
             onAutoHenshinCard={(c) => handleAutoHenshin(c)}
             onInspectCard={setInspectCard}
@@ -690,6 +710,9 @@ export const App: React.FC = () => {
         onInsert={handleInsertCard}
         onAutoHenshin={(c) => handleAutoHenshin(c)}
       />
+
+      {/* Full-Screen Stage 1 Resource Preloader & Web Audio Unlock Gate */}
+      {!appReady && <BootLoader onEnter={handleEnterApp} />}
     </div>
   );
 };

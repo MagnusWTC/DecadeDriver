@@ -169,6 +169,20 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
                     }}
                   >
                     <span>{track.title}</span>
+                    {track.id === 'parallel_world' && (
+                      <span
+                        style={{
+                          fontSize: 9,
+                          padding: '1px 5px',
+                          borderRadius: 4,
+                          background: 'rgba(34, 211, 238, 0.2)',
+                          color: '#67e8f9',
+                          border: '1px solid rgba(34, 211, 238, 0.45)'
+                        }}
+                      >
+                        已预载
+                      </span>
+                    )}
                     {isExecution && (
                       <span
                         style={{
