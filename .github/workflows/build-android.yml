@@ -3,7 +3,11 @@ name: Build Android APK
 on:
   push:
     branches: ['main']
+    tags: ['v*']
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 concurrency:
   group: 'android-apk-${{ github.ref }}'
@@ -45,9 +49,24 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug
 
+      - name: Prepare APK file
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk DecadeDriver-3D-Android.apk
+
       - name: Upload Android APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: DecadeDriver-3D-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: DecadeDriver-3D-Android.apk
           retention-days: 30
+
+      - name: Publish APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest' }}
+          name: ${{ startsWith(github.ref, 'refs/tags/') && format('DecadeDriver 3D {0}', github.ref_name) || 'DecadeDriver 3D (Latest Android APK)' }}
+          body: |
+            假面骑士帝骑 3D 变身模拟器安卓安装包（离线可玩）。
+            - 提交记录：`${{ github.sha }}`
+            - 直接点击下方 `DecadeDriver-3D-Android.apk` 下载安装即可。
+          make_latest: true
+          files: DecadeDriver-3D-Android.apk
