@@ -450,14 +450,14 @@ export class DecadeScene {
     const aspect = w / Math.max(1, h);
 
     if (aspect < 1.0) {
-      // Portrait mobile: pull camera back proportionally so the entire wide Decadriver fits with margins!
-      // Also center X cleanly (no left desktop sidebar) and raise belt visually above bottom dock.
-      const scale = THREE.MathUtils.clamp(1.18 / Math.max(aspect, 0.42), 1.15, 2.25);
+      // Portrait mobile: pull camera back proportionally so the entire wide Decadriver & K-Touch fit with generous margins!
+      // With the slim single-row top bar and collapsible bottom drawer, center the belt cleanly in the unobstructed viewport.
+      const scale = THREE.MathUtils.clamp(1.22 / Math.max(aspect, 0.42), 1.18, 2.32);
       baseTarget.x = 0;
-      baseTarget.y = preset === 'SLOT' ? 0.2 : -0.42;
+      baseTarget.y = preset === 'SLOT' ? 0.25 : -0.18;
 
       const offset = basePos.clone().sub(new THREE.Vector3(...cfg.target));
-      offset.x *= 0.65;
+      offset.x *= 0.6;
       offset.multiplyScalar(scale);
       return {
         pos: baseTarget.clone().add(offset),

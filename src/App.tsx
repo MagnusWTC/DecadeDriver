@@ -97,14 +97,21 @@ export const App: React.FC = () => {
   const [bgmTrackId, setBgmTrackId] = useState<BgmTrackId>('parallel_world');
   const [appReady, setAppReady] = useState(false);
   const [hudHidden, setHudHidden] = useState(false);
-  const [bookerCollapsed, setBookerCollapsed] = useState(false);
+  const [bookerCollapsed, setBookerCollapsed] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 768 : false
+  );
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth <= 768 : false
   );
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 768px)');
-    const update = () => setIsMobile(mq.matches);
+    const update = () => {
+      setIsMobile(mq.matches);
+      if (mq.matches) {
+        setBookerCollapsed(true);
+      }
+    };
     update();
     mq.addEventListener('change', update);
     return () => mq.removeEventListener('change', update);
@@ -409,8 +416,9 @@ export const App: React.FC = () => {
     soundEngine.unlock();
     setSelectedCard(card);
     recordRecentCard(card.id);
+    if (isMobile) setBookerCollapsed(true);
     sceneRef.current?.insertCard(card, false);
-  }, [recordRecentCard]);
+  }, [recordRecentCard, isMobile]);
 
   /**
    * Mobile swipe-up card launch: opens belt immediately if closed, smoothly flies the card
@@ -423,6 +431,7 @@ export const App: React.FC = () => {
     setSelectedCard(commit.card);
     recordRecentCard(commit.card.id);
     setMobileSwipePreview(null);
+    setBookerCollapsed(true);
 
     if (flyingRafRef.current) {
       cancelAnimationFrame(flyingRafRef.current);
@@ -488,8 +497,9 @@ export const App: React.FC = () => {
     const target = card ?? selectedCard;
     setSelectedCard(target);
     recordRecentCard(target.id);
+    if (isMobile) setBookerCollapsed(true);
     sceneRef.current?.insertCard(target, true);
-  }, [selectedCard, recordRecentCard]);
+  }, [selectedCard, recordRecentCard, isMobile]);
 
   const handleEjectCard = useCallback(() => {
     soundEngine.unlock();
@@ -664,7 +674,7 @@ export const App: React.FC = () => {
           className="hud-glass"
           style={{
             position: 'fixed',
-            top: isMobile ? 104 : 74,
+            top: isMobile ? 'calc(max(8px, env(safe-area-inset-top)) + 52px)' : 74,
             right: isMobile ? 8 : 16,
             zIndex: 42,
             borderRadius: 12,
@@ -843,7 +853,7 @@ export const App: React.FC = () => {
           className="hud-glass animate-announce"
           style={{
             position: 'fixed',
-            top: isMobile ? 96 : 84,
+            top: isMobile ? 'calc(max(8px, env(safe-area-inset-top)) + 52px)' : 84,
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 37,
@@ -871,7 +881,7 @@ export const App: React.FC = () => {
           className="animate-announce"
           style={{
             position: 'fixed',
-            top: isMobile ? 96 : 84,
+            top: isMobile ? 'calc(max(8px, env(safe-area-inset-top)) + 52px)' : 84,
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 40,
@@ -920,7 +930,9 @@ export const App: React.FC = () => {
           className="hud-glass animate-announce"
           style={{
             position: 'fixed',
-            top: announcement ? (isMobile ? 158 : 168) : (isMobile ? 98 : 88),
+            top: announcement
+              ? (isMobile ? 'calc(max(8px, env(safe-area-inset-top)) + 114px)' : 168)
+              : (isMobile ? 'calc(max(8px, env(safe-area-inset-top)) + 54px)' : 88),
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 38,
@@ -947,6 +959,7 @@ export const App: React.FC = () => {
           <ControlPanel
             isMobile={isMobile}
             bookerCollapsed={bookerCollapsed}
+            onToggleBooker={() => setBookerCollapsed((c) => !c)}
             deviceMode={deviceMode}
             rideBookerMode={rideBookerMode}
             kTouchState={kTouchState}

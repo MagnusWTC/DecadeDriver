@@ -294,6 +294,10 @@ export const RideBooker: React.FC<RideBookerProps> = ({
     return list;
   }, [cards, deckMode, favoriteSet, recentOrderMap, filter, eraFilter, onlyOriginalVoice, search]);
 
+  if (isMobile && collapsed) {
+    return null;
+  }
+
   return (
     <section
       className="hud-glass"

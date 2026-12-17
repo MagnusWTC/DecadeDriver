@@ -8,7 +8,8 @@ import {
   Sword,
   Zap,
   Sparkles,
-  Hand
+  Hand,
+  Layers
 } from 'lucide-react';
 import { DeviceMode, DriverPhase, RiderCard } from '../types/rider';
 import { RideBookerMode } from '../three/RideBooker3D';
@@ -24,6 +25,7 @@ export interface KTouchUiState {
 interface ControlPanelProps {
   isMobile: boolean;
   bookerCollapsed: boolean;
+  onToggleBooker?: () => void;
   deviceMode: DeviceMode;
   rideBookerMode: RideBookerMode;
   kTouchState: KTouchUiState;
@@ -54,6 +56,7 @@ const PHASE_BADGES: Record<DriverPhase, { label: string; short: string; color: s
 export const ControlPanel: React.FC<ControlPanelProps> = ({
   isMobile,
   bookerCollapsed,
+  onToggleBooker,
   deviceMode,
   rideBookerMode,
   kTouchState,
@@ -122,21 +125,25 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
     return () => cancelAnimationFrame(raf);
   }, [loadedCard, isMobile]);
 
-  // Mobile Layout: Compact Thumb-Friendly Floating Dock above Ride Booker (ZERO 3D overlap!)
+  // Mobile Layout: Single ultra-compact bottom dock (ZERO 3D belt obstruction!)
   if (isMobile) {
+    // When RideBooker card drawer is open in belt mode, hide this dock so the drawer never stacks & covers the belt
+    if (!bookerCollapsed && !isKTouch) {
+      return null;
+    }
+
     return (
       <div
         style={{
           position: 'fixed',
           left: 8,
           right: 8,
-          bottom: bookerCollapsed ? 'calc(64px + env(safe-area-inset-bottom))' : 'calc(230px + env(safe-area-inset-bottom))',
+          bottom: 'max(10px, env(safe-area-inset-bottom))',
           zIndex: 26,
           display: 'flex',
           flexDirection: 'column',
           gap: 6,
-          pointerEvents: 'none',
-          transition: 'bottom 0.25s ease'
+          pointerEvents: 'none'
         }}
       >
         {/* Slim Status + Live Mini Audio Spectrum Pill */}
@@ -148,7 +155,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
             gap: 8,
             padding: '4px 10px',
             borderRadius: 999,
-            background: 'rgba(10, 11, 18, 0.78)',
+            background: 'rgba(10, 11, 18, 0.72)',
             backdropFilter: 'blur(10px)',
             border: `1px solid ${badge.color}55`,
             alignSelf: 'center',
@@ -180,18 +187,21 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           </span>
           <canvas
             ref={canvasRef}
-            width={64}
+            width={56}
             height={14}
-            style={{ width: 64, height: 14, flexShrink: 0 }}
+            style={{ width: 56, height: 14, flexShrink: 0 }}
           />
         </div>
 
-        {/* Thumb Action Row */}
+        {/* Single Clean Thumb Action Row */}
         <div
+          className="hud-glass"
           style={{
             pointerEvents: 'auto',
             display: 'flex',
             gap: 6,
+            padding: 6,
+            borderRadius: 14,
             justifyContent: 'center'
           }}
         >
@@ -201,24 +211,24 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                 className="btn-tactile btn-magenta"
                 onClick={onAutoCompleteKTouch}
                 disabled={kTouchState.autoRunning}
-                style={{ flex: 1.25, padding: '9px 10px', fontSize: 12 }}
+                style={{ flex: 1.35, padding: '9px 10px', fontSize: 12 }}
               >
                 <Sparkles size={13} />
-                <span>{kTouchState.autoRunning ? '自动连按中...' : '一键连按神主!'}</span>
+                <span>{kTouchState.autoRunning ? '自动连按中...' : '一键神主变身!'}</span>
               </button>
               <button
                 className="btn-tactile btn-cyan"
                 onClick={onTriggerKTouchFinal}
-                style={{ flex: 0.95, padding: '9px 10px', fontSize: 12 }}
+                style={{ flex: 0.9, padding: '9px 10px', fontSize: 12 }}
               >
                 <Zap size={13} />
-                <span>直接按 F</span>
+                <span>按 F</span>
               </button>
               <button
                 className="btn-tactile"
                 onClick={onResetKTouch}
                 aria-label="重置触屏"
-                style={{ padding: '9px 10px', background: 'rgba(15, 16, 26, 0.84)' }}
+                style={{ padding: '9px 11px', background: 'rgba(15, 16, 26, 0.84)' }}
               >
                 <RotateCcw size={14} />
               </button>
@@ -229,7 +239,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                 <button
                   className="btn-tactile btn-cyan"
                   onClick={onOpenDriver}
-                  style={{ flex: 1, padding: '9px 10px', fontSize: 12 }}
+                  style={{ flex: 1, padding: '9px 8px', fontSize: 12, whiteSpace: 'nowrap' }}
                 >
                   <ArrowLeftRight size={14} />
                   <span>拉开腰带</span>
@@ -239,7 +249,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                   className={`btn-tactile btn-magenta ${phase === 'CARD_LOADED' ? 'pulse-magenta' : ''}`}
                   onClick={onCloseDriver}
                   disabled={phase === 'INSERTING'}
-                  style={{ flex: 1, padding: '9px 10px', fontSize: 12 }}
+                  style={{ flex: 1, padding: '9px 8px', fontSize: 12, whiteSpace: 'nowrap' }}
                 >
                   <Zap size={14} />
                   <span>{loadedCard ? '合拢变身!' : '合拢腰带'}</span>
@@ -251,10 +261,10 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                 onClick={onAutoHenshin}
                 style={{
                   flex: 1.15,
-                  padding: '9px 10px',
+                  padding: '9px 8px',
                   fontSize: 12,
                   borderColor: 'rgba(255, 31, 122, 0.5)',
-                  background: 'rgba(18, 12, 22, 0.84)',
+                  background: 'rgba(230, 0, 100, 0.16)',
                   color: '#ffd1e5',
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
@@ -263,7 +273,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
               >
                 <Sparkles size={13} style={{ color: '#ff4da6', flexShrink: 0 }} />
                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  变身:{selectedCard.nameCn}
+                  {selectedCard.nameCn}
                 </span>
               </button>
 
@@ -273,13 +283,33 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                   onClick={onEjectCard}
                   aria-label="退卡"
                   style={{
-                    padding: '9px 11px',
+                    padding: '9px 10px',
                     fontSize: 12,
                     background: 'rgba(15, 16, 26, 0.84)',
                     flexShrink: 0
                   }}
                 >
                   <LogOut size={14} />
+                </button>
+              )}
+
+              {onToggleBooker && (
+                <button
+                  className="btn-tactile"
+                  onClick={onToggleBooker}
+                  aria-label="打开卡盒选卡"
+                  style={{
+                    padding: '9px 10px',
+                    fontSize: 12,
+                    whiteSpace: 'nowrap',
+                    borderColor: 'rgba(255, 255, 255, 0.22)',
+                    background: 'rgba(255, 255, 255, 0.08)',
+                    color: '#ffffff',
+                    flexShrink: 0
+                  }}
+                >
+                  <Layers size={13} style={{ color: '#ff4da6' }} />
+                  <span>选卡</span>
                 </button>
               )}
             </>

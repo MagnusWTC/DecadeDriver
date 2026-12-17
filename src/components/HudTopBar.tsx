@@ -14,7 +14,9 @@ import {
   Mic,
   MicOff,
   ChevronDown,
-  Square
+  Square,
+  SlidersHorizontal,
+  X
 } from 'lucide-react';
 import { CameraPreset, DeviceMode } from '../types/rider';
 import { BGM_TRACKS, BgmTrackId } from '../audio/soundEngine';
@@ -80,6 +82,7 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
 }) => {
   const [bgmMenuOpen, setBgmMenuOpen] = useState(false);
   const [comboMenuOpen, setComboMenuOpen] = useState(false);
+  const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
   const activeTrack = BGM_TRACKS.find((t) => t.id === bgmTrackId) ?? BGM_TRACKS[0];
 
   const renderBgmMenu = () => {
@@ -253,7 +256,7 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
           pointerEvents: 'none'
         }}
       >
-        {/* Row 1: Compact Brand + Edition Toggle + Sound Icons */}
+        {/* Single sleek top bar: never overflows, never blocks the 3D belt */}
         <div
           className="hud-glass"
           style={{
@@ -262,208 +265,257 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: 6,
-            padding: '6px 8px',
+            padding: '5px 7px',
             borderRadius: 12
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
-            <div
-              className="decade-barcode-bar"
-              style={{ width: 16, height: 20, borderRadius: 3, flexShrink: 0 }}
-            />
-            <span
-              className="font-display"
-              style={{
-                fontSize: 12,
-                fontWeight: 900,
-                letterSpacing: '0.06em',
-                color: '#ffffff',
-                whiteSpace: 'nowrap'
-              }}
-            >
-              DECADE
-            </span>
-
-            {/* White / Neo / K-Touch / K-Touch 21 compact pill */}
-            <div
-              style={{
-                display: 'flex',
-                background: 'rgba(0,0,0,0.5)',
-                borderRadius: 7,
-                padding: 2,
-                gap: 2
-              }}
-            >
-              {(
-                [
-                  { id: 'CLASSIC', label: '白帝', bg: 'rgba(241, 245, 249, 0.94)', fg: '#0f172a' },
-                  { id: 'NEO', label: '品红', bg: 'linear-gradient(135deg, #e60064, #b8004f)', fg: '#ffffff' },
-                  { id: 'KTOUCH', label: '神主', bg: 'linear-gradient(135deg, #0284c7, #2563eb)', fg: '#ffffff' },
-                  { id: 'KTOUCH_21', label: '21', bg: 'linear-gradient(135deg, #d97706, #e60064)', fg: '#ffffff' }
-                ] as const
-              ).map((m) => {
-                const active = deviceMode === m.id;
-                return (
-                  <button
-                    key={m.id}
-                    className="btn-tactile"
-                    onClick={() => onDeviceModeChange(m.id)}
-                    style={{
-                      padding: '3px 5px',
-                      fontSize: 10,
-                      whiteSpace: 'nowrap',
-                      border: 'none',
-                      borderRadius: 5,
-                      background: active ? m.bg : 'transparent',
-                      color: active ? m.fg : '#94a3b8'
-                    }}
-                  >
-                    {m.label}
-                  </button>
-                );
-              })}
-            </div>
+          {/* Left: 4 Belt Mode Switcher (白帝 / 品红 / 神主 / 21) with guaranteed space */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              background: 'rgba(0,0,0,0.48)',
+              borderRadius: 8,
+              padding: 2,
+              gap: 2,
+              minWidth: 0,
+              flex: '1 1 auto'
+            }}
+          >
+            {(
+              [
+                { id: 'CLASSIC', label: '白帝', bg: 'rgba(241, 245, 249, 0.95)', fg: '#0f172a' },
+                { id: 'NEO', label: '品红', bg: 'linear-gradient(135deg, #e60064, #b8004f)', fg: '#ffffff' },
+                { id: 'KTOUCH', label: '神主', bg: 'linear-gradient(135deg, #0284c7, #2563eb)', fg: '#ffffff' },
+                { id: 'KTOUCH_21', label: '神主21', bg: 'linear-gradient(135deg, #d97706, #e60064)', fg: '#ffffff' }
+              ] as const
+            ).map((m) => {
+              const active = deviceMode === m.id;
+              return (
+                <button
+                  key={m.id}
+                  className="btn-tactile"
+                  onClick={() => onDeviceModeChange(m.id)}
+                  style={{
+                    flex: 1,
+                    padding: '5px 4px',
+                    fontSize: 11,
+                    fontWeight: 700,
+                    whiteSpace: 'nowrap',
+                    border: 'none',
+                    borderRadius: 6,
+                    background: active ? m.bg : 'transparent',
+                    color: active ? m.fg : '#94a3b8'
+                  }}
+                >
+                  {m.label}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Compact Audio, Theater, Camera & Zen controls */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 3, flexShrink: 0 }}>
+          {/* Right: 3 clean essential icons (BGM / Tools Menu / Pure Mode) */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
             <button
               className={`btn-tactile ${bgmPlaying ? 'btn-magenta' : ''}`}
               onClick={() => {
                 setComboMenuOpen(false);
+                setMobileToolsOpen(false);
                 setBgmMenuOpen((o) => !o);
               }}
               aria-label="选择战斗BGM与处刑曲"
-              style={{ padding: '5px 6px', fontSize: 10.5, gap: 3, whiteSpace: 'nowrap' }}
+              style={{ padding: '6px 7px', fontSize: 11, gap: 3, whiteSpace: 'nowrap' }}
             >
-              <Music size={12} />
-              <span>{bgmPlaying ? activeTrack.shortLabel : 'BGM'}</span>
+              <Music size={13} />
             </button>
+            {!hudHidden && (
+              <button
+                className={`btn-tactile ${mobileToolsOpen || activeComboId ? 'btn-cyan' : ''}`}
+                onClick={() => {
+                  setBgmMenuOpen(false);
+                  setComboMenuOpen(false);
+                  setMobileToolsOpen((o) => !o);
+                }}
+                aria-label="视角与更多工具"
+                style={{ padding: '6px 7px', fontSize: 11 }}
+              >
+                {mobileToolsOpen ? <X size={13} /> : <SlidersHorizontal size={13} />}
+              </button>
+            )}
             <button
-              className={`btn-tactile ${activeComboId ? 'btn-magenta' : ''}`}
+              className="btn-tactile"
               onClick={() => {
+                setMobileToolsOpen(false);
                 setBgmMenuOpen(false);
-                setComboMenuOpen((o) => !o);
+                setComboMenuOpen(false);
+                onToggleHud();
               }}
-              aria-label="剧版连招剧场"
-              style={{
-                padding: '5px 6px',
-                color: activeComboId ? '#ffffff' : '#facc15'
-              }}
-            >
-              <Clapperboard size={13} />
-            </button>
-            <button
-              className="btn-tactile"
-              onClick={onCapturePhoto}
-              aria-label="门矢士相机拍照"
-              style={{ padding: '5px 6px', color: '#38bdf8' }}
-            >
-              <Aperture size={13} />
-            </button>
-            <button
-              className="btn-tactile"
-              onClick={onPlayQuote}
-              aria-label="台词"
-              style={{ padding: '5px 6px', color: '#ff5ca1' }}
-            >
-              <MessageSquareQuote size={13} />
-            </button>
-            <button
-              className="btn-tactile"
-              onClick={onToggleVoice}
-              aria-label="唱名"
-              style={{
-                padding: '5px 6px',
-                color: voiceEnabled ? '#38bdf8' : '#64748b'
-              }}
-            >
-              {voiceEnabled ? <Mic size={13} /> : <MicOff size={13} />}
-            </button>
-            <button
-              className="btn-tactile"
-              onClick={onToggleMute}
-              aria-label="静音"
-              style={{
-                padding: '5px 6px',
-                color: muted ? '#ef4444' : '#f8fafc'
-              }}
-            >
-              {muted ? <VolumeX size={13} /> : <Volume2 size={13} />}
-            </button>
-            <button
-              className="btn-tactile"
-              onClick={onToggleHud}
               aria-label="纯净模式"
-              style={{ padding: '5px 6px' }}
+              style={{ padding: '6px 7px' }}
             >
               {hudHidden ? <Eye size={13} /> : <EyeOff size={13} />}
             </button>
           </div>
         </div>
 
-        {/* Row 2: Slim horizontal Camera Presets bar */}
-        {!hudHidden && (
-          <div
-            className="hud-glass no-scrollbar"
-            style={{
-              pointerEvents: 'auto',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 4,
-              padding: '4px 6px',
-              borderRadius: 10,
-              overflowX: 'auto'
-            }}
-          >
-            <Camera size={13} style={{ color: '#94a3b8', flexShrink: 0, marginLeft: 3 }} />
-            <div style={{ display: 'flex', gap: 4, flex: 1, justifyContent: 'space-around' }}>
-              {CAMERA_OPTIONS.map((cam) => {
-                const active = cameraPreset === cam.id;
-                return (
+        {/* Collapsible Mobile Tools Popover (Cameras, Cinematic, Theater, Photo, Quotes, Audio) */}
+        {!hudHidden && mobileToolsOpen && (
+          <>
+            <div
+              onClick={() => setMobileToolsOpen(false)}
+              style={{
+                position: 'fixed',
+                inset: 0,
+                zIndex: 55,
+                pointerEvents: 'auto'
+              }}
+            />
+            <div
+              className="hud-glass"
+              style={{
+                position: 'fixed',
+                top: 'calc(max(8px, env(safe-area-inset-top)) + 48px)',
+                left: 8,
+                right: 8,
+                zIndex: 58,
+                pointerEvents: 'auto',
+                borderRadius: 14,
+                padding: 10,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 10,
+                background: 'rgba(10, 11, 19, 0.95)',
+                borderColor: 'rgba(255, 31, 122, 0.35)'
+              }}
+            >
+              {/* Camera Angles */}
+              <div>
+                <div
+                  style={{
+                    fontSize: 10,
+                    color: '#94a3b8',
+                    marginBottom: 6,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between'
+                  }}
+                >
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                    <Camera size={12} /> 视角切换
+                  </span>
                   <button
-                    key={cam.id}
                     className="btn-tactile"
-                    onClick={() => onCameraPreset(cam.id)}
+                    onClick={onToggleCinematic}
                     style={{
-                      flex: 1,
-                      padding: '4px 6px',
-                      fontSize: 11,
-                      whiteSpace: 'nowrap',
-                      border: active
-                        ? '1px solid rgba(255, 31, 122, 0.65)'
-                        : '1px solid transparent',
-                      background: active ? 'rgba(230, 0, 100, 0.28)' : 'transparent',
-                      color: active ? '#ffffff' : '#94a3b8'
+                      padding: '3px 8px',
+                      fontSize: 10.5,
+                      borderColor: cinematicEnabled
+                        ? 'rgba(34, 211, 238, 0.65)'
+                        : 'rgba(255,255,255,0.12)',
+                      background: cinematicEnabled ? 'rgba(6, 182, 212, 0.25)' : 'transparent',
+                      color: cinematicEnabled ? '#67e8f9' : '#94a3b8'
                     }}
                   >
-                    {cam.short}
+                    {cinematicEnabled ? <Video size={11} /> : <VideoOff size={11} />}
+                    <span>特摄运镜: {cinematicEnabled ? '开' : '关'}</span>
                   </button>
-                );
-              })}
-              <button
-                className="btn-tactile"
-                onClick={onToggleCinematic}
-                aria-label="特摄运镜开关"
-                style={{
-                  flexShrink: 0,
-                  padding: '4px 7px',
-                  fontSize: 10.5,
-                  whiteSpace: 'nowrap',
-                  border: cinematicEnabled
-                    ? '1px solid rgba(34, 211, 238, 0.65)'
-                    : '1px solid rgba(255,255,255,0.1)',
-                  background: cinematicEnabled ? 'rgba(6, 182, 212, 0.25)' : 'transparent',
-                  color: cinematicEnabled ? '#67e8f9' : '#94a3b8'
-                }}
-              >
-                {cinematicEnabled ? <Video size={11} /> : <VideoOff size={11} />}
-                <span>运镜</span>
-              </button>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 5 }}>
+                  {CAMERA_OPTIONS.map((cam) => {
+                    const active = cameraPreset === cam.id;
+                    return (
+                      <button
+                        key={cam.id}
+                        className="btn-tactile"
+                        onClick={() => {
+                          onCameraPreset(cam.id);
+                          setMobileToolsOpen(false);
+                        }}
+                        style={{
+                          padding: '6px 4px',
+                          fontSize: 11,
+                          border: active
+                            ? '1px solid rgba(255, 31, 122, 0.7)'
+                            : '1px solid rgba(255,255,255,0.08)',
+                          background: active ? 'rgba(230, 0, 100, 0.3)' : 'rgba(255,255,255,0.04)',
+                          color: active ? '#ffffff' : '#cbd5e1'
+                        }}
+                      >
+                        {cam.short}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Quick Features Grid */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
+                <button
+                  className={`btn-tactile ${activeComboId ? 'btn-magenta' : ''}`}
+                  onClick={() => {
+                    setMobileToolsOpen(false);
+                    setComboMenuOpen(true);
+                  }}
+                  style={{ padding: '8px 6px', fontSize: 11.5 }}
+                >
+                  <Clapperboard size={13} style={{ color: activeComboId ? '#fff' : '#facc15' }} />
+                  <span>{activeComboId ? '演播中' : '连招剧场'}</span>
+                </button>
+                <button
+                  className="btn-tactile"
+                  onClick={() => {
+                    setMobileToolsOpen(false);
+                    onCapturePhoto();
+                  }}
+                  style={{ padding: '8px 6px', fontSize: 11.5 }}
+                >
+                  <Aperture size={13} style={{ color: '#38bdf8' }} />
+                  <span>门矢士拍照</span>
+                </button>
+                <button
+                  className="btn-tactile"
+                  onClick={() => {
+                    onPlayQuote();
+                    setMobileToolsOpen(false);
+                  }}
+                  style={{ padding: '8px 6px', fontSize: 11.5 }}
+                >
+                  <MessageSquareQuote size={13} style={{ color: '#ff5ca1' }} />
+                  <span>经典台词</span>
+                </button>
+              </div>
+
+              {/* Sound Toggles */}
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+                <button
+                  className="btn-tactile"
+                  onClick={onToggleVoice}
+                  style={{
+                    padding: '7px 8px',
+                    fontSize: 11.5,
+                    color: voiceEnabled ? '#38bdf8' : '#64748b'
+                  }}
+                >
+                  {voiceEnabled ? <Mic size={13} /> : <MicOff size={13} />}
+                  <span>腰带唱名: {voiceEnabled ? '开' : '关'}</span>
+                </button>
+                <button
+                  className="btn-tactile"
+                  onClick={onToggleMute}
+                  style={{
+                    padding: '7px 8px',
+                    fontSize: 11.5,
+                    color: muted ? '#ef4444' : '#f8fafc'
+                  }}
+                >
+                  {muted ? <VolumeX size={13} /> : <Volume2 size={13} />}
+                  <span>声音: {muted ? '已静音' : '开启'}</span>
+                </button>
+              </div>
             </div>
-          </div>
+          </>
         )}
+
         {renderBgmMenu()}
         <ComboTheaterMenu
           isMobile={isMobile}
