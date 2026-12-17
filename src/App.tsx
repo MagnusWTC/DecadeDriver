@@ -2,10 +2,10 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { RIDER_CARDS } from './data/cards';
 import { CameraPreset, DriverEdition, DriverPhase, RiderCard } from './types/rider';
 import { DecadeScene } from './three/DecadeScene';
-import { soundEngine } from './audio/soundEngine';
+import { BgmTrackId, soundEngine } from './audio/soundEngine';
 import { HudTopBar } from './components/HudTopBar';
 import { ControlPanel } from './components/ControlPanel';
-import { RideBooker } from './components/RideBooker';
+import { MobileSwipeCommit, MobileSwipePreview, RideBooker } from './components/RideBooker';
 import { CardInspectorModal } from './components/CardInspectorModal';
 
 interface AnnouncementState {
@@ -23,6 +23,26 @@ interface QuoteToastState {
   key: number;
 }
 
+interface BgmToastState {
+  title: string;
+  subtitle: string;
+  playing: boolean;
+  key: number;
+}
+
+interface FlyingCardState {
+  card: RiderCard;
+  imgUrl: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  tiltX: number;
+  scale: number;
+  opacity: number;
+  glowStrength: number;
+}
+
 export const App: React.FC = () => {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const sceneRef = useRef<DecadeScene | null>(null);
@@ -37,6 +57,7 @@ export const App: React.FC = () => {
   const [muted, setMuted] = useState(false);
   const [voiceEnabled, setVoiceEnabled] = useState(true);
   const [bgmPlaying, setBgmPlaying] = useState(false);
+  const [bgmTrackId, setBgmTrackId] = useState<BgmTrackId>('ride_the_wind');
   const [hudHidden, setHudHidden] = useState(false);
   const [bookerCollapsed, setBookerCollapsed] = useState(false);
   const [isMobile, setIsMobile] = useState(() =>
@@ -53,12 +74,17 @@ export const App: React.FC = () => {
 
   const [draggingCard, setDraggingCard] = useState<RiderCard | null>(null);
   const [dragHoveringViewport, setDragHoveringViewport] = useState(false);
+  const [mobileSwipePreview, setMobileSwipePreview] = useState<MobileSwipePreview | null>(null);
+  const [flyingCard, setFlyingCard] = useState<FlyingCardState | null>(null);
 
   const [announcement, setAnnouncement] = useState<AnnouncementState | null>(null);
   const [quoteToast, setQuoteToast] = useState<QuoteToastState | null>(null);
+  const [bgmToast, setBgmToast] = useState<BgmToastState | null>(null);
 
   const announceTimerRef = useRef<number | null>(null);
   const quoteTimerRef = useRef<number | null>(null);
+  const bgmToastTimerRef = useRef<number | null>(null);
+  const flyingRafRef = useRef<number | null>(null);
 
   const showAnnouncement = useCallback((title: string, subtitle: string, color: string) => {
     setAnnouncement({ title, subtitle, color, key: Date.now() });
@@ -68,11 +94,43 @@ export const App: React.FC = () => {
     }, 3400);
   }, []);
 
-  const handleToggleBgm = useCallback(() => {
-    soundEngine.unlock();
-    const playing = soundEngine.toggleBgm();
-    setBgmPlaying(playing);
+  const showBgmToast = useCallback((title: string, subtitle: string, playing: boolean) => {
+    setBgmToast({ title, subtitle, playing, key: Date.now() });
+    if (bgmToastTimerRef.current) window.clearTimeout(bgmToastTimerRef.current);
+    bgmToastTimerRef.current = window.setTimeout(() => {
+      setBgmToast(null);
+    }, 2600);
   }, []);
+
+  const handleSelectBgmTrack = useCallback((trackId: BgmTrackId) => {
+    soundEngine.unlock();
+    const res = soundEngine.selectBgmTrack(trackId);
+    setBgmPlaying(res.playing);
+    setBgmTrackId(res.track.id);
+    showBgmToast(
+      res.playing ? `♪ ${res.track.title}` : 'BGM 已停止',
+      res.playing ? res.track.subtitle : '随时点击顶部 BGM 按钮再次播放',
+      res.playing
+    );
+  }, [showBgmToast]);
+
+  const handleStopBgm = useCallback(() => {
+    soundEngine.stopBgm();
+    setBgmPlaying(false);
+    showBgmToast('BGM 已停止', '已关闭背景音乐', false);
+  }, [showBgmToast]);
+
+  const handleCycleBgm = useCallback(() => {
+    soundEngine.unlock();
+    const res = soundEngine.cycleBgmTrack();
+    setBgmPlaying(res.playing);
+    setBgmTrackId(res.track.id);
+    showBgmToast(
+      res.playing ? `♪ ${res.track.title}` : 'BGM 已停止',
+      res.playing ? res.track.subtitle : '已关闭背景音乐',
+      res.playing
+    );
+  }, [showBgmToast]);
 
   const handlePlayQuote = useCallback(() => {
     soundEngine.unlock();
@@ -92,19 +150,20 @@ export const App: React.FC = () => {
       onPhaseChange: (p) => setPhase(p),
       onCardChange: (c) => setLoadedCard(c),
       onEditionChange: (ed) => setEdition(ed),
-      onCsmBgmClick: () => handleToggleBgm(),
+      onCsmBgmClick: () => handleCycleBgm(),
       onCsmVoiceClick: () => handlePlayQuote(),
       onAnnouncement: (title, subtitle, color) => showAnnouncement(title, subtitle, color)
     });
     sceneRef.current = scene;
 
     return () => {
+      if (flyingRafRef.current) cancelAnimationFrame(flyingRafRef.current);
       scene.dispose();
       sceneRef.current = null;
       soundEngine.stopStandbyLoop();
       soundEngine.stopBgm();
     };
-  }, [handlePlayQuote, handleToggleBgm, showAnnouncement]);
+  }, [handlePlayQuote, handleCycleBgm, showAnnouncement]);
 
   // Actions
   const handleEditionChange = useCallback((ed: DriverEdition) => {
@@ -131,6 +190,76 @@ export const App: React.FC = () => {
     soundEngine.unlock();
     setSelectedCard(card);
     sceneRef.current?.insertCard(card, false);
+  }, []);
+
+  /**
+   * Mobile swipe-up card launch: opens belt immediately if closed, smoothly flies the card
+   * from the user's thumb up to the exact projected 3D slot entry above the Decadriver,
+   * and hands off seamlessly to the full 3D physical slide-in animation!
+   */
+  const handleMobileSwipeCommit = useCallback((commit: MobileSwipeCommit) => {
+    soundEngine.unlock();
+    soundEngine.playCardDraw();
+    setSelectedCard(commit.card);
+    setMobileSwipePreview(null);
+
+    if (flyingRafRef.current) {
+      cancelAnimationFrame(flyingRafRef.current);
+      flyingRafRef.current = null;
+    }
+
+    const scene = sceneRef.current;
+    if (!scene) return;
+
+    // Begin opening the belt immediately so the slot is ready right when the card arrives!
+    scene.prepareOpenForSwipe();
+
+    const startTime = performance.now();
+    const duration = 360;
+    const startX = commit.x;
+    const startY = commit.y;
+    const startW = commit.width;
+    const startH = commit.height;
+    const aspect = startH / Math.max(1, startW);
+
+    const step = (now: number) => {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      // Cubic ease-out with subtle heroic upward arc toward the top slot lip
+      const ease = 1 - Math.pow(1 - t, 3);
+      const arcBoost = Math.sin(t * Math.PI) * 26;
+
+      // Live projection tracks the exact 3D slot entry even if user adjusts camera
+      const target = scene.getCardSlotEntryScreenPos();
+      const x = startX + (target.x - startX) * ease;
+      const y = startY + (target.y - startY) * ease - arcBoost;
+      const width = startW + (target.cardWidthPx - startW) * ease;
+      const height = width * aspect;
+      const tiltX = -14 * Math.sin(t * Math.PI * 0.85);
+
+      if (t < 1) {
+        setFlyingCard({
+          card: commit.card,
+          imgUrl: commit.imgUrl,
+          x,
+          y,
+          width,
+          height,
+          tiltX,
+          scale: 1 + Math.sin(t * Math.PI) * 0.12,
+          opacity: 1,
+          glowStrength: 0.65 + 0.35 * Math.sin(t * Math.PI)
+        });
+        flyingRafRef.current = requestAnimationFrame(step);
+      } else {
+        flyingRafRef.current = null;
+        setFlyingCard(null);
+        // Exact frame handoff to 3D card mesh at y=2.68 sliding all the way down into the slot!
+        scene.insertCardFromSwipe(commit.card, false);
+      }
+    };
+
+    flyingRafRef.current = requestAnimationFrame(step);
   }, []);
 
   const handleAutoHenshin = useCallback((card?: RiderCard) => {
@@ -175,7 +304,7 @@ export const App: React.FC = () => {
       } else if (e.key === 'e' || e.key === 'E') {
         handleEjectCard();
       } else if (e.key === 'b' || e.key === 'B') {
-        handleToggleBgm();
+        handleCycleBgm();
       } else if (e.key === 'v' || e.key === 'V') {
         handlePlayQuote();
       } else if (e.key >= '1' && e.key <= '9') {
@@ -188,7 +317,7 @@ export const App: React.FC = () => {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [phase, handleOpenDriver, handleCloseDriver, handleEjectCard, handleToggleBgm, handlePlayQuote]);
+  }, [phase, handleOpenDriver, handleCloseDriver, handleEjectCard, handleCycleBgm, handlePlayQuote]);
 
   // Drag & Drop Card directly onto 3D Decadriver Viewport!
   const handleViewportDragOver = (e: React.DragEvent) => {
@@ -288,11 +417,156 @@ export const App: React.FC = () => {
         voiceEnabled={voiceEnabled}
         onToggleVoice={handleToggleVoice}
         bgmPlaying={bgmPlaying}
-        onToggleBgm={handleToggleBgm}
+        bgmTrackId={bgmTrackId}
+        onSelectBgmTrack={handleSelectBgmTrack}
+        onStopBgm={handleStopBgm}
         onPlayQuote={handlePlayQuote}
         hudHidden={hudHidden}
         onToggleHud={() => setHudHidden((h) => !h)}
       />
+
+      {/* Mobile Swipe-Up Live Drag Preview (unclipped full-screen overlay) */}
+      {mobileSwipePreview && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 45,
+            pointerEvents: 'none'
+          }}
+        >
+          {/* Subtle vertical slot guidance glow when ready to insert */}
+          {mobileSwipePreview.ready && (
+            <div
+              style={{
+                position: 'fixed',
+                inset: 0,
+                background: `radial-gradient(circle at 50% 34%, ${mobileSwipePreview.card.glowColor}2c 0%, transparent 52%)`
+              }}
+            />
+          )}
+          <div
+            style={{
+              position: 'fixed',
+              left: mobileSwipePreview.x,
+              top: mobileSwipePreview.y,
+              width: mobileSwipePreview.width,
+              height: mobileSwipePreview.height,
+              transform: `translate(-50%, -50%) perspective(700px) rotateX(${-10 * mobileSwipePreview.progress}deg) scale(${1.06 + mobileSwipePreview.progress * 0.14})`,
+              borderRadius: 9,
+              padding: 2.5,
+              background: `linear-gradient(135deg, ${mobileSwipePreview.card.glowColor}, #ffffff)`,
+              boxShadow: mobileSwipePreview.ready
+                ? `0 14px 36px ${mobileSwipePreview.card.glowColor}cc, 0 0 26px ${mobileSwipePreview.card.glowColor}`
+                : `0 10px 26px rgba(0,0,0,0.65), 0 0 18px ${mobileSwipePreview.card.glowColor}88`
+            }}
+          >
+            <img
+              src={mobileSwipePreview.imgUrl}
+              alt={mobileSwipePreview.card.nameEn}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                borderRadius: 7,
+                display: 'block'
+              }}
+            />
+            <div
+              className="font-display"
+              style={{
+                position: 'absolute',
+                bottom: 'calc(100% + 10px)',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                whiteSpace: 'nowrap',
+                padding: '4px 10px',
+                borderRadius: 999,
+                fontSize: 11,
+                fontWeight: 800,
+                background: mobileSwipePreview.ready
+                  ? 'rgba(230, 0, 100, 0.92)'
+                  : 'rgba(10, 11, 20, 0.88)',
+                color: '#ffffff',
+                border: `1px solid ${mobileSwipePreview.ready ? '#ff85b8' : mobileSwipePreview.card.glowColor}`,
+                boxShadow: `0 0 16px ${mobileSwipePreview.card.glowColor}88`
+              }}
+            >
+              {mobileSwipePreview.ready
+                ? `↑ 松手插入：${mobileSwipePreview.card.nameCn}`
+                : '↑ 上滑自动插入腰带'}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Mobile Swipe-Up Arc-to-Slot Flying Card Overlay */}
+      {flyingCard && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 46,
+            pointerEvents: 'none'
+          }}
+        >
+          <div
+            style={{
+              position: 'fixed',
+              left: flyingCard.x,
+              top: flyingCard.y,
+              width: flyingCard.width,
+              height: flyingCard.height,
+              opacity: flyingCard.opacity,
+              transform: `translate(-50%, -50%) perspective(800px) rotateX(${flyingCard.tiltX}deg) scale(${flyingCard.scale})`,
+              borderRadius: 8,
+              padding: 2,
+              background: `linear-gradient(160deg, ${flyingCard.card.glowColor}, #ffffff)`,
+              boxShadow: `0 18px 42px ${flyingCard.card.glowColor}bb, 0 0 ${Math.round(30 * flyingCard.glowStrength)}px ${flyingCard.card.glowColor}`
+            }}
+          >
+            <img
+              src={flyingCard.imgUrl}
+              alt={flyingCard.card.nameEn}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                borderRadius: 6,
+                display: 'block'
+              }}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* BGM / Execution Theme Toast */}
+      {bgmToast && !announcement && (
+        <div
+          key={bgmToast.key}
+          className="hud-glass animate-announce"
+          style={{
+            position: 'fixed',
+            top: isMobile ? 96 : 84,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            zIndex: 37,
+            pointerEvents: 'none',
+            padding: isMobile ? '6px 14px' : '8px 20px',
+            borderRadius: 999,
+            borderColor: bgmToast.playing ? 'rgba(255, 31, 122, 0.65)' : 'rgba(148, 163, 184, 0.4)',
+            textAlign: 'center',
+            maxWidth: '90vw'
+          }}
+        >
+          <div style={{ fontSize: isMobile ? 12 : 13, fontWeight: 800, color: '#ffffff' }}>
+            {bgmToast.title}
+          </div>
+          <div style={{ fontSize: isMobile ? 10 : 11, color: '#ff85b8', marginTop: 1 }}>
+            {bgmToast.subtitle}
+          </div>
+        </div>
+      )}
 
       {/* Dramatic Tokusatsu Henshin / Attack Announcement Banner */}
       {announcement && (
@@ -402,6 +676,9 @@ export const App: React.FC = () => {
               setDraggingCard(null);
               setDragHoveringViewport(false);
             }}
+            mobileSwipingCardId={mobileSwipePreview?.card.id ?? flyingCard?.card.id ?? null}
+            onMobileSwipeMove={setMobileSwipePreview}
+            onMobileSwipeCommit={handleMobileSwipeCommit}
           />
         </>
       )}

@@ -1,10 +1,11 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronDown,
   ChevronUp,
   Eye,
   Sparkles,
   ArrowDownToLine,
+  ArrowUp,
   Search,
   X
 } from 'lucide-react';
@@ -12,6 +13,26 @@ import { CardCategory, CardEra, RiderCard } from '../types/rider';
 import { CATEGORY_LABELS, ERA_LABELS } from '../data/cards';
 import { getCardFrontDataUrl } from '../textures/cardTexture';
 import { soundEngine } from '../audio/soundEngine';
+
+export interface MobileSwipePreview {
+  card: RiderCard;
+  imgUrl: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  progress: number;
+  ready: boolean;
+}
+
+export interface MobileSwipeCommit {
+  card: RiderCard;
+  imgUrl: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
 
 interface RideBookerProps {
   isMobile: boolean;
@@ -26,6 +47,9 @@ interface RideBookerProps {
   onInspectCard: (card: RiderCard) => void;
   onDragStartCard: (card: RiderCard) => void;
   onDragEndCard: () => void;
+  mobileSwipingCardId: string | null;
+  onMobileSwipeMove: (preview: MobileSwipePreview | null) => void;
+  onMobileSwipeCommit: (commit: MobileSwipeCommit) => void;
 }
 
 const FILTER_TABS: ('ALL' | CardCategory)[] = [
@@ -58,13 +82,174 @@ export const RideBooker: React.FC<RideBookerProps> = ({
   onAutoHenshinCard,
   onInspectCard,
   onDragStartCard,
-  onDragEndCard
+  onDragEndCard,
+  mobileSwipingCardId,
+  onMobileSwipeMove,
+  onMobileSwipeCommit
 }) => {
   const [filter, setFilter] = useState<'ALL' | CardCategory>('ALL');
   const [eraFilter, setEraFilter] = useState<'ALL' | CardEra>('ALL');
   const [onlyOriginalVoice, setOnlyOriginalVoice] = useState(false);
   const [search, setSearch] = useState('');
   const [showMobileSearch, setShowMobileSearch] = useState(false);
+
+  const stripRef = useRef<HTMLDivElement | null>(null);
+  const suppressClickUntilRef = useRef(0);
+  const swipeRef = useRef<{
+    card: RiderCard;
+    imgUrl: string;
+    source: 'touch' | 'pointer';
+    pointerId: number;
+    startX: number;
+    startY: number;
+    startTime: number;
+    rect: DOMRect;
+    mode: 'PENDING' | 'SCROLL' | 'SWIPE_UP';
+    lastX: number;
+    lastY: number;
+    lastDy: number;
+    ready: boolean;
+  } | null>(null);
+
+  const callbacksRef = useRef({ onSelectCard, onMobileSwipeMove, onMobileSwipeCommit });
+  callbacksRef.current = { onSelectCard, onMobileSwipeMove, onMobileSwipeCommit };
+
+  // Unified mobile swipe-up handler: uses non-passive touchmove on touchscreens (blocking vertical bounce
+  // while keeping native horizontal scrolling) + pointer events fallback for mouse/stylus in narrow viewports.
+  useEffect(() => {
+    const el = stripRef.current;
+    if (!isMobile || !el) return;
+
+    const processMove = (clientX: number, clientY: number, preventScroll?: () => void) => {
+      const s = swipeRef.current;
+      if (!s) return;
+
+      const dx = clientX - s.startX;
+      const dy = clientY - s.startY;
+
+      if (s.mode === 'PENDING') {
+        if (Math.hypot(dx, dy) < 8) return;
+        if (dy < 0 && Math.abs(dy) >= Math.abs(dx) * 1.1) {
+          s.mode = 'SWIPE_UP';
+          soundEngine.unlock();
+          callbacksRef.current.onSelectCard(s.card);
+        } else {
+          s.mode = 'SCROLL';
+          return;
+        }
+      }
+
+      if (s.mode === 'SWIPE_UP') {
+        preventScroll?.();
+        const lift = Math.max(0, -dy);
+        const curX = s.rect.left + s.rect.width / 2 + dx * 0.45;
+        const curY = s.rect.top + s.rect.height / 2 - lift;
+        const progress = Math.min(1, lift / 74);
+        const ready = lift >= 36;
+
+        s.lastX = curX;
+        s.lastY = curY;
+        s.lastDy = dy;
+        s.ready = ready;
+
+        callbacksRef.current.onMobileSwipeMove({
+          card: s.card,
+          imgUrl: s.imgUrl,
+          x: curX,
+          y: curY,
+          width: s.rect.width,
+          height: s.rect.height,
+          progress,
+          ready
+        });
+      }
+    };
+
+    const processEnd = () => {
+      const s = swipeRef.current;
+      swipeRef.current = null;
+      if (!s || s.mode !== 'SWIPE_UP') return;
+
+      suppressClickUntilRef.current = performance.now() + 380;
+      const dt = Math.max(16, performance.now() - s.startTime);
+      const lift = Math.max(0, -s.lastDy);
+      const velocity = lift / dt;
+
+      if (s.ready || (lift >= 18 && velocity >= 0.32)) {
+        callbacksRef.current.onMobileSwipeCommit({
+          card: s.card,
+          imgUrl: s.imgUrl,
+          x: s.lastX,
+          y: s.lastY,
+          width: s.rect.width,
+          height: s.rect.height
+        });
+      } else {
+        callbacksRef.current.onMobileSwipeMove(null);
+      }
+    };
+
+    const processCancel = () => {
+      if (swipeRef.current?.mode === 'SWIPE_UP') {
+        callbacksRef.current.onMobileSwipeMove(null);
+      }
+      swipeRef.current = null;
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (!swipeRef.current || swipeRef.current.source !== 'touch') return;
+      if (!e.touches || e.touches.length === 0) return;
+      const touch = e.touches[0];
+      processMove(touch.clientX, touch.clientY, () => {
+        if (e.cancelable) e.preventDefault();
+      });
+    };
+
+    const handleTouchEnd = () => {
+      if (!swipeRef.current || swipeRef.current.source !== 'touch') return;
+      processEnd();
+    };
+
+    const handleTouchCancel = () => {
+      if (!swipeRef.current || swipeRef.current.source !== 'touch') return;
+      processCancel();
+    };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (!swipeRef.current || swipeRef.current.source !== 'pointer') return;
+      if (e.pointerId !== swipeRef.current.pointerId) return;
+      processMove(e.clientX, e.clientY, () => {
+        if (e.cancelable) e.preventDefault();
+      });
+    };
+
+    const handlePointerUp = (e: PointerEvent) => {
+      if (!swipeRef.current || swipeRef.current.source !== 'pointer') return;
+      if (e.pointerId !== swipeRef.current.pointerId) return;
+      processEnd();
+    };
+
+    const handlePointerCancel = (e: PointerEvent) => {
+      if (!swipeRef.current || swipeRef.current.source !== 'pointer') return;
+      if (e.pointerId !== swipeRef.current.pointerId) return;
+      processCancel();
+    };
+
+    el.addEventListener('touchmove', handleTouchMove, { passive: false });
+    el.addEventListener('touchend', handleTouchEnd, { passive: true });
+    el.addEventListener('touchcancel', handleTouchCancel, { passive: true });
+    window.addEventListener('pointermove', handlePointerMove, { passive: false });
+    window.addEventListener('pointerup', handlePointerUp);
+    window.addEventListener('pointercancel', handlePointerCancel);
+    return () => {
+      el.removeEventListener('touchmove', handleTouchMove);
+      el.removeEventListener('touchend', handleTouchEnd);
+      el.removeEventListener('touchcancel', handleTouchCancel);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerUp);
+      window.removeEventListener('pointercancel', handlePointerCancel);
+    };
+  }, [isMobile, collapsed]);
 
   const visibleCards = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -127,6 +312,27 @@ export const RideBooker: React.FC<RideBookerProps> = ({
               <span style={{ fontSize: 11, color: '#94a3b8', whiteSpace: 'nowrap' }}>
                 ({visibleCards.length})
               </span>
+              {!collapsed && (
+                <span
+                  className="swipe-hint-pill"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 2,
+                    fontSize: 10,
+                    fontWeight: 700,
+                    color: '#ff85b8',
+                    background: 'rgba(230, 0, 100, 0.16)',
+                    border: '1px solid rgba(255, 31, 122, 0.35)',
+                    borderRadius: 999,
+                    padding: '1px 7px',
+                    whiteSpace: 'nowrap'
+                  }}
+                >
+                  <ArrowUp size={10} />
+                  <span>上滑插卡</span>
+                </span>
+              )}
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
@@ -493,12 +699,14 @@ export const RideBooker: React.FC<RideBookerProps> = ({
       {/* Scrollable Real Official TV Rider Card Strip */}
       {!collapsed && (
         <div
+          ref={stripRef}
           className={isMobile ? 'no-scrollbar' : 'booker-scroll'}
           style={{
             display: 'flex',
             gap: isMobile ? 9 : 11,
             overflowX: 'auto',
             WebkitOverflowScrolling: 'touch',
+            touchAction: isMobile ? 'pan-x' : undefined,
             padding: isMobile ? '9px 10px 10px 10px' : '12px 16px 10px 16px',
             alignItems: 'center',
             minHeight: isMobile ? 136 : 162
@@ -512,6 +720,7 @@ export const RideBooker: React.FC<RideBookerProps> = ({
             visibleCards.map((card) => {
               const isSelected = card.id === selectedCard.id;
               const isLoaded = card.id === loadedCardId;
+              const isSwipingOut = isMobile && mobileSwipingCardId === card.id;
               const imgUrl = getCardFrontDataUrl(card);
 
               return (
@@ -527,27 +736,69 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                     onDragStartCard(card);
                   }}
                   onDragEnd={onDragEndCard}
+                  onTouchStart={(e) => {
+                    if (!isMobile || !e.touches || e.touches.length !== 1) return;
+                    const touch = e.touches[0];
+                    const imgBox = (e.currentTarget.firstElementChild as HTMLElement | null) ?? e.currentTarget;
+                    const rect = imgBox.getBoundingClientRect();
+                    swipeRef.current = {
+                      card,
+                      imgUrl,
+                      source: 'touch',
+                      pointerId: -1,
+                      startX: touch.clientX,
+                      startY: touch.clientY,
+                      startTime: performance.now(),
+                      rect,
+                      mode: 'PENDING',
+                      lastX: rect.left + rect.width / 2,
+                      lastY: rect.top + rect.height / 2,
+                      lastDy: 0,
+                      ready: false
+                    };
+                  }}
+                  onPointerDown={(e) => {
+                    if (!isMobile || e.pointerType === 'touch' || e.button !== 0) return;
+                    const imgBox = (e.currentTarget.firstElementChild as HTMLElement | null) ?? e.currentTarget;
+                    const rect = imgBox.getBoundingClientRect();
+                    swipeRef.current = {
+                      card,
+                      imgUrl,
+                      source: 'pointer',
+                      pointerId: e.pointerId,
+                      startX: e.clientX,
+                      startY: e.clientY,
+                      startTime: performance.now(),
+                      rect,
+                      mode: 'PENDING',
+                      lastX: rect.left + rect.width / 2,
+                      lastY: rect.top + rect.height / 2,
+                      lastDy: 0,
+                      ready: false
+                    };
+                  }}
                   onMouseEnter={() => {
                     if (!isMobile) soundEngine.playCardHover();
                   }}
                   onClick={() => {
-                    if (isMobile && isSelected) {
-                      // On mobile, tapping an already-selected card inserts it directly!
-                      onInsertCard(card);
-                    } else {
-                      soundEngine.playCardHover();
-                      onSelectCard(card);
-                    }
+                    if (performance.now() < suppressClickUntilRef.current) return;
+                    soundEngine.playCardHover();
+                    onSelectCard(card);
                   }}
-                  onDoubleClick={() => onInsertCard(card)}
+                  onDoubleClick={() => {
+                    if (!isMobile) onInsertCard(card);
+                  }}
                   className="rider-card-tile"
                   title={`${card.voicePrefix} · ${card.nameCn} (${card.nameEn})`}
                   style={{
                     flexShrink: 0,
                     width: isMobile ? 74 : 92,
-                    cursor: isMobile ? 'pointer' : 'grab',
+                    cursor: isMobile ? 'grab' : 'grab',
+                    touchAction: isMobile ? 'pan-x' : undefined,
                     borderRadius: 9,
                     padding: 2.5,
+                    opacity: isSwipingOut ? 0.22 : 1,
+                    transform: isSwipingOut ? 'scale(0.92)' : undefined,
                     background: isSelected
                       ? `linear-gradient(135deg, ${card.glowColor}, #ffffff)`
                       : 'rgba(255,255,255,0.08)',

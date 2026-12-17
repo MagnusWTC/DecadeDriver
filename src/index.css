@@ -89,12 +89,17 @@ body,
 /* Card hover & foil animation */
 .rider-card-tile {
   position: relative;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, opacity 0.16s ease;
   transform-style: preserve-3d;
 }
-.rider-card-tile:hover {
-  transform: translateY(-10px) scale(1.05);
-  z-index: 10;
+@media (hover: hover) {
+  .rider-card-tile:hover {
+    transform: translateY(-10px) scale(1.05);
+    z-index: 10;
+  }
+  .rider-card-tile:hover::after {
+    opacity: 1;
+  }
 }
 .rider-card-tile::after {
   content: '';
@@ -112,8 +117,18 @@ body,
   transition: opacity 0.25s ease;
   pointer-events: none;
 }
-.rider-card-tile:hover::after {
-  opacity: 1;
+
+@keyframes swipeHintFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.swipe-hint-pill svg {
+  animation: swipeHintFloat 1.5s ease-in-out infinite;
 }
 
 /* Announcement banner animation */

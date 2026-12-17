@@ -56,6 +56,8 @@ export class DecadeScene {
   private cardAnimProgress = 0;
   private cardAnimMode: 'NONE' | 'INSERT' | 'EJECT' = 'NONE';
   private pendingTransformTimer: number | null = null;
+  private insertionToken = 0;
+  private prefixPlayedForCardId: string | null = null;
 
   // Camera transition
   private camLerpActive = false;
@@ -299,8 +301,8 @@ export class DecadeScene {
     }
 
     if (type === 'LENS' && this.phase === 'TRANSFORMED' && this.activeCard) {
-      // Replay Rider transformation cry & shockwave!
-      this.triggerHenshinBlast(this.activeCard);
+      // Replay full Rider transformation cry & shockwave!
+      this.triggerHenshinBlast(this.activeCard, false);
     }
   };
 
@@ -391,18 +393,52 @@ export class DecadeScene {
     this.camLerpActive = true;
   }
 
+  /**
+   * Projects the exact 3D world position above the open Decadriver card slot (where the 3D card begins sliding in)
+   * into 2D screen coordinates + pixel card width, so mobile swipe-up animations hand off seamlessly to the 3D mesh!
+   */
+  public getCardSlotEntryScreenPos(): { x: number; y: number; cardWidthPx: number } {
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    this.driver.root.updateMatrixWorld(true);
+    this.camera.updateMatrixWorld(true);
+
+    // Center of the card at start of 3D slide-in (y = 2.68 above turret center in driver upright space)
+    const entryWorld = new THREE.Vector3(0, 2.68, 0.08).applyMatrix4(this.driver.root.matrixWorld);
+    const rightEdgeWorld = new THREE.Vector3(0.38, 2.68, 0.08).applyMatrix4(this.driver.root.matrixWorld);
+
+    const ndcCenter = entryWorld.clone().project(this.camera);
+    const ndcRight = rightEdgeWorld.clone().project(this.camera);
+
+    const x = rect.left + ((ndcCenter.x + 1) * 0.5) * rect.width;
+    const y = rect.top + ((-ndcCenter.y + 1) * 0.5) * rect.height;
+    const rightX = rect.left + ((ndcRight.x + 1) * 0.5) * rect.width;
+    const cardWidthPx = THREE.MathUtils.clamp(Math.abs(rightX - x) * 2, 52, 130);
+
+    return { x, y, cardWidthPx };
+  }
+
+  /**
+   * Immediately opens the belt (if closed) while a mobile swiped card is flying up toward the slot.
+   */
+  public prepareOpenForSwipe() {
+    if (this.targetOpen < 0.8) {
+      this.openDriver();
+    }
+  }
+
   public openDriver(fromDrag = false) {
     if (this.cardAnimMode !== 'NONE') return;
     const alreadyOpen = this.targetOpen > 0.9 && this.phase !== 'CLOSED' && this.phase !== 'TRANSFORMED';
     if (alreadyOpen && !fromDrag) return;
 
     this.targetOpen = 1;
+    this.prefixPlayedForCardId = null;
     soundEngine.playHandleOpen();
 
+    // TV-accurate: NO ding-ding standby loop when opening the belt!
     if (this.activeCard) {
       this.setPhase('CARD_LOADED');
       this.driver.setLedMode('STANDBY');
-      soundEngine.startStandbyLoop();
     } else {
       this.setPhase('OPEN');
       this.driver.setLedMode('OPEN_READY');
@@ -415,19 +451,20 @@ export class DecadeScene {
     if (alreadyClosed && !fromDrag) return;
 
     this.targetOpen = 0;
-    soundEngine.stopStandbyLoop();
     soundEngine.playHandleClose();
     this.shakeIntensity = 0.085;
 
     if (this.activeCard) {
       this.setPhase('CLOSING');
       const card = this.activeCard;
+      const skipPrefix = this.prefixPlayedForCardId === card.id;
+      this.prefixPlayedForCardId = null;
 
       if (this.pendingTransformTimer) window.clearTimeout(this.pendingTransformTimer);
       this.pendingTransformTimer = window.setTimeout(() => {
         this.setPhase('TRANSFORMED');
-        this.triggerHenshinBlast(card);
-      }, 180);
+        this.triggerHenshinBlast(card, skipPrefix);
+      }, 155);
     } else {
       this.setPhase('CLOSED');
       this.driver.setLedMode('IDLE');
@@ -436,14 +473,14 @@ export class DecadeScene {
     }
   }
 
-  private triggerHenshinBlast(card: RiderCard) {
+  private triggerHenshinBlast(card: RiderCard, skipPrefix = false) {
     const isFinalAttack = card.category === 'FINAL_ATTACK_RIDE';
     this.driver.setCardVisual(card);
     this.driver.setLedMode(isFinalAttack ? 'FINAL_ATTACK' : 'HENSHIN');
     this.accentRimLight.color.set(card.glowColor);
     this.shakeIntensity = isFinalAttack ? 0.16 : 0.11;
 
-    soundEngine.playTransformation(card);
+    soundEngine.playTransformation(card, skipPrefix);
     this.fx.triggerCardFX(card);
 
     if (isFinalAttack) {
@@ -470,22 +507,43 @@ export class DecadeScene {
    */
   public insertCard(card: RiderCard, autoCloseAfter = false) {
     soundEngine.unlock();
+    const myToken = ++this.insertionToken;
 
     // If driver is closed, open first then slide card in
     if (this.targetOpen < 0.8) {
       this.openDriver();
       window.setTimeout(() => {
-        this.performCardInsertion(card, autoCloseAfter);
-      }, 420);
+        if (myToken !== this.insertionToken) return;
+        this.performCardInsertion(card, autoCloseAfter, false, myToken);
+      }, 380);
       return;
     }
 
-    this.performCardInsertion(card, autoCloseAfter);
+    this.performCardInsertion(card, autoCloseAfter, false, myToken);
   }
 
-  private performCardInsertion(card: RiderCard, autoCloseAfter: boolean) {
+  /**
+   * Called at the exact handoff moment after a mobile swipe-up card finishes arcing to the slot entry.
+   */
+  public insertCardFromSwipe(card: RiderCard, autoCloseAfter = false) {
+    soundEngine.unlock();
+    const myToken = ++this.insertionToken;
+    if (this.targetOpen < 0.8) {
+      this.targetOpen = 1;
+      this.driver.setOpenAmount(1);
+    }
+    this.performCardInsertion(card, autoCloseAfter, true, myToken);
+  }
+
+  private performCardInsertion(
+    card: RiderCard,
+    autoCloseAfter: boolean,
+    skipDrawSfx: boolean,
+    myToken: number
+  ) {
     this.removeActiveCardMesh();
     this.activeCard = card;
+    this.prefixPlayedForCardId = null;
     this.callbacks.onCardChange(card);
 
     // Create crisp double-sided 1:1 Bandai CSM 3D Rider Card Mesh (59mm x 86mm ratio)
@@ -523,8 +581,9 @@ export class DecadeScene {
     mesh.castShadow = true;
     mesh.userData = { interactType: 'CARD' };
 
-    // Start positioned cleanly above the top card slot
-    mesh.position.set(0, 2.35, 0);
+    // Start positioned fully outside & above the top card slot for a complete visible slide-in!
+    mesh.position.set(0, 2.68, 0.08);
+    mesh.rotation.x = -0.14;
     this.driver.cardMountGroup.add(mesh);
     this.activeCardMesh = mesh;
 
@@ -535,31 +594,48 @@ export class DecadeScene {
     this.accentRimLight.color.set(card.glowColor);
     this.fx.setThemeColor(card.glowColor);
 
-    soundEngine.playCardDraw();
+    if (!skipDrawSfx) {
+      soundEngine.playCardDraw();
+    }
+
+    // Card engages slot rails & optical barcode reader midway through slide
     window.setTimeout(() => {
+      if (myToken !== this.insertionToken) return;
       soundEngine.playCardInsert(card.barcode);
       this.driver.triggerScanFlash();
-    }, 160);
+    }, 220);
 
     this.cardAnimMode = 'INSERT';
     this.cardAnimProgress = 0;
 
-    // When slide finishes, enter standby beat (or auto-close if Quick Henshin!)
+    // When full slide-in finishes: lock card, announce TV-accurate prefix ("KAMEN RIDE!" etc.),
+    // and stay dramatically SILENT (ZERO ding-ding standby loop!) waiting to slam closed!
     window.setTimeout(() => {
-      if (this.activeCard?.id !== card.id) return;
+      if (myToken !== this.insertionToken || this.activeCard?.id !== card.id) return;
       this.cardAnimMode = 'NONE';
       this.setPhase('CARD_LOADED');
       this.driver.setLedMode('STANDBY');
-      soundEngine.startStandbyLoop();
+      this.driver.triggerScanFlash();
+
+      const didAnnouncePrefix = soundEngine.playCardPrefix(card);
+      if (didAnnouncePrefix) {
+        this.prefixPlayedForCardId = card.id;
+        this.callbacks.onAnnouncement(
+          `${card.voicePrefix}!`,
+          `${card.nameCn} · 合拢腰带触发变身`,
+          card.glowColor
+        );
+      }
 
       if (autoCloseAfter) {
         window.setTimeout(() => {
+          if (myToken !== this.insertionToken) return;
           if (this.activeCard?.id === card.id && this.phase === 'CARD_LOADED') {
             this.closeDriver();
           }
-        }, 950);
+        }, didAnnouncePrefix ? 1020 : 620);
       }
-    }, 620);
+    }, 680);
   }
 
   public ejectCard() {
@@ -572,6 +648,8 @@ export class DecadeScene {
       return;
     }
 
+    this.insertionToken++;
+    this.prefixPlayedForCardId = null;
     soundEngine.playCardEject();
     this.cardAnimMode = 'EJECT';
     this.cardAnimProgress = 0;
@@ -623,15 +701,20 @@ export class DecadeScene {
     // 2. Physical 3D Card Insert / Eject Slide inside the turret
     if (this.activeCardMesh) {
       if (this.cardAnimMode === 'INSERT') {
-        this.cardAnimProgress = Math.min(1, this.cardAnimProgress + dt / 0.58);
-        // Smooth ease-out-cubic slide from y=2.35 down into seated y=0.58
-        const ease = 1 - Math.pow(1 - this.cardAnimProgress, 3);
-        this.activeCardMesh.position.y = THREE.MathUtils.lerp(2.35, 0.58, ease);
-        this.activeCardMesh.position.z = Math.sin(this.cardAnimProgress * Math.PI) * 0.08;
+        this.cardAnimProgress = Math.min(1, this.cardAnimProgress + dt / 0.64);
+        // Smooth physical slide-in from y=2.68 down through the slot rails into seated y=0.58 with subtle latch detent!
+        const t = this.cardAnimProgress;
+        const ease = 1 - Math.pow(1 - t, 3);
+        const latchBump = t > 0.82 ? Math.sin(((t - 0.82) / 0.18) * Math.PI) * -0.045 : 0;
+        this.activeCardMesh.position.y = THREE.MathUtils.lerp(2.68, 0.58, ease) + latchBump;
+        this.activeCardMesh.position.z = THREE.MathUtils.lerp(0.08, 0, Math.min(1, t * 1.45));
+        this.activeCardMesh.rotation.x = THREE.MathUtils.lerp(-0.14, 0, Math.min(1, t * 1.55));
       } else if (this.cardAnimMode === 'EJECT') {
         this.cardAnimProgress = Math.min(1, this.cardAnimProgress + dt / 0.38);
         const ease = this.cardAnimProgress * this.cardAnimProgress;
-        this.activeCardMesh.position.y = THREE.MathUtils.lerp(0.58, 2.65, ease);
+        this.activeCardMesh.position.y = THREE.MathUtils.lerp(0.58, 2.75, ease);
+        this.activeCardMesh.position.z = THREE.MathUtils.lerp(0, 0.06, ease);
+        this.activeCardMesh.rotation.x = THREE.MathUtils.lerp(0, -0.1, ease);
       } else {
         // Seated inside turret: slightly deeper when closed so it hides neatly inside the drum
         const seatedY = THREE.MathUtils.lerp(0.28, 0.58, this.currentOpen);
@@ -640,7 +723,8 @@ export class DecadeScene {
           seatedY,
           dt * 14
         );
-        this.activeCardMesh.position.z = 0;
+        this.activeCardMesh.position.z = THREE.MathUtils.lerp(this.activeCardMesh.position.z, 0, dt * 14);
+        this.activeCardMesh.rotation.x = THREE.MathUtils.lerp(this.activeCardMesh.rotation.x, 0, dt * 14);
       }
     }
 

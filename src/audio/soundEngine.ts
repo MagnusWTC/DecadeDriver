@@ -8,10 +8,49 @@ interface SequenceStep {
   volume?: number;
 }
 
+export type BgmTrackId = 'decade' | 'ride_the_wind' | 'parallel_world';
+
+export interface BgmTrack {
+  id: BgmTrackId;
+  title: string;
+  subtitle: string;
+  shortLabel: string;
+  file: string;
+  gain: number;
+}
+
+export const BGM_TRACKS: BgmTrack[] = [
+  {
+    id: 'decade',
+    title: 'ディケイド (Decade)',
+    subtitle: '假面骑士帝骑 · 经典战斗主题曲',
+    shortLabel: '战斗曲',
+    file: 'decade_bgm.mp3',
+    gain: 0.42
+  },
+  {
+    id: 'ride_the_wind',
+    title: 'Ride the Wind',
+    subtitle: '假面骑士帝骑 · 门矢士处刑曲',
+    shortLabel: '处刑曲',
+    file: 'bgm_ride_the_wind.mp3',
+    gain: 0.4
+  },
+  {
+    id: 'parallel_world',
+    title: 'Parallel World',
+    subtitle: '假面骑士帝骑 · 平行世界处刑配乐',
+    shortLabel: '平行世界',
+    file: 'bgm_parallel_world.mp3',
+    gain: 0.44
+  }
+];
+
 const SOUND_BASE = `${import.meta.env.BASE_URL}sounds/`;
 
 const PRELOAD_FILES = [
   'real_open_close.wav',
+  'real_rotation.mp3',
   'real_card_set.wav',
   'real_card_eject.wav',
   'real_aurora_curtain.wav',
@@ -22,9 +61,7 @@ const PRELOAD_FILES = [
   'real_prefix_far.wav',
   'real_kr_decade.wav',
   'effect_touch.mp3',
-  'effect2.mp3',
   'effect4.mp3',
-  'ring.mp3',
   'attack.mp3',
   'effect_finalform2.mp3',
   'tsukasa_01_toorisugari.mp3',
@@ -43,16 +80,17 @@ class DecadeSoundEngine {
   private loadingCache = new Map<string, Promise<AudioBuffer | null>>();
 
   private activeSequenceSources: AudioBufferSourceNode[] = [];
-  private standbySource: AudioBufferSourceNode | null = null;
   private bgmSource: AudioBufferSourceNode | null = null;
   private quoteSource: AudioBufferSourceNode | null = null;
   private sequenceToken = 0;
+  private bgmToken = 0;
   private quoteToken = 0;
 
   private volume = 0.85;
   private muted = false;
   private voiceEnabled = true;
   private bgmPlaying = false;
+  private currentBgmTrackId: BgmTrackId = 'ride_the_wind';
   private preloaded = false;
   private quoteIndex = 0;
 
@@ -296,78 +334,76 @@ class DecadeSoundEngine {
     void this.playOneShot('real_aurora_curtain.wav', 0.85);
   }
 
-  /** Real CSM belt handle pull open sound */
+  /**
+   * 100% TV/CSM accurate belt handle pull-open mechanical slide & latch sound.
+   * ZERO standby ringing/dinging sound (faithful to the TV show).
+   */
   public playHandleOpen() {
     this.stopActiveSequence();
-    void this.playOneShot('real_open_close.wav', 0.95);
+    void this.playOneShot('real_open_close.wav', 1.0);
   }
 
-  /** Real CSM belt slam close mechanical sound */
+  /**
+   * 100% TV/CSM accurate belt slam-close & 90° central turret rotation lock sound ("ガチャン!").
+   */
   public playHandleClose() {
-    void this.playOneShot('effect2.mp3', 0.9);
+    void this.playOneShot('real_rotation.mp3', 1.0);
   }
 
   public playCardHover() {
-    void this.playOneShot('effect_touch.mp3', 0.25);
+    void this.playOneShot('effect_touch.mp3', 0.22);
   }
 
   public playCardDraw() {
-    void this.playOneShot('effect_touch.mp3', 0.6);
+    void this.playOneShot('effect_touch.mp3', 0.55);
   }
 
-  /** Real CSM Decadriver card insert "ガシャン!" sound */
+  /** Real CSM Decadriver card insert & optical barcode scan "ガシャン!" sound */
   public playCardInsert(_barcode: string) {
     void this.playOneShot('real_card_set.wav', 1.0);
   }
 
-  /** Real CSM card eject / de-transform sound */
+  /** Real CSM card eject / cancel sound */
   public playCardEject() {
-    this.stopStandbyLoop();
     this.stopActiveSequence();
-    void this.playOneShot('real_card_eject.wav', 0.9);
+    void this.playOneShot('real_card_eject.wav', 0.95);
   }
 
-  // ==================== REAL TV STANDBY LOOP (ring.mp3) ====================
-
-  public startStandbyLoop() {
-    this.stopStandbyLoop();
-    const ctx = this.ensureContext();
-    if (!ctx || !this.masterGain) return;
-
-    const myToken = ++this.sequenceToken;
-
-    void this.loadBuffer('ring.mp3').then((buf) => {
-      if (!buf || myToken !== this.sequenceToken) return;
-      this.stopStandbyLoop();
-
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-      src.loop = true;
-
-      const g = ctx.createGain();
-      g.gain.value = 0.72;
-      src.connect(g);
-      g.connect(this.masterGain!);
-
-      src.start(ctx.currentTime);
-      this.standbySource = src;
-    });
-  }
-
+  /** Kept as a safe no-op for cleanup compatibility (TV Decadriver has NO ding-ding standby loop) */
   public stopStandbyLoop() {
-    if (this.standbySource) {
-      try {
-        this.standbySource.stop();
-      } catch {
-        // ignore
-      }
-      this.standbySource = null;
-    }
+    // Intentionally empty: TV Decadriver stays dramatically silent while waiting to close
   }
 
   // ==================== REAL TV MARK OKITA CARD SEQUENCES ====================
 
-  private getCardSequence(card: RiderCard): SequenceStep[] {
+  private hasSplitPrefix(card: RiderCard): boolean {
+    const clips = card.audioClips;
+    return Boolean(clips && clips.length > 1 && clips[0].startsWith('real_prefix_'));
+  }
+
+  /**
+   * 100% TV-accurate card insertion voice prefix:
+   * Immediately announces "KAMEN RIDE!" / "FORM RIDE!" / "ATTACK RIDE!" / "FINAL FORM RIDE!" / "FINAL ATTACK RIDE!"
+   * when the Rider Card locks into the open slot, and preloads the transformation/attack tail clips.
+   * Returns true if the prefix clip was triggered so closeDriver only plays the Rider name + SFX tail.
+   */
+  public playCardPrefix(card: RiderCard): boolean {
+    // Preload all clips for this card immediately so belt-close hits with 0ms delay
+    if (card.audioClips && card.audioClips.length > 0) {
+      card.audioClips.forEach((f) => {
+        void this.loadBuffer(f);
+      });
+    }
+
+    if (!this.voiceEnabled || !this.hasSplitPrefix(card)) {
+      return false;
+    }
+
+    void this.playSequence([{ file: card.audioClips[0], overlap: 0, volume: 1.08 }]);
+    return true;
+  }
+
+  private getCardSequence(card: RiderCard, skipPrefix: boolean): SequenceStep[] {
     // If voice announcer is muted via Mic toggle, play pure TV SFX only
     if (!this.voiceEnabled) {
       if (card.category === 'FINAL_ATTACK_RIDE') {
@@ -379,58 +415,107 @@ class DecadeSoundEngine {
       return [{ file: 'effect_finalform2.mp3', volume: 1.0 }];
     }
 
-    // Use the exact real TV/DX audioClips array bound to this card!
-    const clips = card.audioClips && card.audioClips.length > 0
+    // Use the exact real TV/CSM audioClips array bound to this card!
+    const rawClips = card.audioClips && card.audioClips.length > 0
       ? card.audioClips
-      : ['effect_kamen.mp3', 'effect_raido.mp3', 'effect_decade.mp3', 'effect_finalform2.mp3'];
+      : ['real_prefix_kamenride.wav', 'real_kr_decade.wav'];
+
+    const clips = skipPrefix && this.hasSplitPrefix(card) ? rawClips.slice(1) : rawClips;
 
     return clips.map((file, idx) => {
       const isLast = idx === clips.length - 1;
       const isSecond = idx === 1;
       return {
         file,
-        overlap: idx === 0 ? 0 : isSecond ? 0.08 : isLast ? 0.12 : 0.03,
-        volume: isLast ? 0.98 : 1.08
+        overlap: idx === 0 ? 0 : isSecond ? 0.06 : isLast ? 0.1 : 0.03,
+        volume: isLast ? 1.0 : 1.08
       };
     });
   }
 
-  public playTransformation(card: RiderCard) {
-    this.stopStandbyLoop();
-    const seq = this.getCardSequence(card);
+  public playTransformation(card: RiderCard, prefixAlreadyPlayed = false) {
+    const seq = this.getCardSequence(card, prefixAlreadyPlayed);
     void this.playSequence(seq);
   }
 
-  // ==================== REAL TV DECADE BGM (decade_bgm.mp3) ====================
+  // ==================== REAL TV DECADE BATTLE & EXECUTION BGM ====================
 
-  public toggleBgm(): boolean {
-    if (this.bgmPlaying) {
-      this.stopBgm();
-      return false;
-    }
-    this.startBgm();
-    return true;
+  public getCurrentBgmTrack(): BgmTrack {
+    return BGM_TRACKS.find((t) => t.id === this.currentBgmTrackId) ?? BGM_TRACKS[0];
   }
 
-  public startBgm() {
+  public getCurrentBgmTrackId(): BgmTrackId {
+    return this.currentBgmTrackId;
+  }
+
+  public toggleBgm(): { playing: boolean; track: BgmTrack } {
+    if (this.bgmPlaying) {
+      this.stopBgm();
+      return { playing: false, track: this.getCurrentBgmTrack() };
+    }
+    this.startBgm(this.currentBgmTrackId);
+    return { playing: true, track: this.getCurrentBgmTrack() };
+  }
+
+  /**
+   * Cycles CSM-style through all Battle & Execution tracks:
+   * OFF -> ディケイド (战斗曲) -> Ride the Wind (处刑曲) -> Parallel World (平行世界) -> OFF
+   */
+  public cycleBgmTrack(): { playing: boolean; track: BgmTrack } {
+    if (!this.bgmPlaying) {
+      const first = BGM_TRACKS[0];
+      this.startBgm(first.id);
+      return { playing: true, track: first };
+    }
+    const idx = BGM_TRACKS.findIndex((t) => t.id === this.currentBgmTrackId);
+    if (idx < BGM_TRACKS.length - 1) {
+      const next = BGM_TRACKS[idx + 1];
+      this.startBgm(next.id);
+      return { playing: true, track: next };
+    }
+    this.stopBgm();
+    return { playing: false, track: this.getCurrentBgmTrack() };
+  }
+
+  public selectBgmTrack(trackId: BgmTrackId): { playing: boolean; track: BgmTrack } {
+    if (this.bgmPlaying && this.currentBgmTrackId === trackId) {
+      this.stopBgm();
+      return { playing: false, track: this.getCurrentBgmTrack() };
+    }
+    this.startBgm(trackId);
+    return { playing: true, track: this.getCurrentBgmTrack() };
+  }
+
+  public startBgm(trackId?: BgmTrackId) {
+    if (trackId) {
+      this.currentBgmTrackId = trackId;
+    }
+    const track = this.getCurrentBgmTrack();
+
     this.stopBgm();
     const ctx = this.ensureContext();
     if (!ctx || !this.bgmGain) return;
 
     this.bgmPlaying = true;
-    void this.loadBuffer('decade_bgm.mp3').then((buf) => {
-      if (!buf || !this.bgmPlaying) return;
-      const src = ctx.createBufferSource();
+    const myBgmToken = ++this.bgmToken;
+    this.bgmGain.gain.setTargetAtTime(track.gain, ctx.currentTime, 0.04);
+
+    void this.loadBuffer(track.file).then((buf) => {
+      if (!buf || !this.bgmPlaying || myBgmToken !== this.bgmToken || !this.ctx || !this.bgmGain) {
+        return;
+      }
+      const src = this.ctx.createBufferSource();
       src.buffer = buf;
       src.loop = true;
-      src.connect(this.bgmGain!);
-      src.start(ctx.currentTime);
+      src.connect(this.bgmGain);
+      src.start(this.ctx.currentTime);
       this.bgmSource = src;
     });
   }
 
   public stopBgm() {
     this.bgmPlaying = false;
+    this.bgmToken++;
     if (this.bgmSource) {
       try {
         this.bgmSource.stop();

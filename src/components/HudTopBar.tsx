@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Camera,
   Eye,
@@ -8,9 +8,12 @@ import {
   Volume2,
   VolumeX,
   Mic,
-  MicOff
+  MicOff,
+  ChevronDown,
+  Square
 } from 'lucide-react';
 import { CameraPreset, DriverEdition } from '../types/rider';
+import { BGM_TRACKS, BgmTrackId } from '../audio/soundEngine';
 
 interface HudTopBarProps {
   isMobile: boolean;
@@ -23,7 +26,9 @@ interface HudTopBarProps {
   voiceEnabled: boolean;
   onToggleVoice: () => void;
   bgmPlaying: boolean;
-  onToggleBgm: () => void;
+  bgmTrackId: BgmTrackId;
+  onSelectBgmTrack: (trackId: BgmTrackId) => void;
+  onStopBgm: () => void;
   onPlayQuote: () => void;
   hudHidden: boolean;
   onToggleHud: () => void;
@@ -48,11 +53,158 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
   voiceEnabled,
   onToggleVoice,
   bgmPlaying,
-  onToggleBgm,
+  bgmTrackId,
+  onSelectBgmTrack,
+  onStopBgm,
   onPlayQuote,
   hudHidden,
   onToggleHud
 }) => {
+  const [bgmMenuOpen, setBgmMenuOpen] = useState(false);
+  const activeTrack = BGM_TRACKS.find((t) => t.id === bgmTrackId) ?? BGM_TRACKS[0];
+
+  const renderBgmMenu = () => {
+    if (!bgmMenuOpen) return null;
+    return (
+      <>
+        <div
+          onClick={() => setBgmMenuOpen(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 58,
+            pointerEvents: 'auto'
+          }}
+        />
+        <div
+          className="hud-glass"
+          style={{
+            position: 'fixed',
+            top: isMobile ? 'calc(max(8px, env(safe-area-inset-top)) + 48px)' : 64,
+            right: isMobile ? 8 : 16,
+            width: isMobile ? 236 : 250,
+            borderRadius: 12,
+            padding: 6,
+            zIndex: 60,
+            pointerEvents: 'auto',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 4,
+            background: 'rgba(10, 11, 19, 0.96)',
+            borderColor: 'rgba(255, 31, 122, 0.42)'
+          }}
+        >
+          <div
+            className="font-display"
+            style={{
+              fontSize: 10,
+              color: '#ff6ba9',
+              letterSpacing: '0.12em',
+              padding: '3px 8px 4px',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center'
+            }}
+          >
+            <span>CSM 战斗 &amp; 处刑曲</span>
+            {bgmPlaying && (
+              <button
+                onClick={() => {
+                  onStopBgm();
+                  setBgmMenuOpen(false);
+                }}
+                style={{
+                  background: 'rgba(239, 68, 68, 0.18)',
+                  border: '1px solid rgba(239, 68, 68, 0.45)',
+                  color: '#fca5a5',
+                  borderRadius: 5,
+                  padding: '2px 6px',
+                  fontSize: 10,
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 3
+                }}
+              >
+                <Square size={9} />
+                <span>停止</span>
+              </button>
+            )}
+          </div>
+          {BGM_TRACKS.map((track) => {
+            const isCurrent = bgmPlaying && bgmTrackId === track.id;
+            const isExecution = track.id === 'ride_the_wind';
+            return (
+              <button
+                key={track.id}
+                className="btn-tactile"
+                onClick={() => {
+                  onSelectBgmTrack(track.id);
+                  setBgmMenuOpen(false);
+                }}
+                style={{
+                  width: '100%',
+                  justifyContent: 'space-between',
+                  padding: '7px 9px',
+                  textAlign: 'left',
+                  borderColor: isCurrent
+                    ? '#ff1f7a'
+                    : isExecution
+                      ? 'rgba(255, 31, 122, 0.28)'
+                      : 'rgba(255, 255, 255, 0.08)',
+                  background: isCurrent
+                    ? 'linear-gradient(135deg, rgba(230, 0, 100, 0.36), rgba(184, 0, 79, 0.22))'
+                    : 'rgba(255, 255, 255, 0.03)'
+                }}
+              >
+                <div style={{ minWidth: 0 }}>
+                  <div
+                    style={{
+                      fontSize: 12,
+                      fontWeight: 700,
+                      color: isCurrent ? '#ffffff' : '#f1f5f9',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 5
+                    }}
+                  >
+                    <span>{track.title}</span>
+                    {isExecution && (
+                      <span
+                        style={{
+                          fontSize: 9,
+                          padding: '1px 5px',
+                          borderRadius: 4,
+                          background: 'rgba(255, 31, 122, 0.28)',
+                          color: '#ff94c2',
+                          border: '1px solid rgba(255, 31, 122, 0.5)'
+                        }}
+                      >
+                        处刑曲
+                      </span>
+                    )}
+                  </div>
+                  <div style={{ fontSize: 10, color: '#94a3b8', marginTop: 1 }}>
+                    {track.subtitle}
+                  </div>
+                </div>
+                <span
+                  style={{
+                    fontSize: 10,
+                    fontWeight: 800,
+                    color: isCurrent ? '#4ade80' : '#64748b',
+                    flexShrink: 0
+                  }}
+                >
+                  {isCurrent ? '播放中' : '播放'}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </>
+    );
+  };
   if (isMobile) {
     return (
       <header
@@ -113,8 +265,9 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
                 className="btn-tactile"
                 onClick={() => onEditionChange('CLASSIC')}
                 style={{
-                  padding: '3px 7px',
-                  fontSize: 11,
+                  padding: '3px 6px',
+                  fontSize: 10.5,
+                  whiteSpace: 'nowrap',
                   border: 'none',
                   borderRadius: 5,
                   background:
@@ -128,8 +281,9 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
                 className="btn-tactile"
                 onClick={() => onEditionChange('NEO')}
                 style={{
-                  padding: '3px 7px',
-                  fontSize: 11,
+                  padding: '3px 6px',
+                  fontSize: 10.5,
+                  whiteSpace: 'nowrap',
                   border: 'none',
                   borderRadius: 5,
                   background:
@@ -145,14 +299,15 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
           </div>
 
           {/* Compact Audio & Zen controls */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 3, flexShrink: 0 }}>
             <button
               className={`btn-tactile ${bgmPlaying ? 'btn-magenta' : ''}`}
-              onClick={onToggleBgm}
-              aria-label="BGM"
-              style={{ padding: '5px 7px', fontSize: 11 }}
+              onClick={() => setBgmMenuOpen((o) => !o)}
+              aria-label="选择战斗BGM与处刑曲"
+              style={{ padding: '5px 6px', fontSize: 10.5, gap: 3, whiteSpace: 'nowrap' }}
             >
-              <Music size={13} />
+              <Music size={12} />
+              <span>{bgmPlaying ? activeTrack.shortLabel : 'BGM'}</span>
             </button>
             <button
               className="btn-tactile"
@@ -238,6 +393,7 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
             </div>
           </div>
         )}
+        {renderBgmMenu()}
       </header>
     );
   }
@@ -393,18 +549,22 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
           alignItems: 'center',
           gap: 6,
           padding: '6px 10px',
-          borderRadius: 12
+          borderRadius: 12,
+          position: 'relative'
         }}
       >
-        <button
-          className={`btn-tactile ${bgmPlaying ? 'btn-magenta' : ''}`}
-          onClick={onToggleBgm}
-          title="切换 CSM 变身 BGM (快捷键 B)"
-          style={{ padding: '5px 10px', fontSize: 12 }}
-        >
-          <Music size={14} />
-          <span>{bgmPlaying ? 'BGM ON' : 'BGM'}</span>
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+          <button
+            className={`btn-tactile ${bgmPlaying ? 'btn-magenta' : ''}`}
+            onClick={() => setBgmMenuOpen((o) => !o)}
+            title="选择战斗 BGM / 处刑曲 (快捷键 B 切换)"
+            style={{ padding: '5px 10px', fontSize: 12 }}
+          >
+            <Music size={14} />
+            <span>{bgmPlaying ? `BGM · ${activeTrack.shortLabel}` : 'BGM / 处刑曲'}</span>
+            <ChevronDown size={13} />
+          </button>
+        </div>
 
         <button
           className="btn-tactile"
@@ -449,6 +609,7 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
           {hudHidden ? <Eye size={15} /> : <EyeOff size={15} />}
         </button>
       </div>
+      {renderBgmMenu()}
     </header>
   );
 };
