@@ -1722,47 +1722,40 @@ export function getCenterFaceplateTexture(edition: DriverEdition): THREE.CanvasT
     // 1. Base automotive clearcoat Pearl White (Classic) or Metallic Magenta (Neo)
     const baseGrad = ctx.createRadialGradient(cx, cy - 180, 260, cx, cy, size * 0.56);
     if (edition === 'CLASSIC') {
-      baseGrad.addColorStop(0, '#dfe4ee');
-      baseGrad.addColorStop(0.62, '#d2d8e4');
-      baseGrad.addColorStop(1, '#bfc7d6');
+      baseGrad.addColorStop(0, '#e6eaf0');
+      baseGrad.addColorStop(0.65, '#dadfe8');
+      baseGrad.addColorStop(1, '#c8cfd9');
     } else {
       baseGrad.addColorStop(0, '#e6006b');
-      baseGrad.addColorStop(0.62, '#d1005f');
+      baseGrad.addColorStop(0.65, '#d1005f');
       baseGrad.addColorStop(1, '#a9004c');
     }
     ctx.fillStyle = baseGrad;
     ctx.fillRect(0, 0, size, size);
 
-    // 2. Authentic Horizontal Matte-Black Center Channel Bands at 3 & 9 o'clock (connecting to handles!)
-    const bandHalfH = 0.255 * scale;
-    const bandGrad = ctx.createLinearGradient(0, cy - bandHalfH, 0, cy + bandHalfH);
-    bandGrad.addColorStop(0, '#181a22');
-    bandGrad.addColorStop(0.5, '#0d0e14');
-    bandGrad.addColorStop(1, '#181a22');
-    ctx.fillStyle = bandGrad;
-    ctx.fillRect(0, cy - bandHalfH, size, bandHalfH * 2);
-
-    // Crisp recessed silver-grey trim grooves bordering top & bottom of the horizontal black channel
-    ctx.fillStyle = edition === 'CLASSIC' ? 'rgba(15, 18, 28, 0.24)' : 'rgba(255, 255, 255, 0.16)';
-    ctx.fillRect(0, cy - bandHalfH - 10, size, 10);
-    ctx.fillRect(0, cy + bandHalfH, size, 10);
-
-    // Subtle sculpted concentric panel bevel groove around the central silver turret aperture (r = 0.705)
-    ctx.strokeStyle = edition === 'CLASSIC' ? 'rgba(15, 20, 32, 0.22)' : 'rgba(10, 5, 12, 0.38)';
-    ctx.lineWidth = 10;
+    // 2. Subtle molded raised circular emblem-track contour (visible around the white shell in the real photo!)
+    ctx.strokeStyle = edition === 'CLASSIC' ? 'rgba(15, 20, 32, 0.14)' : 'rgba(10, 4, 12, 0.24)';
+    ctx.lineWidth = 8;
     ctx.beginPath();
-    ctx.arc(cx, cy, 0.715 * scale, 0, Math.PI * 2);
+    ctx.arc(cx, cy, 1.038 * scale, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Subtle outer sculpted border contour line
-    ctx.strokeStyle = edition === 'CLASSIC' ? 'rgba(15, 20, 32, 0.14)' : 'rgba(255, 180, 220, 0.18)';
-    ctx.lineWidth = 6;
+    ctx.strokeStyle = edition === 'CLASSIC' ? 'rgba(255, 255, 255, 0.55)' : 'rgba(255, 190, 225, 0.22)';
+    ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.arc(cx, cy, 1.035 * scale, 0, Math.PI * 2);
+    ctx.arc(cx, cy, 1.028 * scale, 0, Math.PI * 2);
     ctx.stroke();
 
-    // 3. Draw 100% OFFICIAL BANDAI RIDER CRESTS directly on the faceplate!
-    // Angle convention: 0 deg = 12 o'clock (top, where Green O-Signal sits), clockwise positive.
+    // Subtle recessed inner bevel shadow bordering the matte-black circular channel
+    ctx.strokeStyle = edition === 'CLASSIC' ? 'rgba(15, 18, 28, 0.24)' : 'rgba(10, 4, 12, 0.35)';
+    ctx.lineWidth = 9;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 0.736 * scale, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 3. Draw 100% OFFICIAL BANDAI RIDER CRESTS directly on the sculpted upper & lower half-shells!
+    // Exact 12-hour clock face convention matching real Bandai Decadriver photo:
+    // 0 deg = 12:00 (Emerald Green oval O-Signal), clockwise positive, crests point radially outward!
     const drawCrestAtDeg = (atlasIdx: number, degClockwise: number, worldR: number, worldSize: number) => {
       const rad = ((degClockwise - 90) * Math.PI) / 180;
       const px = cx + Math.cos(rad) * worldR * scale;
@@ -1771,59 +1764,60 @@ export function getCenterFaceplateTexture(edition: DriverEdition): THREE.CanvasT
 
       ctx.save();
       ctx.translate(px, py);
-      // Radially aligned outward (matching the real Bandai Decadriver prop!)
       ctx.rotate((degClockwise * Math.PI) / 180);
-
-      // Subtle micro-emboss highlight underneath for crisp physical tampo-print depth
-      if (edition === 'NEO') {
-        drawAtlasCrest(ctx, atlasIdx, 0, 2, pxSize, 'rgba(255, 220, 238, 0.22)');
-      } else {
-        drawAtlasCrest(ctx, atlasIdx, 0, 2, pxSize, 'rgba(255, 255, 255, 0.55)');
-      }
-      drawAtlasCrest(ctx, atlasIdx, 0, 0, pxSize, '#0f1117');
+      drawAtlasCrest(ctx, atlasIdx, 0, 0, pxSize, '#040507');
       ctx.restore();
     };
 
-    // Exact 9 Heisei Phase 1 positions matching final_formride_decadriver_png.webp 1:1!
-    // Cleanly cleared from 12:00 Green O-Signal, 3:00/9:00 black handle channels, and side wing overlap!
+    // Exact 9 Heisei Phase 1 12-hour clock positions (every 30 deg, skipping 12:00 / 3:00 / 9:00)!
     const phase1Slots: Array<{ idx: number; deg: number }> = [
-      { idx: 0, deg: 32 },   // Kuuga
-      { idx: 1, deg: 58 },   // Agito
-      { idx: 2, deg: 122 },  // Ryuki
-      { idx: 3, deg: 150 },  // Faiz
-      { idx: 4, deg: 180 },  // Blade (bottom center)
-      { idx: 5, deg: 210 },  // Hibiki
-      { idx: 6, deg: 238 },  // Kabuto
-      { idx: 7, deg: 302 },  // Den-O
-      { idx: 8, deg: 328 }   // Kiva
+      { idx: 0, deg: 28 },   // 1:00 Kuuga
+      { idx: 1, deg: 58 },   // 2:00 Agito
+      { idx: 2, deg: 120 },  // 4:00 Ryuki
+      { idx: 3, deg: 150 },  // 5:00 Faiz
+      { idx: 4, deg: 180 },  // 6:00 Blade
+      { idx: 5, deg: 210 },  // 7:00 Hibiki
+      { idx: 6, deg: 240 },  // 8:00 Kabuto
+      { idx: 7, deg: 302 },  // 10:00 Den-O
+      { idx: 8, deg: 332 }   // 11:00 Kiva
     ];
 
     if (edition === 'CLASSIC') {
+      // Classic 2009 White Decadriver: 9 Heisei Phase 1 crests in ONE clean ring (matching real photo 1:1!)
       phase1Slots.forEach((slot) => {
-        drawCrestAtDeg(slot.idx, slot.deg, 0.885, 0.21);
+        drawCrestAtDeg(slot.idx, slot.deg, 0.892, 0.172);
       });
     } else {
-      // Neo Decadriver (2019 Magenta): ALL 19 Heisei Crests cleanly unclipped around the faceplate (+ Decade in center = 20!)
-      // Inner arc: 9 Heisei Phase 1 crests (Kuuga..Kiva)
-      phase1Slots.forEach((slot) => {
-        drawCrestAtDeg(slot.idx, slot.deg, 0.798, 0.145);
-      });
-
-      // Outer arc: 10 Heisei Phase 2 crests (W..Zi-O), symmetrically balanced 2 + 3 + 3 + 2 with zero wing/band clipping!
-      const phase2Slots: Array<{ idx: number; deg: number }> = [
-        { idx: 10, deg: 22 },   // W (top-right)
-        { idx: 11, deg: 46 },   // OOO (upper-right)
-        { idx: 12, deg: 126 },  // Fourze (lower-right)
-        { idx: 13, deg: 146 },  // Wizard (bottom-right)
-        { idx: 14, deg: 166 },  // Gaim (bottom-right-center)
-        { idx: 15, deg: 194 },  // Drive (bottom-left-center)
-        { idx: 16, deg: 214 },  // Ghost (bottom-left)
-        { idx: 17, deg: 234 },  // Ex-Aid (lower-left)
-        { idx: 18, deg: 314 },  // Build (upper-left)
-        { idx: 19, deg: 338 }   // Zi-O (top-left)
+      // Neo 2019 Magenta Decadriver: EXACT 18 Heisei crests (Kuuga -> Build) in ONE single continuous ring!
+      // Matched 1:1 to real Bandai DX Neo Decadriver photo:
+      // - Upper-Right (4): Kuuga, Agito, Ryuki, Faiz
+      // - Bottom Arc (10): Blade, Hibiki, Kabuto, Den-O, Kiva, W, OOO, Fourze, Wizard, Gaim
+      // - Upper-Left (4): Drive, Ghost, Ex-Aid, Build
+      const neoSingleRing18: Array<{ idx: number; deg: number }> = [
+        // Upper-right (4 crests between 12:00 Green O-Signal and 3:00 black corrugated waist)
+        { idx: 0, deg: 17 },   // Kuuga
+        { idx: 1, deg: 34 },   // Agito
+        { idx: 2, deg: 51 },   // Ryuki
+        { idx: 3, deg: 68 },   // Faiz
+        // Bottom arc (10 crests sweeping from 4:00 to 8:00)
+        { idx: 4, deg: 109 },  // Blade
+        { idx: 5, deg: 125 },  // Hibiki
+        { idx: 6, deg: 141 },  // Kabuto
+        { idx: 7, deg: 157 },  // Den-O
+        { idx: 8, deg: 172 },  // Kiva
+        { idx: 10, deg: 188 }, // W (Double)
+        { idx: 11, deg: 203 }, // OOO
+        { idx: 12, deg: 219 }, // Fourze
+        { idx: 13, deg: 235 }, // Wizard
+        { idx: 14, deg: 251 }, // Gaim
+        // Upper-left (4 crests between 9:00 U-notch waist and 12:00 Green O-Signal)
+        { idx: 15, deg: 292 }, // Drive
+        { idx: 16, deg: 309 }, // Ghost
+        { idx: 17, deg: 326 }, // Ex-Aid
+        { idx: 18, deg: 343 }  // Build
       ];
-      phase2Slots.forEach((slot) => {
-        drawCrestAtDeg(slot.idx, slot.deg, 0.96, 0.148);
+      neoSingleRing18.forEach((slot) => {
+        drawCrestAtDeg(slot.idx, slot.deg, 0.892, 0.146);
       });
     }
 
@@ -1902,49 +1896,31 @@ export function getBezelEmblemRingTexture(edition: DriverEdition): THREE.CanvasT
   const cx = size / 2;
   const cy = size / 2;
 
-  // Anisotropic brushed silver/chrome camera-lens bezel gradient
+  // Clean satin-anodized metallic silver camera-lens ring (exact smooth finish from real photo!)
   const grad = ctx.createLinearGradient(0, 0, size, size);
-  grad.addColorStop(0, '#eef3fa');
-  grad.addColorStop(0.28, '#c5cedc');
-  grad.addColorStop(0.5, '#f4f7fc');
-  grad.addColorStop(0.75, '#aeb8c8');
-  grad.addColorStop(1, '#dce3ee');
+  grad.addColorStop(0, '#eef2f7');
+  grad.addColorStop(0.32, '#c8d0dc');
+  grad.addColorStop(0.55, '#e8edf5');
+  grad.addColorStop(0.82, '#b4bcc9');
+  grad.addColorStop(1, '#d7dee9');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
 
-  // Subtle precision concentric lathe-turned metal grooves
-  for (let r = 310; r <= 496; r += 6) {
-    ctx.strokeStyle = r % 12 === 0 ? 'rgba(255,255,255,0.22)' : 'rgba(20,25,38,0.08)';
-    ctx.lineWidth = 1.5;
+  // Ultra-fine brushed radial lathe sheen
+  for (let r = 340; r <= 492; r += 5) {
+    ctx.strokeStyle = r % 10 === 0 ? 'rgba(255,255,255,0.14)' : 'rgba(20,25,38,0.04)';
+    ctx.lineWidth = 1.2;
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.stroke();
   }
 
-  // Stepped dark recessed bevel shadow around inner lens well & outer barrel edge
-  ctx.strokeStyle = '#1d212c';
-  ctx.lineWidth = 14;
+  // Subtle recessed edge bevel shadow
+  ctx.strokeStyle = 'rgba(18, 22, 32, 0.35)';
+  ctx.lineWidth = 10;
   ctx.beginPath();
   ctx.arc(cx, cy, 496, 0, Math.PI * 2);
   ctx.stroke();
-
-  ctx.strokeStyle = edition === 'NEO' ? '#3a0a24' : '#181c26';
-  ctx.lineWidth = 12;
-  ctx.beginPath();
-  ctx.arc(cx, cy, 316, 0, Math.PI * 2);
-  ctx.stroke();
-
-  // Crisp subtle camera-lens degree notch ticks around the silver ring
-  ctx.strokeStyle = 'rgba(18, 22, 34, 0.24)';
-  ctx.lineWidth = 3;
-  for (let i = 0; i < 36; i++) {
-    const a = (i / 36) * Math.PI * 2;
-    const r0 = i % 9 === 0 ? 452 : 466;
-    ctx.beginPath();
-    ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
-    ctx.lineTo(cx + Math.cos(a) * 484, cy + Math.sin(a) * 484);
-    ctx.stroke();
-  }
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -1989,8 +1965,11 @@ export function getCardBackDataUrl(_card?: RiderCard): string {
  * - Concentric Fresnel optical lens rings + subtle metallic hologram scanlines + 3-color optical bezel dots
  * - Displays the 100% OFFICIAL BANDAI RIDER CREST extracted directly from the real Rider Cards!
  */
-export function getCrestLensTexture(card: RiderCard | null): THREE.CanvasTexture {
-  const key = card ? card.id : 'DEFAULT_DECADE';
+export function getCrestLensTexture(
+  card: RiderCard | null,
+  edition: DriverEdition = 'CLASSIC'
+): THREE.CanvasTexture {
+  const key = card ? `${card.id}_${edition}` : `DEFAULT_DECADE_${edition}`;
   const existing = lensTextureCache.get(key);
   if (existing) return existing;
 
@@ -2008,58 +1987,45 @@ export function getCrestLensTexture(card: RiderCard | null): THREE.CanvasTexture
   const cy = size / 2;
 
   const drawOpticalBackdrop = (accentColor: string, isIdleDecade: boolean) => {
-    // Deep ruby-crimson CSM Ver.2 suit-prop optical chamber backdrop
-    const bg = ctx.createRadialGradient(cx, cy - 36, 20, cx, cy, size * 0.5);
+    const bg = ctx.createRadialGradient(cx, cy - 32, 24, cx, cy, size * 0.5);
     if (isIdleDecade) {
-      bg.addColorStop(0, '#c8143c');
-      bg.addColorStop(0.45, '#7c0922');
-      bg.addColorStop(0.78, '#360410');
-      bg.addColorStop(1, '#120206');
+      if (edition === 'NEO') {
+        // Real Neo Decadriver photo: dark smoked optical chamber with translucent magenta inner rim!
+        bg.addColorStop(0, '#3a3c42');
+        bg.addColorStop(0.55, '#25272d');
+        bg.addColorStop(0.84, '#1b1c22');
+        bg.addColorStop(1, '#9b2458');
+      } else {
+        // Real Classic White Decadriver photo: deep ruby-red ("クリアレッド") optical chamber!
+        bg.addColorStop(0, '#78101c');
+        bg.addColorStop(0.55, '#540811');
+        bg.addColorStop(0.86, '#36040a');
+        bg.addColorStop(1, '#7a0c18');
+      }
     } else {
       bg.addColorStop(0, accentColor);
-      bg.addColorStop(0.42, '#5c0c24');
-      bg.addColorStop(0.78, '#200510');
-      bg.addColorStop(1, '#090207');
+      bg.addColorStop(0.45, edition === 'NEO' ? '#4a1030' : '#5c0c20');
+      bg.addColorStop(0.82, '#1e0510');
+      bg.addColorStop(1, edition === 'NEO' ? '#a62660' : '#6e0a1a');
     }
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, size, size);
 
-    // Fine metallic barcode holographic micro-scanlines inside the lens chamber
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.045)';
-    for (let x = 80; x < size - 80; x += 14) {
-      const barW = (x * 7) % 5 === 0 ? 5 : 2;
-      ctx.fillRect(x, 0, barW, size);
+    // Subtle square recessed optical aperture window inside Neo's smoked glass (visible in real Neo photo!)
+    if (isIdleDecade && edition === 'NEO') {
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.35)';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(cx - 250, cy - 230, 500, 460);
     }
 
-    // Concentric camera-lens optical Fresnel rings
-    for (let r = 130; r <= 440; r += 62) {
-      ctx.strokeStyle = r === 440 ? 'rgba(255, 255, 255, 0.28)' : 'rgba(255, 215, 225, 0.14)';
-      ctx.lineWidth = r === 440 ? 4 : 2;
+    // Subtle concentric optical lens rings
+    for (let r = 160; r <= 440; r += 70) {
+      ctx.strokeStyle = isIdleDecade ? 'rgba(255, 200, 215, 0.05)' : 'rgba(255, 220, 230, 0.13)';
+      ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.stroke();
     }
-
-    // Authentic subtle 3-color optical indicator ring (Red top, Green bottom-left, Blue bottom-right)
-    // directly referencing the official Bandai Decadriver circular badge on every Rider Card!
-    const ringR = 468;
-    ctx.lineWidth = 10;
-    const arcs: Array<{ start: number; end: number; color: string; dot: number }> = [
-      { start: -Math.PI * 0.72, end: -Math.PI * 0.28, color: 'rgba(239, 68, 68, 0.72)', dot: -Math.PI * 0.5 },
-      { start: Math.PI * 0.62, end: Math.PI * 1.05, color: 'rgba(34, 197, 94, 0.72)', dot: Math.PI * 0.83 },
-      { start: -Math.PI * 0.05, end: Math.PI * 0.38, color: 'rgba(59, 130, 246, 0.72)', dot: Math.PI * 0.17 }
-    ];
-    arcs.forEach((a) => {
-      ctx.strokeStyle = a.color;
-      ctx.beginPath();
-      ctx.arc(cx, cy, ringR, a.start, a.end);
-      ctx.stroke();
-
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(cx + Math.cos(a.dot) * ringR, cy + Math.sin(a.dot) * ringR, 9, 0, Math.PI * 2);
-      ctx.fill();
-    });
   };
 
   const compositeCrestCanvas = (crestSource: HTMLCanvasElement | null, atlasIdx: number | null) => {
@@ -2067,31 +2033,29 @@ export function getCrestLensTexture(card: RiderCard | null): THREE.CanvasTexture
     const glow = card ? card.glowColor : '#ff1f7a';
     drawOpticalBackdrop(glow, isIdle);
 
-    const crestSize = 570;
+    const crestSize = 540;
 
-    // Luminous optical halo behind the official Rider Crest
+    // When idle: subtle classy recessed Decade crest behind the deep ruby dome (like real unlit prop!).
+    // When a card is loaded/transformed: bright luminous official Rider Crest shining through the ruby crystal!
     ctx.save();
-    ctx.shadowColor = isIdle ? '#ff2a6d' : glow;
-    ctx.shadowBlur = 42;
+    ctx.shadowColor = isIdle ? 'rgba(220, 20, 60, 0.45)' : glow;
+    ctx.shadowBlur = isIdle ? 18 : 42;
+    ctx.globalAlpha = isIdle ? 0.34 : 1.0;
 
     if (atlasIdx !== null && heiseiAtlasLoaded) {
-      // Dark metallic emboss drop for crisp physical depth behind the ruby glass
-      drawAtlasCrest(ctx, atlasIdx, cx, cy + 8, crestSize, 'rgba(15, 2, 8, 0.72)');
-      // Crisp bright metallic-silver official Bandai Rider Crest!
-      drawAtlasCrest(ctx, atlasIdx, cx, cy, crestSize, isIdle ? '#ffe4ec' : '#ffffff');
+      drawAtlasCrest(ctx, atlasIdx, cx, cy + 6, crestSize, 'rgba(15, 2, 6, 0.72)');
+      drawAtlasCrest(ctx, atlasIdx, cx, cy, crestSize, isIdle ? '#f8b4c4' : '#ffffff');
     } else if (crestSource) {
-      // Crisp extracted official crest directly from the inserted Rider Card!
       ctx.drawImage(crestSource, cx - crestSize / 2, cy - crestSize / 2, crestSize, crestSize);
     } else {
-      // Instant vector fallback while image/atlas finishes loading (usually <5ms)
-      drawRiderCrest(ctx, card ? card.crest : 'DECADE', cx, cy, 225, '#ffffff', '#ffe4ec', '#ffffff');
+      drawRiderCrest(ctx, card ? card.crest : 'DECADE', cx, cy, 215, '#ffffff', '#ffe4ec', '#ffffff');
     }
     ctx.restore();
 
-    // Realistic curved convex glass specular arc at top-left of crystal chamber
-    const glint = ctx.createRadialGradient(cx - 135, cy - 165, 10, cx - 120, cy - 150, 240);
-    glint.addColorStop(0, 'rgba(255, 255, 255, 0.32)');
-    glint.addColorStop(0.55, 'rgba(255, 255, 255, 0.06)');
+    // Realistic curved glossy acrylic dome highlight at top-right (matching real window reflection in photo!)
+    const glint = ctx.createRadialGradient(cx + 150, cy - 175, 12, cx + 135, cy - 155, 220);
+    glint.addColorStop(0, 'rgba(255, 240, 245, 0.34)');
+    glint.addColorStop(0.5, 'rgba(255, 220, 230, 0.08)');
     glint.addColorStop(1, 'rgba(255, 255, 255, 0)');
     ctx.fillStyle = glint;
     ctx.fillRect(0, 0, size, size);

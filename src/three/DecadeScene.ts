@@ -156,7 +156,7 @@ export class DecadeScene {
     backRim.position.set(0, 3.2, -5.0);
     this.scene.add(backRim);
 
-    this.accentRimLight = new THREE.PointLight('#ff1f7a', 2.2, 10, 1.6);
+    this.accentRimLight = new THREE.PointLight('#cbd5e1', 0.85, 10, 1.6);
     this.accentRimLight.position.set(0, -1.2, 2.2);
     this.scene.add(this.accentRimLight);
 
@@ -378,6 +378,10 @@ export class DecadeScene {
 
   public setEdition(edition: DriverEdition) {
     this.driver.setEdition(edition);
+    if (!this.activeCard) {
+      this.accentRimLight.color.set(edition === 'NEO' ? '#ff1f7a' : '#cbd5e1');
+      this.accentRimLight.intensity = edition === 'NEO' ? 1.45 : 0.85;
+    }
     soundEngine.playEditionSwitch();
     this.fx.spawnShockwave(edition === 'NEO' ? '#ff006e' : '#e2e8f0', 1);
     this.callbacks.onEditionChange(edition);

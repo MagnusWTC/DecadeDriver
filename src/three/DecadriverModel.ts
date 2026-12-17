@@ -32,6 +32,10 @@ export class DecadriverModel {
   // Dynamic materials (Classic White vs Neo Magenta)
   private armorShellMat!: THREE.MeshPhysicalMaterial;
   private faceplateMat!: THREE.MeshPhysicalMaterial;
+  private wingFrameMat!: THREE.MeshStandardMaterial;
+  private buttonDomeMat!: THREE.MeshPhysicalMaterial;
+  private rubyRimMat!: THREE.MeshPhysicalMaterial;
+  private lensDomeMat!: THREE.MeshPhysicalMaterial;
   private armorTrimMat!: THREE.MeshStandardMaterial;
   private bezelEmblemMat!: THREE.MeshStandardMaterial;
   private handleGripMat!: THREE.MeshStandardMaterial;
@@ -51,6 +55,7 @@ export class DecadriverModel {
   // Mechanical state
   private openAmount = 0;
   private edition: DriverEdition = 'CLASSIC';
+  private currentCard: RiderCard | null = null;
   private ledMode: LedMode = 'IDLE';
   private activeColor = new THREE.Color('#ff1f7a');
   private secondaryColor = new THREE.Color('#ffffff');
@@ -91,6 +96,43 @@ export class DecadriverModel {
       roughness: 0.36,
       clearcoat: 0.28,
       clearcoatRoughness: 0.22
+    });
+
+    // Sliding wing frame material: Satin Silver on Classic White vs Glossy Jet-Black on Neo Magenta!
+    this.wingFrameMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color('#cbd2dd'),
+      metalness: 0.82,
+      roughness: 0.25
+    });
+
+    // Side button center dome: Frosted Pearl-White (Classic) vs Dark Smoked Charcoal (Neo)!
+    this.buttonDomeMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color('#e9eef6'),
+      metalness: 0.05,
+      roughness: 0.14,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.08
+    });
+
+    // Central lens inner rim & crystal dome: Ruby-Red (Classic) vs Magenta-Rim Smoked-Clear (Neo)!
+    this.rubyRimMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color('#9e0e1e'),
+      emissive: new THREE.Color('#42040c'),
+      emissiveIntensity: 0.35,
+      metalness: 0.2,
+      roughness: 0.18,
+      clearcoat: 1.0
+    });
+
+    this.lensDomeMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color('#8e0c1d'),
+      metalness: 0.04,
+      roughness: 0.025,
+      transparent: true,
+      opacity: 0.34,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.02,
+      depthWrite: false
     });
 
     // Secondary molded accent trim
@@ -234,216 +276,315 @@ export class DecadriverModel {
       roughness: 0.35
     });
 
-    // Core inner black rectangular body
-    const coreBox = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.48, 0.42), blackMat);
-    coreBox.position.set(0, 0, -0.08);
+    // Core inner black rectangular body (kept cleanly inside closed silver wing silhouette)
+    const coreBox = new THREE.Mesh(new THREE.BoxGeometry(2.55, 1.32, 0.38), blackMat);
+    coreBox.position.set(0, 0, -0.1);
     coreBox.castShadow = true;
     coreBox.receiveShadow = true;
     this.root.add(coreBox);
 
     // Corrugated mechanical accordion ribs on inner chassis (seen in the exposed sliding gap!)
-    for (let x = -1.5; x <= 1.5; x += 0.14) {
-      if (Math.abs(x) < 0.85) continue;
-      const rib = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.24, 0.08), gunmetalMat);
-      rib.position.set(x, 0, 0.14);
+    for (let x = -1.28; x <= 1.28; x += 0.13) {
+      if (Math.abs(x) < 0.78) continue;
+      const rib = new THREE.Mesh(new THREE.BoxGeometry(0.055, 1.12, 0.08), gunmetalMat);
+      rib.position.set(x, 0, 0.11);
       this.root.add(rib);
     }
 
     // Twin cylindrical precision chrome telescoping rails
-    for (const ry of [-0.56, 0.56]) {
-      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 4.1, 20), chromeMat);
+    for (const ry of [-0.46, 0.46]) {
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 3.25, 20), chromeMat);
       rod.rotation.z = Math.PI / 2;
-      rod.position.set(0, ry, 0.11);
+      rod.position.set(0, ry, 0.08);
       this.root.add(rod);
     }
 
     // Signature magenta/red mechanical detent stops visible when opened
-    for (const sx of [-1.12, 1.12]) {
-      const tab = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.34, 0.12), redTabMat);
-      tab.position.set(sx, 0, 0.16);
+    for (const sx of [-0.98, 0.98]) {
+      const tab = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.3, 0.11), redTabMat);
+      tab.position.set(sx, 0, 0.14);
       this.root.add(tab);
     }
   }
 
   /**
-   * 1:1 Authentic Central Camera-Body Contoured Frame (matching final_formride_decadriver_png.webp!):
-   * - Sculpted rounded-octagonal Pearl-White (Classic) / Metallic-Magenta (Neo) faceplate
-   *   carrying the 100% official Bandai Rider Crests printed directly around the central silver lens!
-   * - Top-center emerald-green O-Signal oval jewel at 12:00 (between Kuuga & Kiva)
-   * - Top sculpted brushed-silver crown arch engraved with "D E C A D E"
+   * 1:1 REAL-LIFE DECADRIVER CENTRAL BODY (matched directly to physical Bandai Decadriver photo):
+   * - TWO separate sculpted Upper & Lower curved Pearl-White (Classic) / Metallic-Magenta (Neo) half-shells
+   * - Recessed matte-black circular groove (r=0.675..0.725) & horizontal waist split (y=-0.175..+0.175)
+   * - Right horizontal waist: 6 vertical corrugated black fins; Left waist: curved U-notch collar
+   * - Exact 12-hour clock layout: 12:00 Emerald-Green oval O-Signal + 9 official Heisei Phase 1 crests
+   *   (or 19 Heisei crests on Neo Magenta), all pointing radially outward!
+   * - Low-profile contoured metallic silver top chassis edge behind the circular white crown
    */
   private buildCenterCameraFrame() {
     const group = new THREE.Group();
-    const darkTrimMat = new THREE.MeshStandardMaterial({
-      color: '#181a22',
-      metalness: 0.48,
-      roughness: 0.38
+    const matteBlackMat = new THREE.MeshStandardMaterial({
+      color: '#07080b',
+      metalness: 0.05,
+      roughness: 0.86
     });
-    const silverMat = new THREE.MeshStandardMaterial({
-      color: '#cfd7e4',
-      metalness: 0.88,
-      roughness: 0.22
+    const satinSilverMat = new THREE.MeshStandardMaterial({
+      color: '#c8d0dc',
+      metalness: 0.82,
+      roughness: 0.26
     });
 
-    // Helper for authentic contoured rounded-octagonal Decadriver central shell
-    const createFrameShape = (outerS: number, chamfer: number, holeR: number) => {
+    // 1. Deep matte-black recessed core backing behind the upper/lower white half-shells
+    // Creates the authentic black circular gap around the silver turret AND the black horizontal waist channel!
+    const blackBackingShape = new THREE.Shape();
+    blackBackingShape.moveTo(-1.06, -0.82);
+    blackBackingShape.quadraticCurveTo(-1.12, 0, -1.06, 0.82);
+    blackBackingShape.quadraticCurveTo(0, 1.12, 1.06, 0.82);
+    blackBackingShape.quadraticCurveTo(1.12, 0, 1.06, -0.82);
+    blackBackingShape.quadraticCurveTo(0, -1.12, -1.06, -0.82);
+    blackBackingShape.closePath();
+    const backHole = new THREE.Path();
+    backHole.absarc(0, 0, 0.65, 0, Math.PI * 2, true);
+    blackBackingShape.holes.push(backHole);
+
+    const blackBackingGeo = new THREE.ExtrudeGeometry(blackBackingShape, {
+      depth: 0.24,
+      bevelEnabled: false
+    });
+    const blackBacking = new THREE.Mesh(blackBackingGeo, matteBlackMat);
+    blackBacking.position.set(0, 0, 0.08);
+    group.add(blackBacking);
+
+    // Right waist (3:00): 6 crisp vertical corrugated black mechanical fins (exact real-life detail!)
+    for (let i = 0; i < 6; i++) {
+      const fx = 0.76 + i * 0.052;
+      const fin = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.34, 0.06), matteBlackMat);
+      fin.position.set(fx, 0, 0.33);
+      group.add(fin);
+    }
+
+    // Left waist (9:00): Curved U-notch collar hugging the inner button (silver on Classic, black on Neo)
+    const leftNotchRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.2, 0.026, 12, 24, Math.PI),
+      this.wingFrameMat
+    );
+    leftNotchRing.rotation.z = -Math.PI / 2;
+    leftNotchRing.position.set(-1.08, 0, 0.325);
+    group.add(leftNotchRing);
+
+    // 2. Sculpted UPPER & LOWER White/Magenta Half-Shells (exact rounded-barrel contour from real photo!)
+    const waistY = 0.185;
+    const innerR = 0.728;
+
+    const createHalfShell = (sign: 1 | -1, inset = 0) => {
       const sh = new THREE.Shape();
-      sh.moveTo(-outerS + chamfer, -outerS);
-      sh.lineTo(outerS - chamfer, -outerS);
-      sh.lineTo(outerS, -outerS + chamfer);
-      sh.lineTo(outerS, outerS - chamfer);
-      sh.lineTo(outerS - chamfer, outerS);
-      sh.lineTo(-outerS + chamfer, outerS);
-      sh.lineTo(-outerS, outerS - chamfer);
-      sh.lineTo(-outerS, -outerS + chamfer);
-      sh.closePath();
+      const wy = waistY + inset * 0.6;
+      const ir = innerR + inset * 0.4;
+      const startAng = Math.asin(Math.min(0.95, wy / ir));
+      const xIn = Math.cos(startAng) * ir;
+      const xOuter = 1.075 - inset;
+      const xCorner = 0.84 - inset * 0.8;
+      const yCorner = 0.92 - inset * 0.8;
+      const yCrown = 1.115 - inset;
 
-      const hole = new THREE.Path();
-      hole.absarc(0, 0, holeR, 0, Math.PI * 2, true);
-      sh.holes.push(hole);
+      if (sign === 1) {
+        // Upper half-shell: counter-clockwise around exterior, clockwise along inner circular aperture
+        // WITH the authentic carved 12:00 arch notch for the recessed Emerald-Green O-Signal lens!
+        const nw = 0.078 + inset * 0.5;
+        const ny = 0.812;
+        const aRight = Math.acos(nw / ir);
+        const aLeft = Math.PI - aRight;
+
+        sh.moveTo(xIn, wy);
+        sh.lineTo(xOuter, wy);
+        sh.quadraticCurveTo(xOuter + 0.015, 0.62, xCorner, yCorner);
+        sh.quadraticCurveTo(0, yCrown + 0.14, -xCorner, yCorner);
+        sh.quadraticCurveTo(-(xOuter + 0.015), 0.62, -xOuter, wy);
+        sh.lineTo(-xIn, wy);
+        sh.absarc(0, 0, ir, Math.PI - startAng, aLeft, true);
+        sh.lineTo(-nw, ny);
+        sh.absarc(0, ny, nw, Math.PI, 0, true);
+        sh.lineTo(nw, Math.sin(aRight) * ir);
+        sh.absarc(0, 0, ir, aRight, startAng, true);
+        sh.closePath();
+      } else {
+        // Lower half-shell: exact vertical mirror
+        sh.moveTo(-xIn, -wy);
+        sh.lineTo(-xOuter, -wy);
+        sh.quadraticCurveTo(-(xOuter + 0.015), -0.62, -xCorner, -yCorner);
+        sh.quadraticCurveTo(0, -(yCrown + 0.14), xCorner, -yCorner);
+        sh.quadraticCurveTo(xOuter + 0.015, -0.62, xOuter, -wy);
+        sh.lineTo(xIn, -wy);
+        sh.absarc(0, 0, ir, -startAng, -(Math.PI - startAng), true);
+        sh.closePath();
+      }
       return sh;
     };
 
-    const frameShape = createFrameShape(1.12, 0.36, 0.695);
-    const frameGeo = new THREE.ExtrudeGeometry(frameShape, {
-      depth: 0.28,
-      bevelEnabled: true,
-      bevelThickness: 0.042,
-      bevelSize: 0.036,
-      bevelSegments: 4
-    });
-    const frameMesh = new THREE.Mesh(frameGeo, this.armorShellMat);
-    frameMesh.position.set(0, 0, 0.06);
-    frameMesh.castShadow = true;
-    frameMesh.receiveShadow = true;
-    group.add(frameMesh);
+    for (const sign of [1, -1] as const) {
+      const shellGeo = new THREE.ExtrudeGeometry(createHalfShell(sign, 0), {
+        depth: 0.24,
+        bevelEnabled: true,
+        bevelThickness: 0.042,
+        bevelSize: 0.032,
+        bevelSegments: 4
+      });
+      const shellMesh = new THREE.Mesh(shellGeo, this.armorShellMat);
+      shellMesh.position.set(0, 0, 0.09);
+      shellMesh.castShadow = true;
+      shellMesh.receiveShadow = true;
+      group.add(shellMesh);
 
-    // 1:1 High-Res Front Faceplate Mesh (carries the real 9 Classic / 19 Neo official Rider Crests + horizontal black side bands!)
-    const faceShape = createFrameShape(1.105, 0.355, 0.702);
-    const faceGeo = new THREE.ShapeGeometry(faceShape, 48);
-    const fPos = faceGeo.attributes.position;
-    const fUv = faceGeo.attributes.uv;
-    for (let i = 0; i < fPos.count; i++) {
-      const vx = fPos.getX(i);
-      const vy = fPos.getY(i);
-      fUv.setXY(i, vx / 2.28 + 0.5, vy / 2.28 + 0.5);
+      // UV-mapped front faceplate carrying the razor-sharp 2048x2048 official Rider Crests!
+      const faceGeo = new THREE.ShapeGeometry(createHalfShell(sign, 0.01), 56);
+      const fPos = faceGeo.attributes.position;
+      const fUv = faceGeo.attributes.uv;
+      for (let i = 0; i < fPos.count; i++) {
+        const vx = fPos.getX(i);
+        const vy = fPos.getY(i);
+        fUv.setXY(i, vx / 2.28 + 0.5, vy / 2.28 + 0.5);
+      }
+      const faceMesh = new THREE.Mesh(faceGeo, this.faceplateMat);
+      faceMesh.position.set(0, 0, 0.375);
+      faceMesh.receiveShadow = true;
+      group.add(faceMesh);
     }
-    const faceMesh = new THREE.Mesh(faceGeo, this.faceplateMat);
-    faceMesh.position.set(0, 0, 0.384);
-    faceMesh.receiveShadow = true;
-    group.add(faceMesh);
 
-    // Authentic Sculpted Brushed-Silver Top Crown Arch engraved with "D E C A D E"!
-    const crownGroup = new THREE.Group();
-    crownGroup.position.set(0, 1.155, 0.19);
-    const crownBody = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.17, 0.34), darkTrimMat);
-    crownBody.castShadow = true;
-    crownGroup.add(crownBody);
+    // 3. Sleek Low-Profile Metallic Silver Top Chassis Rim (tucked behind the top white curve, just like real photo!)
+    const topRimShape = new THREE.Shape();
+    topRimShape.moveTo(-1.12, 0.72);
+    topRimShape.lineTo(-0.92, 1.04);
+    topRimShape.quadraticCurveTo(0, 1.19, 0.92, 1.04);
+    topRimShape.lineTo(1.12, 0.72);
+    topRimShape.lineTo(-1.12, 0.72);
+    topRimShape.closePath();
 
-    const crownPlateMat = new THREE.MeshStandardMaterial({
-      map: getDecadeTopArchTexture(),
-      metalness: 0.76,
-      roughness: 0.28
+    const topRimGeo = new THREE.ExtrudeGeometry(topRimShape, {
+      depth: 0.24,
+      bevelEnabled: true,
+      bevelThickness: 0.025,
+      bevelSize: 0.02,
+      bevelSegments: 2
     });
-    const crownFront = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 0.145), crownPlateMat);
-    crownFront.position.set(0, 0.005, 0.172);
-    crownGroup.add(crownFront);
+    const topRimMesh = new THREE.Mesh(topRimGeo, this.wingFrameMat);
+    topRimMesh.position.set(0, 0, -0.02);
+    topRimMesh.castShadow = true;
+    group.add(topRimMesh);
 
-    // Authentic recessed card-entry slit on the top crown so the 3D card slides straight through it!
+    // Subtle engraved "D E C A D E" silver strip on the top deck edge (visible from top / slot camera!)
+    const topDeckPlate = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.18, 0.14),
+      new THREE.MeshStandardMaterial({
+        map: getDecadeTopArchTexture(),
+        metalness: 0.78,
+        roughness: 0.28
+      })
+    );
+    topDeckPlate.rotation.x = -Math.PI / 2;
+    topDeckPlate.position.set(0, 1.12, 0.12);
+    group.add(topDeckPlate);
+
+    // Recessed card-entry slit on top behind the front white arc
     const topCardSlit = new THREE.Mesh(
-      new THREE.BoxGeometry(0.84, 0.03, 0.07),
+      new THREE.BoxGeometry(0.84, 0.03, 0.065),
       new THREE.MeshBasicMaterial({ color: '#030306' })
     );
-    topCardSlit.position.set(0, 0.088, 0.02);
-    crownGroup.add(topCardSlit);
+    topCardSlit.position.set(0, 1.11, 0.21);
+    group.add(topCardSlit);
 
-    // Subtle angled side shoulders on the top crown arch
-    for (const sx of [-1, 1]) {
-      const shoulder = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.15, 0.31), silverMat);
-      shoulder.position.set(sx * 0.84, -0.055, -0.01);
-      shoulder.rotation.z = sx * -0.44;
-      crownGroup.add(shoulder);
-    }
-    group.add(crownGroup);
+    // 4. THE SIGNATURE EMERALD-GREEN O-SIGNAL LENS AT 12:00
+    // Nestled flush inside the carved 12:00 arch notch, directly touching the matte-black circular ring (exact 1:1 match to both real photos!)
+    const gw = 0.064;
+    const gTopCenterY = 0.814;
+    const gBottomR = 0.728;
+    const gBottomAng = Math.acos(gw / gBottomR);
+    const greenLensShape = new THREE.Shape();
+    greenLensShape.moveTo(-gw, Math.sin(gBottomAng) * gBottomR);
+    greenLensShape.lineTo(-gw, gTopCenterY);
+    greenLensShape.absarc(0, gTopCenterY, gw, Math.PI, 0, true);
+    greenLensShape.lineTo(gw, Math.sin(gBottomAng) * gBottomR);
+    greenLensShape.absarc(0, 0, gBottomR, gBottomAng, Math.PI - gBottomAng, false);
+    greenLensShape.closePath();
 
-    // Bottom sculpted metallic dark-chrome chin guard matching top arch silhouette
-    const chinGuard = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.11, 0.3), darkTrimMat);
-    chinGuard.position.set(0, -1.14, 0.18);
-    group.add(chinGuard);
-
-    // THE SIGNATURE EMERALD GREEN O-SIGNAL OVAL JEWEL AT 12 O'CLOCK (between Kuuga & Kiva!)
-    const greenHousing = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.088, 0.098, 0.06, 24),
-      silverMat
+    // Tight dark bezel liner sitting directly inside the carved 12:00 notch
+    const greenWell = new THREE.Mesh(
+      new THREE.ExtrudeGeometry(greenLensShape, { depth: 0.05, bevelEnabled: false }),
+      matteBlackMat
     );
-    greenHousing.rotation.x = Math.PI / 2;
-    greenHousing.scale.set(0.86, 1.18, 1);
-    greenHousing.position.set(0, 0.905, 0.375);
-    group.add(greenHousing);
+    greenWell.scale.set(1.16, 1.02, 1);
+    greenWell.position.set(0, -0.014, 0.315);
+    group.add(greenWell);
 
-    this.greenSignalMat = new THREE.MeshStandardMaterial({
-      color: '#10b981',
-      emissive: new THREE.Color('#22c55e'),
-      emissiveIntensity: 1.45,
-      roughness: 0.12,
-      metalness: 0.1
+    this.greenSignalMat = new THREE.MeshPhysicalMaterial({
+      color: '#095c24',
+      emissive: new THREE.Color('#0f7a32'),
+      emissiveIntensity: 0.2,
+      roughness: 0.06,
+      metalness: 0.06,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.03
     });
-    const greenOrb = new THREE.Mesh(
-      new THREE.SphereGeometry(0.068, 20, 14),
-      this.greenSignalMat
-    );
-    greenOrb.scale.set(0.84, 1.16, 0.62);
-    greenOrb.position.set(0, 0.905, 0.402);
+    const greenLensGeo = new THREE.ExtrudeGeometry(greenLensShape, {
+      depth: 0.038,
+      bevelEnabled: true,
+      bevelThickness: 0.024,
+      bevelSize: 0.014,
+      bevelSegments: 4
+    });
+    const greenOrb = new THREE.Mesh(greenLensGeo, this.greenSignalMat);
+    greenOrb.position.set(0, 0, 0.342);
     group.add(greenOrb);
 
     this.root.add(group);
   }
 
   /**
-   * 1:1 Authentic Left & Right Sliding Wing Handles:
-   * - Sculpted White (Classic) / Magenta (Neo) upper & lower beveled armor rails
-   * - Prominent THICK MATTE-BLACK HORIZONTAL CENTER BAND running across left & right wings!
-   * - 3 recessed circular metallic indicator light pods embedded inside each black horizontal band!
-   * - Contoured matte-black ergonomic outer hand-grips with chrome shoulder bolts!
+   * 1:1 REAL-LIFE METALLIC SATIN-SILVER TAPERED SLIDING WING HANDLES (matched directly to real photo!):
+   * - Curved tapered metallic satin-silver outer chassis frame (no bulky black rubber box!)
+   * - Deep matte-black recessed upper & lower trapezoidal cavities divided by slanted outer silver struts
+   * - Twin raised brushed-silver horizontal bridge rails framing the central button track
+   * - 3 Iconic translucent frosted-white domed buttons with Green / Red / Blue colored rings
+   *   (BOTH left & right wings read GREEN -> RED -> BLUE from left to right, exact 1:1 match to real toy!)
    */
   private buildSlidingWingHandles() {
-    const blackMat = new THREE.MeshStandardMaterial({
-      color: '#101218',
-      metalness: 0.32,
-      roughness: 0.45
-    });
-    const silverMat = new THREE.MeshStandardMaterial({
-      color: '#cfd7e3',
-      metalness: 0.88,
-      roughness: 0.2
+    const matteBlackMat = new THREE.MeshStandardMaterial({
+      color: '#0b0c10',
+      metalness: 0.18,
+      roughness: 0.7
     });
 
-    // Authentic 3-color Decadriver side jewel buttons: Green, Red, Blue (inner -> outer, matching real prop!)
-    const podColors = ['#22c55e', '#ef4444', '#3b82f6'];
+    // Exact real-life Classic button ring colors reading LEFT -> RIGHT on BOTH wings: Green, Red, Blue!
+    // (Switched dynamically to all-Magenta rings when Neo edition is selected!)
+    const rgbLeftToRight = ['#22c55e', '#ef4444', '#3b82f6'];
 
     const buildSide = (side: -1 | 1) => {
       const group = side === -1 ? this.leftHandleGroup : this.rightHandleGroup;
       const sideLabel = side === -1 ? 'LEFT' : 'RIGHT';
       const hoverMat = side === -1 ? this.leftHoverGlowMat : this.rightHoverGlowMat;
 
-      // 1. Sculpted Upper & Lower Colored Armor Wing Rails (hugging the central frame and tapering out)
+      // 1. Curved Tapered Wing Body (Satin Silver on Classic White / Glossy Jet-Black on Neo Magenta!)
       const wingShape = new THREE.Shape();
-      wingShape.moveTo(0.84 * side, 0.88);
-      wingShape.lineTo(1.66 * side, 0.78);
-      wingShape.lineTo(1.88 * side, 0.56);
-      wingShape.lineTo(1.88 * side, -0.56);
-      wingShape.lineTo(1.66 * side, -0.78);
-      wingShape.lineTo(0.84 * side, -0.88);
-      wingShape.closePath();
+      if (side === 1) {
+        wingShape.moveTo(0.96, 0.87);
+        wingShape.lineTo(1.76, 0.65);
+        wingShape.quadraticCurveTo(1.94, 0.59, 1.96, 0.42);
+        wingShape.quadraticCurveTo(2.02, 0, 1.96, -0.42);
+        wingShape.quadraticCurveTo(1.94, -0.59, 1.76, -0.65);
+        wingShape.lineTo(0.96, -0.87);
+        wingShape.closePath();
+      } else {
+        wingShape.moveTo(-0.96, 0.87);
+        wingShape.lineTo(-0.96, -0.87);
+        wingShape.lineTo(-1.76, -0.65);
+        wingShape.quadraticCurveTo(-1.94, -0.59, -1.96, -0.42);
+        wingShape.quadraticCurveTo(-2.02, 0, -1.96, 0.42);
+        wingShape.quadraticCurveTo(-1.94, 0.59, -1.76, 0.65);
+        wingShape.closePath();
+      }
 
       const wingGeo = new THREE.ExtrudeGeometry(wingShape, {
-        depth: 0.3,
+        depth: 0.26,
         bevelEnabled: true,
-        bevelThickness: 0.045,
-        bevelSize: 0.04,
+        bevelThickness: 0.036,
+        bevelSize: 0.03,
         bevelSegments: 3
       });
-      const wingMesh = new THREE.Mesh(wingGeo, this.armorShellMat);
+      const wingMesh = new THREE.Mesh(wingGeo, this.wingFrameMat);
       wingMesh.position.set(0, 0, 0.02);
       wingMesh.castShadow = true;
       wingMesh.receiveShadow = true;
@@ -451,95 +592,99 @@ export class DecadriverModel {
       group.add(wingMesh);
       this.interactiveMeshes.push(wingMesh);
 
-      // 2. SIGNATURE THICK MATTE-BLACK HORIZONTAL CENTER BAND ACROSS THE WING!
-      const blackBand = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.56, 0.36), blackMat);
-      blackBand.position.set(1.38 * side, 0, 0.215);
-      blackBand.castShadow = true;
-      blackBand.userData = { interactType: 'HANDLE', side: sideLabel };
-      group.add(blackBand);
-      this.interactiveMeshes.push(blackBand);
+      // 2. Deep Recessed Matte-Black Upper & Lower Trapezoidal Cavities (exact real-life hollow wing look!)
+      for (const vy of [1, -1]) {
+        const cavShape = new THREE.Shape();
+        if (side === 1) {
+          cavShape.moveTo(1.12, 0.23 * vy);
+          cavShape.lineTo(1.84, 0.23 * vy);
+          cavShape.lineTo(1.80, 0.54 * vy);
+          cavShape.lineTo(1.12, 0.72 * vy);
+          cavShape.closePath();
+        } else {
+          cavShape.moveTo(-1.12, 0.23 * vy);
+          cavShape.lineTo(-1.12, 0.72 * vy);
+          cavShape.lineTo(-1.80, 0.54 * vy);
+          cavShape.lineTo(-1.84, 0.23 * vy);
+          cavShape.closePath();
+        }
+        const cavMesh = new THREE.Mesh(new THREE.ShapeGeometry(cavShape), matteBlackMat);
+        cavMesh.position.set(0, 0, 0.318);
+        cavMesh.userData = { interactType: 'HANDLE', side: sideLabel };
+        group.add(cavMesh);
+        this.interactiveMeshes.push(cavMesh);
 
-      // Crisp brushed-silver horizontal trim rails bordering the black band top & bottom
-      for (const ty of [-0.305, 0.305]) {
-        const trimRail = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.048, 0.09), silverMat);
-        trimRail.position.set(1.38 * side, ty, 0.375);
-        group.add(trimRail);
+        // Slanted vertical strut rib dividing the outer corner of each black cavity!
+        const strut = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.44, 0.055), this.wingFrameMat);
+        strut.position.set(1.68 * side, 0.42 * vy, 0.325);
+        strut.rotation.z = side * vy * 0.16;
+        group.add(strut);
       }
 
-      // 3. Three Iconic Recessed Circular Metallic Indicator Light Pods inside the black band!
+      // 3. Sculpted Vertical Inner Shoulder Collar Bar hugging the curved central shell
+      const innerCollar = new THREE.Mesh(new THREE.BoxGeometry(0.11, 1.56, 0.1), this.wingFrameMat);
+      innerCollar.position.set(1.11 * side, 0, 0.305);
+      innerCollar.userData = { interactType: 'HANDLE', side: sideLabel };
+      group.add(innerCollar);
+      this.interactiveMeshes.push(innerCollar);
+
+      // 4. Matte-Black Central Button Channel Bed + Twin Raised Horizontal Bridge Rails
+      const btnChannel = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.36, 0.06), matteBlackMat);
+      btnChannel.position.set(1.48 * side, 0, 0.305);
+      btnChannel.userData = { interactType: 'HANDLE', side: sideLabel };
+      group.add(btnChannel);
+      this.interactiveMeshes.push(btnChannel);
+
+      for (const ty of [-0.205, 0.205]) {
+        const bridgeRail = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.065, 0.09), this.wingFrameMat);
+        bridgeRail.position.set(1.49 * side, ty, 0.335);
+        bridgeRail.userData = { interactType: 'HANDLE', side: sideLabel };
+        group.add(bridgeRail);
+      }
+
+      // 5. Three Iconic Domed Round Buttons with Colored Rings!
+      // Classic: Frosted-white domes + Green/Red/Blue rings; Neo: Dark smoked domes + Pink/Magenta rings!
+      const xsLeftToRight = side === -1 ? [-1.72, -1.48, -1.24] : [1.24, 1.48, 1.72];
       for (let i = 0; i < 3; i++) {
-        const px = (1.14 + i * 0.24) * side;
+        const px = xsLeftToRight[i];
+        const ringColor = rgbLeftToRight[i];
 
-        const bezel = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.088, 0.095, 0.06, 20),
-          silverMat
+        // Dark recessed socket base
+        const socket = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.092, 0.098, 0.04, 24),
+          matteBlackMat
         );
-        bezel.rotation.x = Math.PI / 2;
-        bezel.position.set(px, 0, 0.395);
-        group.add(bezel);
+        socket.rotation.x = Math.PI / 2;
+        socket.position.set(px, 0, 0.34);
+        group.add(socket);
 
-        const podMat = new THREE.MeshStandardMaterial({
-          color: '#1e2028',
-          emissive: new THREE.Color(podColors[i]),
-          emissiveIntensity: 0.45,
-          roughness: 0.18,
-          metalness: 0.15
+        // Button center dome cap (switches between pearl-white on Classic & dark charcoal on Neo)
+        const domeCap = new THREE.Mesh(new THREE.SphereGeometry(0.072, 20, 14), this.buttonDomeMat);
+        domeCap.scale.set(1, 1, 0.56);
+        domeCap.position.set(px, 0, 0.358);
+        group.add(domeCap);
+
+        // Colored translucent ring bezel around the button dome
+        const ringMat = new THREE.MeshStandardMaterial({
+          color: ringColor,
+          emissive: new THREE.Color(ringColor),
+          emissiveIntensity: 0.42,
+          roughness: 0.16,
+          metalness: 0.12
         });
-        this.sidePodLeds.push(podMat);
+        this.sidePodLeds.push(ringMat);
 
-        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.064, 16, 12), podMat);
-        bulb.scale.set(1, 1, 0.55);
-        bulb.position.set(px, 0, 0.42);
-        group.add(bulb);
+        const colorRing = new THREE.Mesh(
+          new THREE.TorusGeometry(0.072, 0.02, 14, 28),
+          ringMat
+        );
+        colorRing.position.set(px, 0, 0.368);
+        group.add(colorRing);
       }
 
-      // Upper & lower barcode accent vent recesses on the colored flange
-      for (const vy of [-0.58, 0.58]) {
-        const vent = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.1, 0.06), blackMat);
-        vent.position.set(1.34 * side, vy, 0.375);
-        group.add(vent);
-      }
-
-      // 4. Far-Outer Ergonomic Matte-Black Curved Pull Handle Grip (authentic DX/CSM grip!)
-      const gripShape = new THREE.Shape();
-      gripShape.moveTo(1.8 * side, 0.66);
-      gripShape.lineTo(2.14 * side, 0.58);
-      gripShape.lineTo(2.22 * side, 0.36);
-      gripShape.lineTo(2.22 * side, -0.36);
-      gripShape.lineTo(2.14 * side, -0.58);
-      gripShape.lineTo(1.8 * side, -0.66);
-      gripShape.closePath();
-
-      const gripGeo = new THREE.ExtrudeGeometry(gripShape, {
-        depth: 0.44,
-        bevelEnabled: true,
-        bevelThickness: 0.04,
-        bevelSize: 0.04,
-        bevelSegments: 3
-      });
-      const gripMesh = new THREE.Mesh(gripGeo, this.handleGripMat);
-      gripMesh.position.set(0, 0, -0.05);
-      gripMesh.castShadow = true;
-      gripMesh.receiveShadow = true;
-      gripMesh.userData = { interactType: 'HANDLE', side: sideLabel };
-      group.add(gripMesh);
-      this.interactiveMeshes.push(gripMesh);
-
-      // Molded chrome shoulder caps & tactile finger ribs on outer grip
-      for (const gy of [-0.46, 0.46]) {
-        const cap = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, 0.46), silverMat);
-        cap.position.set(2.0 * side, gy, 0.17);
-        group.add(cap);
-      }
-      for (const ry of [-0.24, -0.08, 0.08, 0.24]) {
-        const rib = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.07, 0.38), silverMat);
-        rib.position.set(2.24 * side, ry, 0.17);
-        group.add(rib);
-      }
-
-      // Subtle hover glow accent along outer edge when mouse hovers handle
-      const hoverStrip = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.88, 0.46), hoverMat);
-      hoverStrip.position.set(2.27 * side, 0, 0.17);
+      // Subtle hover glow accent along curved outer edge when mouse hovers handle
+      const hoverStrip = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.78, 0.32), hoverMat);
+      hoverStrip.position.set(1.99 * side, 0, 0.16);
       group.add(hoverStrip);
 
       this.root.add(group);
@@ -550,31 +695,31 @@ export class DecadriverModel {
   }
 
   /**
-   * 1:1 Authentic Central Rotating Turret (matching CSM Decadriver Ver.2 & final_formride_decadriver_png.webp!):
-   * - Thick, wide machined brushed-silver/chrome circular camera-lens ring
-   * - Clean recessed internal optical micro-LED ring (glows from inside the ruby dome!)
-   * - CSM Ver.2 Suit-Prop Clear-Red ("クリアレッド") Convex Acrylic Dome Lens
-   * - High-Res 1024x1024 Illuminated Official Bandai Rider Crest Display Chamber (extracted from real cards!)
-   * - Precision Top Optical Barcode Card Reader Slot rotating 90° upright when open
+   * 1:1 REAL-LIFE CENTRAL ROTATING TURRET (matched directly to ref_center_zoom.png!):
+   * - Smooth, wide, clean Satin-Silver beveled circular lens bezel (r = 0.475..0.672)
+   * - Crisp recessed Ruby-Red inner lens rim step (r = 0.45..0.478)
+   * - Glossy Clear-Red ("クリアレッド") convex acrylic crystal dome lens
+   * - High-Res 1024x1024 Official Rider Crest optical chamber inside (deep ruby glass when idle,
+   *   brilliantly illuminating the official Rider Crest when card is scanned/transformed!)
    */
   private buildCentralTurret() {
     this.turretGroup.position.set(0, 0, 0.22);
     this.root.add(this.turretGroup);
 
-    const chromeMat = new THREE.MeshStandardMaterial({
-      color: '#dce3ef',
-      metalness: 0.92,
-      roughness: 0.18
+    const satinSilverMat = new THREE.MeshStandardMaterial({
+      color: '#d4dce8',
+      metalness: 0.84,
+      roughness: 0.24
     });
     const darkMetalMat = new THREE.MeshStandardMaterial({
-      color: '#14161e',
-      metalness: 0.6,
-      roughness: 0.34
+      color: '#111218',
+      metalness: 0.55,
+      roughness: 0.38
     });
 
-    // 1. Main circular turret barrel (fits cleanly inside the 0.695 faceplate aperture)
+    // 1. Main circular turret barrel (fits cleanly inside the 0.728 white shell aperture leaving a real black gap!)
     const body = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.685, 0.7, 0.36, 56),
+      new THREE.CylinderGeometry(0.675, 0.69, 0.36, 60),
       darkMetalMat
     );
     body.rotation.x = Math.PI / 2;
@@ -582,16 +727,16 @@ export class DecadriverModel {
     body.receiveShadow = true;
     this.turretGroup.add(body);
 
-    // 2. Machined Brushed-Silver Outer Bezel Step Ring
+    // 2. Smooth Satin-Silver Outer Bezel Chamfer Ring
     const outerRim = new THREE.Mesh(
-      new THREE.TorusGeometry(0.672, 0.032, 18, 64),
-      chromeMat
+      new THREE.TorusGeometry(0.662, 0.028, 18, 64),
+      satinSilverMat
     );
-    outerRim.position.set(0, 0, 0.186);
+    outerRim.position.set(0, 0, 0.184);
     this.turretGroup.add(outerRim);
 
-    // 3. WIDE MACHINED BRUSHED-SILVER CAMERA LENS FACE RING (authentic 1:1 CSM silver ring!)
-    const ringGeo = new THREE.RingGeometry(0.425, 0.675, 64);
+    // 3. WIDE SMOOTH SATIN-SILVER CIRCULAR CAMERA LENS FACE RING (exact 1:1 width from real photo!)
+    const ringGeo = new THREE.RingGeometry(0.474, 0.668, 64);
     const posAttr = ringGeo.attributes.position;
     const uvAttr = ringGeo.attributes.uv;
     for (let i = 0; i < posAttr.count; i++) {
@@ -600,36 +745,44 @@ export class DecadriverModel {
       uvAttr.setXY(i, vx / 1.35 + 0.5, vy / 1.35 + 0.5);
     }
     const silverRingMesh = new THREE.Mesh(ringGeo, this.bezelEmblemMat);
-    silverRingMesh.position.set(0, 0, 0.205);
+    silverRingMesh.position.set(0, 0, 0.204);
     this.turretGroup.add(silverRingMesh);
 
-    // Inner stepped machined chrome lens retainer bezel
+    // Smooth inner machined silver chamfer lip bordering the ruby lens
     const innerRetainer = new THREE.Mesh(
-      new THREE.TorusGeometry(0.432, 0.028, 16, 56),
-      chromeMat
+      new THREE.TorusGeometry(0.476, 0.022, 16, 60),
+      satinSilverMat
     );
-    innerRetainer.position.set(0, 0, 0.212);
+    innerRetainer.position.set(0, 0, 0.208);
     this.turretGroup.add(innerRetainer);
 
-    // 4. 12 Sleek Recessed Internal Optical LED Segments (tucked neatly inside the crystal rim — zero exterior pink blobs!)
+    // Iconic inner glass bezel rim (Ruby-Red on Classic / Translucent Magenta on Neo)
+    const rubyInnerRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.454, 0.016, 14, 56),
+      this.rubyRimMat
+    );
+    rubyInnerRing.position.set(0, 0, 0.202);
+    this.turretGroup.add(rubyInnerRing);
+
+    // 4. 12 Subtle Recessed Internal Optical LED Segments tucked behind the ruby inner rim
     const ledCount = 12;
-    const ledRingR = 0.41;
+    const ledRingR = 0.44;
     for (let i = 0; i < ledCount; i++) {
       const angle = (i / ledCount) * Math.PI * 2 + Math.PI / 2;
       const lx = Math.cos(angle) * ledRingR;
       const ly = Math.sin(angle) * ledRingR;
 
       const ledMat = new THREE.MeshStandardMaterial({
-        color: '#280612',
+        color: '#2a050b',
         emissive: new THREE.Color('#ff1f7a'),
-        emissiveIntensity: 0.22,
-        roughness: 0.12,
+        emissiveIntensity: 0.08,
+        roughness: 0.14,
         metalness: 0.1
       });
       this.perimeterLeds.push(ledMat);
 
-      const ledSeg = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.016, 0.016), ledMat);
-      ledSeg.position.set(lx, ly, 0.202);
+      const ledSeg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.014, 0.014), ledMat);
+      ledSeg.position.set(lx, ly, 0.194);
       ledSeg.rotation.z = angle + Math.PI / 2;
       this.turretGroup.add(ledSeg);
     }
@@ -639,41 +792,30 @@ export class DecadriverModel {
       map: getCrestLensTexture(null),
       color: new THREE.Color('#ffffff')
     });
-    const crestDisc = new THREE.Mesh(new THREE.CircleGeometry(0.422, 48), this.lensCrestMat);
-    crestDisc.position.set(0, 0, 0.194);
+    const crestDisc = new THREE.Mesh(new THREE.CircleGeometry(0.452, 56), this.lensCrestMat);
+    crestDisc.position.set(0, 0, 0.188);
     this.turretGroup.add(crestDisc);
 
-    // 6. Authentic CSM Ver.2 Suit-Prop Clear-Red ("クリアレッド") Convex Crystal Dome Lens!
-    // Exact spherical cap: rim flush at r=0.434, z_local=0.200 inside chrome retainer, smooth convex apex at z_local=0.341!
-    const lensMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#d0123a'),
-      metalness: 0.05,
-      roughness: 0.03,
-      transparent: true,
-      opacity: 0.28,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.025,
-      depthWrite: false
-    });
-    const lensGeo = new THREE.SphereGeometry(0.738, 44, 24, 0, Math.PI * 2, 0, Math.PI * 0.2);
-    const lensMesh = new THREE.Mesh(lensGeo, lensMat);
+    // 6. Smooth Glossy Convex Acrylic Crystal Dome Lens (Ruby-Red on Classic / Clear-Smoked on Neo)
+    const lensGeo = new THREE.SphereGeometry(0.776, 44, 24, 0, Math.PI * 2, 0, Math.PI * 0.2);
+    const lensMesh = new THREE.Mesh(lensGeo, this.lensDomeMat);
     lensMesh.rotation.x = Math.PI / 2;
-    lensMesh.position.set(0, 0, -0.397);
+    lensMesh.position.set(0, 0, -0.432);
     lensMesh.userData = { interactType: 'LENS' };
     this.turretGroup.add(lensMesh);
     this.interactiveMeshes.push(lensMesh);
 
     // Internal LED backlight casting warm ruby/Rider-colored optical glow
-    this.lensCoreLight = new THREE.PointLight('#ff1f7a', 0.72, 3.8, 2.0);
+    this.lensCoreLight = new THREE.PointLight('#ff1f7a', 0.45, 3.8, 2.0);
     this.lensCoreLight.position.set(0, 0, 0.45);
     this.turretGroup.add(this.lensCoreLight);
 
     // 7. Top Machined Optical Card Slot (at +X in turret-local -> rotates straight UP to +Y when open!)
     const slotGroup = new THREE.Group();
-    slotGroup.position.set(0.71, 0, -0.02);
+    slotGroup.position.set(0.7, 0, -0.02);
     slotGroup.rotation.z = -Math.PI / 2;
 
-    const slotHousing = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.14, 0.24), chromeMat);
+    const slotHousing = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.14, 0.24), satinSilverMat);
     slotHousing.userData = { interactType: 'SLOT' };
     slotGroup.add(slotHousing);
     this.interactiveMeshes.push(slotHousing);
@@ -768,23 +910,64 @@ export class DecadriverModel {
     this.faceplateMat.needsUpdate = true;
     this.bezelEmblemMat.map = getBezelEmblemRingTexture(edition);
     this.bezelEmblemMat.needsUpdate = true;
+    this.lensCrestMat.map = getCrestLensTexture(this.currentCard, edition);
+    this.lensCrestMat.needsUpdate = true;
+
+    const classicRgb = ['#22c55e', '#ef4444', '#3b82f6'];
 
     if (edition === 'CLASSIC') {
-      // Crisp Bandai CSM Pearl White shell (tuned clearcoat so jet-black crests stay deep & razor-sharp!)
-      this.armorShellMat.color.set('#dce1eb');
-      this.armorShellMat.metalness = 0.1;
-      this.armorShellMat.roughness = 0.34;
-      this.faceplateMat.metalness = 0.08;
-      this.faceplateMat.roughness = 0.36;
-      this.faceplateMat.clearcoat = 0.28;
+      // Classic 2009 White Decadriver: Pearl White shell + Satin Silver wings + Pearl-White RGB buttons + Ruby lens!
+      this.armorShellMat.color.set('#cfd5df');
+      this.armorShellMat.metalness = 0.08;
+      this.armorShellMat.roughness = 0.36;
+      this.faceplateMat.color.set('#d2d8e2');
+      this.faceplateMat.metalness = 0.03;
+      this.faceplateMat.roughness = 0.48;
+      this.faceplateMat.clearcoat = 0.1;
+
+      this.wingFrameMat.color.set('#cbd2dd');
+      this.wingFrameMat.metalness = 0.82;
+      this.wingFrameMat.roughness = 0.25;
+
+      this.buttonDomeMat.color.set('#e9eef6');
+      this.buttonDomeMat.roughness = 0.14;
+
+      this.rubyRimMat.color.set('#9e0e1e');
+      this.rubyRimMat.emissive.set('#42040c');
+      this.lensDomeMat.color.set('#8e0c1d');
+      this.lensDomeMat.opacity = 0.34;
+
+      this.sidePodLeds.forEach((mat, idx) => {
+        const col = classicRgb[idx % 3];
+        mat.color.set(col);
+        mat.emissive.set(col);
+      });
     } else {
-      // Authentic Bandai Neo Decadriver Metallic Magenta!
-      this.armorShellMat.color.set('#d40062');
-      this.armorShellMat.metalness = 0.36;
-      this.armorShellMat.roughness = 0.26;
-      this.faceplateMat.metalness = 0.22;
-      this.faceplateMat.roughness = 0.3;
-      this.faceplateMat.clearcoat = 0.42;
+      // Neo 2019 Magenta Decadriver: Vibrant Magenta shell + Glossy Jet-Black wings + Dark Smoked Magenta-Ring buttons + Magenta-Rim Smoked lens!
+      this.armorShellMat.color.set('#d61466');
+      this.armorShellMat.metalness = 0.28;
+      this.armorShellMat.roughness = 0.28;
+      this.faceplateMat.color.set('#ffffff');
+      this.faceplateMat.metalness = 0.16;
+      this.faceplateMat.roughness = 0.32;
+      this.faceplateMat.clearcoat = 0.38;
+
+      this.wingFrameMat.color.set('#14151b');
+      this.wingFrameMat.metalness = 0.28;
+      this.wingFrameMat.roughness = 0.32;
+
+      this.buttonDomeMat.color.set('#22242c');
+      this.buttonDomeMat.roughness = 0.22;
+
+      this.rubyRimMat.color.set('#b82864');
+      this.rubyRimMat.emissive.set('#5a0f32');
+      this.lensDomeMat.color.set('#221c24');
+      this.lensDomeMat.opacity = 0.24;
+
+      this.sidePodLeds.forEach((mat) => {
+        mat.color.set('#e05a98');
+        mat.emissive.set('#d63384');
+      });
     }
   }
 
@@ -813,7 +996,8 @@ export class DecadriverModel {
   }
 
   public setCardVisual(card: RiderCard | null) {
-    this.lensCrestMat.map = getCrestLensTexture(card);
+    this.currentCard = card;
+    this.lensCrestMat.map = getCrestLensTexture(card, this.edition);
     this.lensCrestMat.needsUpdate = true;
     if (card) {
       this.activeColor.set(card.glowColor);
@@ -850,11 +1034,11 @@ export class DecadriverModel {
       dt * 12
     );
 
-    // 2. Top Emerald Green O-Signal subtle living pulse
+    // 2. Top Emerald Green O-Signal subtle living pulse (deep translucent emerald glass in IDLE!)
     const greenBoost =
       this.ledMode === 'SCANNING' || this.ledMode === 'HENSHIN' || this.ledMode === 'FINAL_ATTACK'
-        ? 2.4 + Math.sin(elapsed * 22) * 0.8
-        : 1.3 + Math.sin(elapsed * 3) * 0.25;
+        ? 2.0 + Math.sin(elapsed * 22) * 0.65
+        : 0.18 + Math.sin(elapsed * 2.4) * 0.06;
     this.greenSignalMat.emissiveIntensity = greenBoost;
 
     // 3. Slot guide glow when open
@@ -887,7 +1071,7 @@ export class DecadriverModel {
       } else if (this.ledMode === 'TRANSFORMED') {
         pod.emissiveIntensity = 1.15;
       } else {
-        pod.emissiveIntensity = 0.4 + Math.sin(elapsed * 2.4 + i * 0.8) * 0.2;
+        pod.emissiveIntensity = 0.22 + Math.sin(elapsed * 2.0 + i * 0.8) * 0.08;
       }
     }
 
@@ -906,10 +1090,9 @@ export class DecadriverModel {
           mat.emissive.set('#222222');
           break;
         case 'IDLE': {
-          const wave = Math.sin(elapsed * 2.2 - i * 0.6) * 0.5 + 0.5;
-          intensity = 0.25 + wave * 0.65;
-          mat.emissive.copy(this.activeColor);
-          coreIntensity = 0.5 + Math.sin(elapsed * 2.2) * 0.18;
+          intensity = 0.06;
+          mat.emissive.set('#6e0a18');
+          coreIntensity = 0.28 + Math.sin(elapsed * 2.0) * 0.06;
           break;
         }
         case 'OPEN_READY': {
