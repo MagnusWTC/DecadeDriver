@@ -112,6 +112,13 @@ export const RideBooker: React.FC<RideBookerProps> = ({
 
   const stripRef = useRef<HTMLDivElement | null>(null);
   const suppressClickUntilRef = useRef(0);
+  const [headerDragY, setHeaderDragY] = useState(0);
+  const headerSwipeRef = useRef<{
+    startX: number;
+    startY: number;
+    startTime: number;
+    active: boolean;
+  } | null>(null);
   const swipeRef = useRef<{
     card: RiderCard;
     imgUrl: string;
@@ -299,33 +306,146 @@ export const RideBooker: React.FC<RideBookerProps> = ({
     return null;
   }
 
+  const handleHeaderSwipeStart = (clientX: number, clientY: number) => {
+    if (!isMobile || collapsed) return;
+    headerSwipeRef.current = {
+      startX: clientX,
+      startY: clientY,
+      startTime: performance.now(),
+      active: false
+    };
+  };
+
+  const handleHeaderSwipeMove = (clientX: number, clientY: number) => {
+    const s = headerSwipeRef.current;
+    if (!s) return;
+    const dx = clientX - s.startX;
+    const dy = clientY - s.startY;
+    if (!s.active) {
+      if (Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy)) {
+        headerSwipeRef.current = null;
+        setHeaderDragY(0);
+        return;
+      }
+      if (dy > 10 && dy > Math.abs(dx) * 1.15) {
+        s.active = true;
+      } else {
+        return;
+      }
+    }
+    setHeaderDragY(Math.max(0, Math.min(90, dy)));
+  };
+
+  const handleHeaderSwipeEnd = (clientY?: number) => {
+    const s = headerSwipeRef.current;
+    headerSwipeRef.current = null;
+    if (!s) {
+      setHeaderDragY(0);
+      return;
+    }
+    const dy = typeof clientY === 'number' ? clientY - s.startY : headerDragY;
+    const elapsed = Math.max(1, performance.now() - s.startTime);
+    const velocity = dy / elapsed;
+    const shouldClose = s.active && (dy >= 34 || (dy >= 20 && velocity >= 0.25));
+    setHeaderDragY(0);
+    if (shouldClose) {
+      haptics.tap();
+      onToggleCollapsed();
+    }
+  };
+
   return (
     <section
-      className="hud-glass"
+      className={`hud-glass${isMobile ? ' mobile-drawer-enter' : ''}`}
       style={{
         position: 'fixed',
         left: isMobile ? 8 : 16,
         right: isMobile ? 8 : 16,
-        bottom: isMobile ? 'max(8px, env(safe-area-inset-bottom))' : 14,
+        bottom: isMobile ? 'max(8px, var(--safe-bottom))' : 14,
         zIndex: 28,
         borderRadius: isMobile ? 14 : 16,
         overflow: 'hidden',
-        transition: 'all 0.25s cubic-bezier(0.22, 1, 0.36, 1)'
+        transform: isMobile && headerDragY > 0 ? `translateY(${headerDragY}px)` : undefined,
+        transition:
+          isMobile && headerDragY > 0
+            ? 'none'
+            : 'all 0.25s cubic-bezier(0.22, 1, 0.36, 1)'
       }}
     >
-      {/* Mobile Header: 1 compact top bar + 1 scrollable horizontal filter pill strip */}
+      {/* Mobile Header: top swipe-down handle + 1 compact top bar + 1 scrollable horizontal filter pill strip */}
       {isMobile ? (
         <div style={{ display: 'flex', flexDirection: 'column' }}>
+          {/* Top Grab Handle Bar (swipe down to collapse card drawer) */}
           <div
+            onTouchStart={(e) => {
+              if (e.touches.length === 1) {
+                handleHeaderSwipeStart(e.touches[0].clientX, e.touches[0].clientY);
+              }
+            }}
+            onTouchMove={(e) => {
+              if (e.touches.length === 1) {
+                handleHeaderSwipeMove(e.touches[0].clientX, e.touches[0].clientY);
+              }
+            }}
+            onTouchEnd={(e) => {
+              const t = e.changedTouches[0];
+              handleHeaderSwipeEnd(t ? t.clientY : undefined);
+            }}
+            onTouchCancel={() => handleHeaderSwipeEnd()}
+            onPointerDown={(e) => {
+              if (e.pointerType === 'mouse') {
+                (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
+                handleHeaderSwipeStart(e.clientX, e.clientY);
+              }
+            }}
+            onPointerMove={(e) => {
+              if (e.pointerType === 'mouse' && headerSwipeRef.current) {
+                handleHeaderSwipeMove(e.clientX, e.clientY);
+              }
+            }}
+            onPointerUp={(e) => {
+              if (e.pointerType === 'mouse' && headerSwipeRef.current) {
+                handleHeaderSwipeEnd(e.clientY);
+              }
+            }}
             style={{
+              touchAction: 'none',
               display: 'flex',
+              flexDirection: 'column',
               alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 6,
-              padding: '6px 10px',
-              borderBottom: collapsed ? 'none' : '1px solid rgba(255,255,255,0.08)'
+              width: '100%'
             }}
           >
+            <div
+              onClick={onToggleCollapsed}
+              style={{
+                width: '100%',
+                display: 'flex',
+                justifyContent: 'center',
+                padding: '6px 0 2px',
+                cursor: 'pointer'
+              }}
+            >
+              <div
+                style={{
+                  width: 38,
+                  height: 3.5,
+                  borderRadius: 999,
+                  background: headerDragY > 12 ? '#ff4da6' : 'rgba(255, 255, 255, 0.3)'
+                }}
+              />
+            </div>
+            <div
+              style={{
+                width: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 6,
+                padding: '4px 10px 6px',
+                borderBottom: collapsed ? 'none' : '1px solid rgba(255,255,255,0.08)'
+              }}
+            >
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
               <span
                 className="font-display"
@@ -401,6 +521,7 @@ export const RideBooker: React.FC<RideBookerProps> = ({
               >
                 {collapsed ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
               </button>
+            </div>
             </div>
           </div>
 

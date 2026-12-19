@@ -1,7 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeftRight,
   BookOpen,
+  ChevronUp,
   Crosshair,
   LogOut,
   RotateCcw,
@@ -14,6 +15,7 @@ import {
 import { DeviceMode, DriverPhase, RiderCard } from '../types/rider';
 import { RideBookerMode } from '../three/RideBooker3D';
 import { soundEngine } from '../audio/soundEngine';
+import { haptics } from '../utils/haptics';
 
 export interface KTouchUiState {
   litCount: number;
@@ -74,6 +76,15 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   onResetKTouch
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [dockSwipeY, setDockSwipeY] = useState(0);
+  const dockSwipeRef = useRef<{
+    startX: number;
+    startY: number;
+    startTime: number;
+    active: boolean;
+    triggered: boolean;
+  } | null>(null);
+  const suppressClickUntilRef = useRef(0);
   const isKTouch = deviceMode === 'KTOUCH' || deviceMode === 'KTOUCH_21';
   const isOpen = phase === 'OPEN' || phase === 'CARD_LOADED' || phase === 'INSERTING';
   const badge = isKTouch
@@ -132,23 +143,114 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
       return null;
     }
 
+    const canSwipeOpenBooker = !isKTouch && Boolean(onToggleBooker);
+
+    const handleDockSwipeStart = (clientX: number, clientY: number) => {
+      if (!canSwipeOpenBooker) return;
+      dockSwipeRef.current = {
+        startX: clientX,
+        startY: clientY,
+        startTime: performance.now(),
+        active: false,
+        triggered: false
+      };
+    };
+
+    const handleDockSwipeMove = (clientX: number, clientY: number) => {
+      const s = dockSwipeRef.current;
+      if (!s || s.triggered || !canSwipeOpenBooker) return;
+      const dx = clientX - s.startX;
+      const dy = clientY - s.startY;
+      // Only activate on deliberate upward drag (dy < 0)
+      if (!s.active) {
+        if (Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy)) {
+          dockSwipeRef.current = null;
+          setDockSwipeY(0);
+          return;
+        }
+        if (dy < -10 && Math.abs(dy) > Math.abs(dx) * 1.15) {
+          s.active = true;
+        } else {
+          return;
+        }
+      }
+      const clamped = Math.max(-52, Math.min(0, dy));
+      setDockSwipeY(clamped);
+
+      // Smooth instant open once user pulls up >= 42px
+      if (dy <= -42) {
+        s.triggered = true;
+        suppressClickUntilRef.current = performance.now() + 450;
+        dockSwipeRef.current = null;
+        setDockSwipeY(0);
+        haptics.tap();
+        onToggleBooker?.();
+      }
+    };
+
+    const handleDockSwipeEnd = (clientY?: number) => {
+      const s = dockSwipeRef.current;
+      dockSwipeRef.current = null;
+      if (!s || s.triggered || !canSwipeOpenBooker) {
+        setDockSwipeY(0);
+        return;
+      }
+      const dy = typeof clientY === 'number' ? clientY - s.startY : dockSwipeY;
+      const elapsed = Math.max(1, performance.now() - s.startTime);
+      const velocity = -dy / elapsed; // px/ms upward
+      const shouldOpen = s.active && (dy <= -24 || (dy <= -16 && velocity >= 0.25));
+      if (s.active) {
+        suppressClickUntilRef.current = performance.now() + 400;
+      }
+      setDockSwipeY(0);
+      if (shouldOpen) {
+        haptics.tap();
+        onToggleBooker?.();
+      }
+    };
+
     return (
       <div
+        onClickCapture={(e) => {
+          if (performance.now() < suppressClickUntilRef.current) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }}
+        onTouchStart={(e) => {
+          if (e.touches.length === 1) {
+            handleDockSwipeStart(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }}
+        onTouchMove={(e) => {
+          if (e.touches.length === 1) {
+            handleDockSwipeMove(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }}
+        onTouchEnd={(e) => {
+          const t = e.changedTouches[0];
+          handleDockSwipeEnd(t ? t.clientY : undefined);
+        }}
+        onTouchCancel={() => handleDockSwipeEnd()}
         style={{
           position: 'fixed',
           left: 8,
           right: 8,
-          bottom: 'max(10px, env(safe-area-inset-bottom))',
+          bottom: 'max(10px, var(--safe-bottom))',
           zIndex: 26,
           display: 'flex',
           flexDirection: 'column',
           gap: 6,
-          pointerEvents: 'none'
+          pointerEvents: 'none',
+          transform: dockSwipeY !== 0 ? `translateY(${dockSwipeY}px)` : undefined,
+          transition: dockSwipeY !== 0 ? 'none' : 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)'
         }}
       >
         {/* Slim Status + Live Mini Audio Spectrum Pill */}
         <div
           style={{
+            pointerEvents: canSwipeOpenBooker ? 'auto' : 'none',
+            touchAction: canSwipeOpenBooker ? 'none' : undefined,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -193,21 +295,95 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           />
         </div>
 
-        {/* Single Clean Thumb Action Row (centered cleanly on tablets) */}
+        {/* Single Clean Thumb Action Dock (Swipe up anywhere on dock to open RideBooker card drawer!) */}
         <div
           className="hud-glass"
           style={{
             pointerEvents: 'auto',
+            touchAction: canSwipeOpenBooker ? 'none' : undefined,
             display: 'flex',
-            gap: 6,
-            padding: 6,
+            flexDirection: 'column',
+            gap: canSwipeOpenBooker ? 5 : 0,
+            padding: canSwipeOpenBooker ? '5px 6px 6px' : 6,
             borderRadius: 14,
-            justifyContent: 'center',
             width: '100%',
             maxWidth: 560,
-            margin: '0 auto'
+            margin: '0 auto',
+            borderColor:
+              dockSwipeY < -10 ? 'rgba(255, 31, 122, 0.65)' : undefined
           }}
         >
+          {canSwipeOpenBooker && (
+            <div
+              role="button"
+              tabIndex={0}
+              aria-label="上滑打开卡片选择页面"
+              onClick={onToggleBooker}
+              onPointerDown={(e) => {
+                if (e.pointerType === 'mouse') {
+                  (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
+                  handleDockSwipeStart(e.clientX, e.clientY);
+                }
+              }}
+              onPointerMove={(e) => {
+                if (e.pointerType === 'mouse' && dockSwipeRef.current) {
+                  handleDockSwipeMove(e.clientX, e.clientY);
+                }
+              }}
+              onPointerUp={(e) => {
+                if (e.pointerType === 'mouse' && dockSwipeRef.current) {
+                  handleDockSwipeEnd(e.clientY);
+                }
+              }}
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: 3,
+                padding: '2px 0 3px',
+                cursor: 'pointer',
+                touchAction: 'none'
+              }}
+            >
+              <div
+                style={{
+                  width: 38,
+                  height: 3.5,
+                  borderRadius: 999,
+                  background:
+                    dockSwipeY < -10
+                      ? 'linear-gradient(90deg, #ff1f7a, #22d3ee)'
+                      : 'rgba(255, 255, 255, 0.34)',
+                  boxShadow: dockSwipeY < -10 ? '0 0 10px rgba(255, 31, 122, 0.7)' : 'none',
+                  transition: 'background 0.16s ease'
+                }}
+              />
+              <div
+                className="swipe-hint-pill"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 3,
+                  fontSize: 10,
+                  fontWeight: 700,
+                  color: dockSwipeY < -10 ? '#ff6ba9' : '#94a3b8',
+                  letterSpacing: '0.04em'
+                }}
+              >
+                <ChevronUp size={12} style={{ color: '#ff4da6' }} />
+                <span>{dockSwipeY < -18 ? '松手展开卡盒' : '上滑调出卡片选择'}</span>
+              </div>
+            </div>
+          )}
+
+          <div
+            style={{
+              display: 'flex',
+              gap: 6,
+              justifyContent: 'center',
+              width: '100%'
+            }}
+          >
           {isKTouch ? (
             <>
               <button
@@ -317,6 +493,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
               )}
             </>
           )}
+          </div>
         </div>
       </div>
     );

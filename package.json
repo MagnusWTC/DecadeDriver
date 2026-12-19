@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "build:bilibili": "node scripts/build_bilibili_toy.mjs",
     "preview": "vite preview",
     "cap:sync": "npm run build && npx cap sync android"
   },

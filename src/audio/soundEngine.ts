@@ -47,6 +47,11 @@ export const BGM_TRACKS: BgmTrack[] = [
 ];
 
 const SOUND_BASE = `${import.meta.env.BASE_URL}sounds/`;
+const USE_COMPRESSED_MP3 = import.meta.env.VITE_BILIBILI_TOY === 'true';
+
+function resolveSoundFilename(filename: string): string {
+  return USE_COMPRESSED_MP3 ? filename.replace(/\.wav$/i, '.mp3') : filename;
+}
 
 export const CORE_PRELOAD_SOUNDS: string[] = [
   'effect_opening.mp3',
@@ -163,7 +168,8 @@ class DecadeSoundEngine {
         const controller = new AbortController();
         const timer = window.setTimeout(() => controller.abort(), timeoutMs);
         try {
-          const res = await fetch(`${SOUND_BASE}${filename}`, { signal: controller.signal });
+          const resolvedFilename = resolveSoundFilename(filename);
+          const res = await fetch(`${SOUND_BASE}${resolvedFilename}`, { signal: controller.signal });
           window.clearTimeout(timer);
           if (!res.ok) continue;
           const arr = await res.arrayBuffer();

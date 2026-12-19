@@ -112,7 +112,7 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
           className="hud-glass"
           style={{
             position: 'fixed',
-            top: isMobile ? 'calc(max(8px, env(safe-area-inset-top)) + 48px)' : 64,
+            top: isMobile ? 'calc(max(8px, var(--safe-top)) + 48px)' : 64,
             right: isMobile ? 8 : 16,
             width: isMobile ? 236 : 250,
             borderRadius: 12,
@@ -256,7 +256,7 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
       <header
         style={{
           position: 'fixed',
-          top: 'max(8px, env(safe-area-inset-top))',
+          top: 'max(8px, var(--safe-top))',
           left: 8,
           right: 8,
           zIndex: 30,
@@ -387,7 +387,7 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
               className="hud-glass"
               style={{
                 position: 'fixed',
-                top: 'calc(max(8px, env(safe-area-inset-top)) + 48px)',
+                top: 'calc(max(8px, var(--safe-top)) + 48px)',
                 left: 8,
                 right: 8,
                 maxWidth: 460,

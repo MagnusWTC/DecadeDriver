@@ -1,5 +1,8 @@
 node_modules/
 dist/
+dist-bilibili/
+bilibili-assets/
+decade-driver-bilibili-toy.zip
 .DS_Store
 *.log
 .env

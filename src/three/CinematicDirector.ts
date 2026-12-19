@@ -165,14 +165,22 @@ export class CinematicDirector {
       THREE.MathUtils.lerp(k0.look[2], k1.look[2], u)
     );
 
-    // Portrait mobile framing scale so the wide Decadriver stays neatly inside narrow viewports
+    // Portrait mobile framing scale so the wide Decadriver (including wide-open handles during CARD_INSERT) stays neatly inside narrow viewports
     if (aspect < 1.0) {
-      const mobileScale = THREE.MathUtils.clamp(1.16 / Math.max(aspect, 0.44), 1.12, 2.05);
+      const mobileScale = THREE.MathUtils.clamp(1.22 / Math.max(aspect, 0.38), 1.15, 2.75);
       this.outLook.x = 0;
-      this.outLook.y -= 0.28;
+      this.outLook.y -= 0.16;
       const offset = this.outPos.clone().sub(this.outLook);
-      offset.x *= 0.65;
+      offset.x *= this.activeType === 'CARD_INSERT' ? 0.35 : 0.62;
       offset.multiplyScalar(mobileScale);
+      if (this.activeType === 'CARD_INSERT') {
+        const vFovRad = THREE.MathUtils.degToRad(camera.fov || 40);
+        const tanHalfH = Math.tan(vFovRad * 0.5) * Math.max(aspect, 0.35);
+        const minOpenDist = 3.35 / tanHalfH;
+        if (offset.length() < minOpenDist) {
+          offset.setLength(minOpenDist);
+        }
+      }
       this.outPos.copy(this.outLook).add(offset);
     }
 

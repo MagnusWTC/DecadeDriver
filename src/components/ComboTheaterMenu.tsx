@@ -36,7 +36,7 @@ export const ComboTheaterMenu: React.FC<ComboTheaterMenuProps> = ({
         className="hud-glass"
         style={{
           position: 'fixed',
-          top: isMobile ? 'calc(max(8px, env(safe-area-inset-top)) + 48px)' : 64,
+          top: isMobile ? 'calc(max(8px, var(--safe-top)) + 48px)' : 64,
           right: isMobile ? 8 : 16,
           width: isMobile ? 'min(310px, calc(100vw - 16px))' : 332,
           borderRadius: 14,

@@ -179,7 +179,7 @@ export class DecadeScene {
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.065;
     this.controls.minDistance = 2.4;
-    this.controls.maxDistance = 16.5;
+    this.controls.maxDistance = 28;
     this.controls.maxPolarAngle = Math.PI * 0.85;
     this.controls.target.copy(initialCam.target);
     this.controls.addEventListener('start', () => {
@@ -455,21 +455,39 @@ export class DecadeScene {
     this.camLerpActive = true;
   }
 
-  private computeResponsiveCamera(preset: CameraPreset, w: number, h: number) {
+  private computeResponsiveCamera(
+    preset: CameraPreset,
+    w: number,
+    h: number,
+    openAmount = this.targetOpen
+  ) {
     const cfg = CAMERA_PRESETS[preset];
     const basePos = new THREE.Vector3(...cfg.pos);
     const baseTarget = new THREE.Vector3(...cfg.target);
     const aspect = w / Math.max(1, h);
 
+    // Exact horizontal FOV framing for closed vs fully-opened Decadriver (Classic White & Neo Magenta)
+    const vFovRad = THREE.MathUtils.degToRad(this.camera?.fov ?? 40);
+    const tanHalfH = Math.tan(vFovRad * 0.5) * Math.max(aspect, 0.35);
+    const openFactor = this.isKTouchMode() ? 0 : THREE.MathUtils.clamp(openAmount, 0, 1);
+    const desiredHalfWidth = THREE.MathUtils.lerp(2.42, 3.38, openFactor);
+    const requiredFitDist = desiredHalfWidth / tanHalfH;
+
     if (aspect < 1.0) {
-      // Portrait mobile & portrait tablet: pull camera back proportionally so the entire wide Decadriver & K-Touch fit with generous margins!
-      const scale = THREE.MathUtils.clamp(1.22 / Math.max(aspect, 0.42), 1.18, 2.32);
+      // Portrait mobile & portrait tablet: dynamically pull back & square up when belt opens so both handles stay fully visible!
+      const baseScale = THREE.MathUtils.clamp(1.22 / Math.max(aspect, 0.38), 1.18, 2.55);
       baseTarget.x = 0;
-      baseTarget.y = preset === 'SLOT' ? 0.25 : -0.18;
+      baseTarget.y = preset === 'SLOT' ? 0.25 : THREE.MathUtils.lerp(-0.16, -0.05, openFactor);
 
       const offset = basePos.clone().sub(new THREE.Vector3(...cfg.target));
-      offset.x *= 0.6;
-      offset.multiplyScalar(scale);
+      // Slightly square the angle when wide-open on narrow phones for crisp symmetrical full-belt framing
+      offset.x *= THREE.MathUtils.lerp(0.55, 0.24, openFactor);
+      offset.multiplyScalar(baseScale);
+
+      if (preset !== 'SIDE' && offset.length() < requiredFitDist) {
+        offset.setLength(requiredFitDist);
+      }
+
       return {
         pos: baseTarget.clone().add(offset),
         target: baseTarget
@@ -478,11 +496,14 @@ export class DecadeScene {
 
     if (!this.hasLeftSidebar) {
       // Landscape tablet / touch compact layout (no left sidebar): center cleanly and ensure 4:3 / 3:2 tablets never clip wide handles
-      const scale = THREE.MathUtils.clamp(1.58 / Math.max(aspect, 1.0), 1.0, 1.38);
+      const scale = THREE.MathUtils.clamp(1.58 / Math.max(aspect, 1.0), 1.0, 1.42);
       baseTarget.x = 0;
       baseTarget.y = preset === 'SLOT' ? 0.35 : -0.12;
       const offset = basePos.clone().sub(new THREE.Vector3(...cfg.target));
       offset.multiplyScalar(scale);
+      if (preset !== 'SIDE' && openFactor > 0.05 && offset.length() < requiredFitDist) {
+        offset.setLength(requiredFitDist);
+      }
       return {
         pos: baseTarget.clone().add(offset),
         target: baseTarget
@@ -490,6 +511,20 @@ export class DecadeScene {
     }
 
     return { pos: basePos, target: baseTarget };
+  }
+
+  private reframeForBeltOpen(openAmount: number) {
+    if (this.isKTouchMode()) return;
+    const w = this.container.clientWidth || window.innerWidth;
+    const h = this.container.clientHeight || window.innerHeight;
+    const aspect = w / Math.max(1, h);
+    if (aspect >= 1.35) return;
+
+    this.cinematic.cancel();
+    const next = this.computeResponsiveCamera(this.currentPreset, w, h, openAmount);
+    this.camTargetPos.copy(next.pos);
+    this.camTargetLook.copy(next.target);
+    this.camLerpActive = true;
   }
 
   private onResize = () => {
@@ -992,6 +1027,7 @@ export class DecadeScene {
     this.prefixPlayedForCardId = null;
     haptics.handleOpen();
     soundEngine.playHandleOpen();
+    this.reframeForBeltOpen(1);
 
     // TV-accurate: NO ding-ding standby loop when opening the belt!
     if (this.activeCard) {
@@ -1012,6 +1048,7 @@ export class DecadeScene {
     haptics.henshinSlam();
     soundEngine.playHandleClose();
     this.shakeIntensity = 0.085;
+    this.reframeForBeltOpen(0);
 
     if (this.activeCard) {
       this.setPhase('CLOSING');
@@ -1210,6 +1247,7 @@ export class DecadeScene {
     if (this.targetOpen < 0.8) {
       this.targetOpen = 1;
       this.driver.setOpenAmount(1);
+      this.reframeForBeltOpen(1);
     }
     this.performCardInsertion(card, autoCloseAfter, true, myToken);
   }
@@ -1423,13 +1461,28 @@ export class DecadeScene {
     this.rideBooker3D.root.position.y = hoverY;
     this.rideBooker3D.root.position.z = this.driverZOffset;
 
-    // 4. Tokusatsu Cinematic Director OR Camera preset lerp + impact shake
+    // 4. Tokusatsu Cinematic Director OR Camera preset lerp + live mobile open-belt framing + impact shake
     const aspect = (this.container.clientWidth || window.innerWidth) / Math.max(1, this.container.clientHeight || window.innerHeight);
     const cinematicDriving = this.cinematic.update(dt, aspect, this.camera, this.controls.target);
 
+    if (!cinematicDriving && this.draggingHandle && !this.isKTouchMode() && aspect < 1.35) {
+      // Real-time zoom-out while user drags 3D belt handles open on mobile so handles never leave screen
+      const vFovRad = THREE.MathUtils.degToRad(this.camera.fov);
+      const tanHalfH = Math.tan(vFovRad * 0.5) * Math.max(aspect, 0.35);
+      const liveHalfW = THREE.MathUtils.lerp(2.42, 3.38, this.currentOpen);
+      const liveRequiredDist = liveHalfW / tanHalfH;
+      const viewVec = this.camera.position.clone().sub(this.controls.target);
+      const currentDist = viewVec.length();
+      if (currentDist > 0.01 && currentDist < liveRequiredDist) {
+        const nextDist = THREE.MathUtils.lerp(currentDist, liveRequiredDist, 1 - Math.exp(-8 * dt));
+        viewVec.setLength(nextDist);
+        this.camera.position.copy(this.controls.target).add(viewVec);
+      }
+    }
+
     if (!cinematicDriving && this.camLerpActive) {
-      this.camera.position.lerp(this.camTargetPos, 1 - Math.exp(-5.5 * dt));
-      this.controls.target.lerp(this.camTargetLook, 1 - Math.exp(-5.5 * dt));
+      this.camera.position.lerp(this.camTargetPos, 1 - Math.exp(-6.2 * dt));
+      this.controls.target.lerp(this.camTargetLook, 1 - Math.exp(-6.2 * dt));
       if (this.camera.position.distanceTo(this.camTargetPos) < 0.03) {
         this.camLerpActive = false;
       }

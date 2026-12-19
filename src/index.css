@@ -6,6 +6,14 @@
   --bg-dark: #07070d;
   --panel-bg: rgba(11, 12, 20, 0.76);
   --panel-border: rgba(255, 255, 255, 0.12);
+  --toy-safe-top: 0px;
+  --toy-safe-right: 0px;
+  --toy-safe-bottom: 0px;
+  --toy-safe-left: 0px;
+  --safe-top: max(env(safe-area-inset-top, 0px), var(--toy-safe-top, 0px));
+  --safe-right: max(env(safe-area-inset-right, 0px), var(--toy-safe-right, 0px));
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--toy-safe-bottom, 0px));
+  --safe-left: max(env(safe-area-inset-left, 0px), var(--toy-safe-left, 0px));
 }
 
 * {
@@ -26,7 +34,7 @@ body,
   overscroll-behavior: none;
   background: var(--bg-dark);
   color: #f8fafc;
-  font-family: 'Rajdhani', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Rajdhani', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -43,7 +51,7 @@ body,
 }
 
 .font-display {
-  font-family: 'Orbitron', 'Noto Sans SC', sans-serif;
+  font-family: 'Orbitron', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
 /* Custom thin futuristic scrollbar for Ride Booker */
@@ -125,6 +133,21 @@ body,
   50% {
     transform: translateY(-2px);
   }
+}
+
+@keyframes drawerSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-drawer-enter {
+  animation: drawerSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .swipe-hint-pill svg {

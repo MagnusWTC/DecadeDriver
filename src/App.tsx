@@ -692,7 +692,7 @@ export const App: React.FC = () => {
           className="hud-glass"
           style={{
             position: 'fixed',
-            top: isMobile ? 'calc(max(8px, env(safe-area-inset-top)) + 52px)' : 74,
+            top: isMobile ? 'calc(max(8px, var(--safe-top)) + 52px)' : 74,
             right: isMobile ? 8 : 16,
             zIndex: 42,
             borderRadius: 12,
@@ -871,7 +871,7 @@ export const App: React.FC = () => {
           className="hud-glass animate-announce"
           style={{
             position: 'fixed',
-            top: isMobile ? 'calc(max(8px, env(safe-area-inset-top)) + 52px)' : 84,
+            top: isMobile ? 'calc(max(8px, var(--safe-top)) + 52px)' : 84,
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 37,
@@ -899,7 +899,7 @@ export const App: React.FC = () => {
           className="animate-announce"
           style={{
             position: 'fixed',
-            top: isMobile ? 'calc(max(8px, env(safe-area-inset-top)) + 52px)' : 84,
+            top: isMobile ? 'calc(max(8px, var(--safe-top)) + 52px)' : 84,
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 40,
@@ -949,8 +949,8 @@ export const App: React.FC = () => {
           style={{
             position: 'fixed',
             top: announcement
-              ? (isMobile ? 'calc(max(8px, env(safe-area-inset-top)) + 114px)' : 168)
-              : (isMobile ? 'calc(max(8px, env(safe-area-inset-top)) + 54px)' : 88),
+              ? (isMobile ? 'calc(max(8px, var(--safe-top)) + 114px)' : 168)
+              : (isMobile ? 'calc(max(8px, var(--safe-top)) + 54px)' : 88),
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 38,
