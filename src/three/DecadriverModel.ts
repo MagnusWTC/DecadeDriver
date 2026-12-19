@@ -297,9 +297,9 @@ export class DecadriverModel {
       roughness: 0.35
     });
 
-    // Core inner black rectangular body (kept cleanly inside closed silver wing silhouette)
+    // Core inner black rectangular body (kept cleanly behind the rotating central buckle!)
     const coreBox = new THREE.Mesh(new THREE.BoxGeometry(2.55, 1.32, 0.38), blackMat);
-    coreBox.position.set(0, 0, -0.1);
+    coreBox.position.set(0, 0, -0.14);
     coreBox.castShadow = true;
     coreBox.receiveShadow = true;
     this.buckleGroup.add(coreBox);
@@ -307,23 +307,23 @@ export class DecadriverModel {
     // Corrugated mechanical accordion ribs on inner chassis (seen in the exposed sliding gap!)
     for (let x = -1.28; x <= 1.28; x += 0.13) {
       if (Math.abs(x) < 0.78) continue;
-      const rib = new THREE.Mesh(new THREE.BoxGeometry(0.055, 1.12, 0.08), gunmetalMat);
-      rib.position.set(x, 0, 0.11);
+      const rib = new THREE.Mesh(new THREE.BoxGeometry(0.055, 1.12, 0.06), gunmetalMat);
+      rib.position.set(x, 0, 0.05);
       this.buckleGroup.add(rib);
     }
 
-    // Twin cylindrical precision chrome telescoping rails
+    // Twin cylindrical precision chrome telescoping rails (strictly behind z=0.08 for zero clash during 90° rotation)
     for (const ry of [-0.46, 0.46]) {
       const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 3.25, 20), chromeMat);
       rod.rotation.z = Math.PI / 2;
-      rod.position.set(0, ry, 0.08);
+      rod.position.set(0, ry, 0.03);
       this.buckleGroup.add(rod);
     }
 
     // Signature magenta/red mechanical detent stops visible when opened
-    for (const sx of [-0.98, 0.98]) {
-      const tab = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.3, 0.11), redTabMat);
-      tab.position.set(sx, 0, 0.14);
+    for (const sx of [-1.06, 1.06]) {
+      const tab = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.3, 0.08), redTabMat);
+      tab.position.set(sx, 0, 0.05);
       this.buckleGroup.add(tab);
     }
   }
@@ -364,28 +364,28 @@ export class DecadriverModel {
     blackBackingShape.holes.push(backHole);
 
     const blackBackingGeo = new THREE.ExtrudeGeometry(blackBackingShape, {
-      depth: 0.24,
+      depth: 0.23,
       bevelEnabled: false
     });
     const blackBacking = new THREE.Mesh(blackBackingGeo, matteBlackMat);
-    blackBacking.position.set(0, 0, 0.08);
+    blackBacking.position.set(0, 0, 0.09);
     group.add(blackBacking);
 
-    // Right waist (3:00): 6 crisp vertical corrugated black mechanical fins (exact real-life detail!)
+    // Right waist (3:00): 6 crisp vertical corrugated black mechanical fins (rotates to 6:00 when opened!)
     for (let i = 0; i < 6; i++) {
       const fx = 0.76 + i * 0.052;
       const fin = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.34, 0.06), matteBlackMat);
-      fin.position.set(fx, 0, 0.33);
+      fin.position.set(fx, 0, 0.34);
       group.add(fin);
     }
 
-    // Left waist (9:00): Curved U-notch collar hugging the inner button (silver on Classic, black on Neo)
+    // Left waist (9:00): Curved U-notch collar hugging the card-slot side (rotates to 12:00 top when opened!)
     const leftNotchRing = new THREE.Mesh(
       new THREE.TorusGeometry(0.2, 0.026, 12, 24, Math.PI),
       this.wingFrameMat
     );
     leftNotchRing.rotation.z = -Math.PI / 2;
-    leftNotchRing.position.set(-1.08, 0, 0.325);
+    leftNotchRing.position.set(-1.08, 0, 0.335);
     group.add(leftNotchRing);
 
     // 2. Sculpted UPPER & LOWER White/Magenta Half-Shells (exact rounded-barrel contour from real photo!)
@@ -446,7 +446,7 @@ export class DecadriverModel {
         bevelSegments: 4
       });
       const shellMesh = new THREE.Mesh(shellGeo, this.armorShellMat);
-      shellMesh.position.set(0, 0, 0.09);
+      shellMesh.position.set(0, 0, 0.1);
       shellMesh.castShadow = true;
       shellMesh.receiveShadow = true;
       group.add(shellMesh);
@@ -461,12 +461,12 @@ export class DecadriverModel {
         fUv.setXY(i, vx / 2.28 + 0.5, vy / 2.28 + 0.5);
       }
       const faceMesh = new THREE.Mesh(faceGeo, this.faceplateMat);
-      faceMesh.position.set(0, 0, 0.375);
+      faceMesh.position.set(0, 0, 0.385);
       faceMesh.receiveShadow = true;
       group.add(faceMesh);
     }
 
-    // 3. Sleek Low-Profile Metallic Silver Top Chassis Rim (tucked behind the top white curve, just like real photo!)
+    // 3. Sleek Low-Profile Metallic Silver Top Chassis Rim (tucked behind the top white curve, rotates 90° CW with buckle!)
     const topRimShape = new THREE.Shape();
     topRimShape.moveTo(-1.12, 0.72);
     topRimShape.lineTo(-0.92, 1.04);
@@ -476,18 +476,18 @@ export class DecadriverModel {
     topRimShape.closePath();
 
     const topRimGeo = new THREE.ExtrudeGeometry(topRimShape, {
-      depth: 0.24,
+      depth: 0.16,
       bevelEnabled: true,
-      bevelThickness: 0.025,
-      bevelSize: 0.02,
+      bevelThickness: 0.022,
+      bevelSize: 0.018,
       bevelSegments: 2
     });
     const topRimMesh = new THREE.Mesh(topRimGeo, this.wingFrameMat);
-    topRimMesh.position.set(0, 0, -0.02);
+    topRimMesh.position.set(0, 0, 0.08);
     topRimMesh.castShadow = true;
     group.add(topRimMesh);
 
-    // Subtle engraved "D E C A D E" silver strip on the top deck edge (visible from top / slot camera!)
+    // Subtle engraved "D E C A D E" silver strip on the 12:00 crown edge (rotates to 3:00 side when opened!)
     const topDeckPlate = new THREE.Mesh(
       new THREE.PlaneGeometry(1.18, 0.14),
       new THREE.MeshStandardMaterial({
@@ -497,19 +497,11 @@ export class DecadriverModel {
       })
     );
     topDeckPlate.rotation.x = -Math.PI / 2;
-    topDeckPlate.position.set(0, 1.12, 0.12);
+    topDeckPlate.position.set(0, 1.13, 0.18);
     group.add(topDeckPlate);
 
-    // Recessed card-entry slit on top behind the front white arc
-    const topCardSlit = new THREE.Mesh(
-      new THREE.BoxGeometry(0.84, 0.03, 0.065),
-      new THREE.MeshBasicMaterial({ color: '#030306' })
-    );
-    topCardSlit.position.set(0, 1.11, 0.21);
-    group.add(topCardSlit);
-
     // 4. THE SIGNATURE EMERALD-GREEN O-SIGNAL LENS AT 12:00
-    // Nestled flush inside the carved 12:00 arch notch, directly touching the matte-black circular ring (exact 1:1 match to both real photos!)
+    // Nestled flush inside the carved 12:00 arch notch; rotates 90° clockwise to 3:00 when belt opens!
     const gw = 0.064;
     const gTopCenterY = 0.814;
     const gBottomR = 0.728;
@@ -528,7 +520,7 @@ export class DecadriverModel {
       matteBlackMat
     );
     greenWell.scale.set(1.16, 1.02, 1);
-    greenWell.position.set(0, -0.014, 0.315);
+    greenWell.position.set(0, -0.014, 0.325);
     group.add(greenWell);
 
     this.greenSignalMat = new THREE.MeshPhysicalMaterial({
@@ -548,10 +540,13 @@ export class DecadriverModel {
       bevelSegments: 4
     });
     const greenOrb = new THREE.Mesh(greenLensGeo, this.greenSignalMat);
-    greenOrb.position.set(0, 0, 0.342);
+    greenOrb.position.set(0, 0, 0.352);
     group.add(greenOrb);
 
-    this.buckleGroup.add(group);
+    // Mount the entire central card-reader housing inside `turretGroup` (offset by -0.22 to match turretGroup z=0.22)
+    // so pulling the belt open physically rotates the ENTIRE central buckle 90° clockwise (both Classic White & Neo Magenta)!
+    group.position.set(0, 0, -0.22);
+    this.turretGroup.add(group);
   }
 
   /**
@@ -831,18 +826,18 @@ export class DecadriverModel {
     this.lensCoreLight.position.set(0, 0, 0.45);
     this.turretGroup.add(this.lensCoreLight);
 
-    // 7. Top Machined Optical Card Slot (at +X in turret-local -> rotates straight UP to +Y when open!)
+    // 7. Optical Card Slot (tucked at -X / 9:00 behind the left wing when closed -> rotates 90° clockwise straight UP to +Y / 12:00 when open!)
     const slotGroup = new THREE.Group();
-    slotGroup.position.set(0.7, 0, -0.02);
-    slotGroup.rotation.z = -Math.PI / 2;
+    slotGroup.position.set(-1.05, 0, -0.02);
+    slotGroup.rotation.z = Math.PI / 2;
 
-    const slotHousing = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.14, 0.24), satinSilverMat);
+    const slotHousing = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.13, 0.22), satinSilverMat);
     slotHousing.userData = { interactType: 'SLOT' };
     slotGroup.add(slotHousing);
     this.interactiveMeshes.push(slotHousing);
 
     const slotAperture = new THREE.Mesh(
-      new THREE.BoxGeometry(0.8, 0.15, 0.07),
+      new THREE.BoxGeometry(0.82, 0.145, 0.07),
       new THREE.MeshBasicMaterial({ color: '#030306' })
     );
     slotAperture.position.set(0, 0.01, 0);
@@ -853,8 +848,8 @@ export class DecadriverModel {
       transparent: true,
       opacity: 0
     });
-    const slotGuide = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.024, 0.09), this.slotGuideGlowMat);
-    slotGuide.position.set(0, 0.076, 0);
+    const slotGuide = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.024, 0.09), this.slotGuideGlowMat);
+    slotGuide.position.set(0, 0.072, 0);
     slotGroup.add(slotGuide);
 
     // Optical Barcode Scanner Laser Beam aligned with the LEFT barcode side of the inserted card!
@@ -871,8 +866,10 @@ export class DecadriverModel {
 
     this.turretGroup.add(slotGroup);
 
-    // 8. Card Mount Group inside turret (rotates 90° smoothly WITH the drum!)
-    this.cardMountGroup.rotation.z = -Math.PI / 2;
+    // 8. Card Mount Group inside turret (rotates 90° smoothly WITH the entire central buckle!)
+    // When open (turretGroup.rotation.z = -PI/2), total z rotation = 0 -> card slides straight down from top (+Y).
+    // When closed (turretGroup.rotation.z = 0), total z rotation = +PI/2 -> card rotates 90° CCW to lock sideways inside belt!
+    this.cardMountGroup.rotation.z = Math.PI / 2;
     this.cardMountGroup.position.set(0, 0, -0.01);
     this.turretGroup.add(this.cardMountGroup);
   }
@@ -882,7 +879,7 @@ export class DecadriverModel {
    */
   private buildUndersideCsmButtons() {
     const group = new THREE.Group();
-    group.position.set(0, -1.06, 0.08);
+    group.position.set(0, -1.06, -0.1);
 
     const bgmBtn = new THREE.Mesh(
       new THREE.CylinderGeometry(0.085, 0.085, 0.08, 16),
@@ -1034,9 +1031,10 @@ export class DecadriverModel {
     this.leftHandleGroup.position.x = -travel;
     this.rightHandleGroup.position.x = travel;
 
-    // Mechanical rack-and-pinion linkage: turret rotates 0° -> +90° as handles slide open!
-    const rotT = THREE.MathUtils.smoothstep(this.openAmount, 0.08, 0.92);
-    this.turretGroup.rotation.z = rotT * (Math.PI / 2);
+    // Mechanical rack-and-pinion linkage: entire central card-reader buckle rotates 90° CLOCKWISE
+    // as handles slide outward (12:00 green O-Signal -> 3:00 right; 9:00 card slot -> 12:00 top)!
+    const rotT = THREE.MathUtils.smoothstep(this.openAmount, 0.14, 0.92);
+    this.turretGroup.rotation.z = -rotT * (Math.PI / 2);
   }
 
   public getOpenAmount(): number {
