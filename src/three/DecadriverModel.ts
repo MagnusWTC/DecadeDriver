@@ -21,6 +21,8 @@ export class DecadriverModel {
   public readonly root = new THREE.Group();
   /** All Decadriver buckle components (mounts cleanly onto the right-hip side holster in K-Touch mode!) */
   public readonly buckleGroup = new THREE.Group();
+  /** Stationary belt base (inner rail chassis, left/right 3-LED wing handles, underside CSM buttons) — hidden when core buckle detaches to right hip for K-Touch! */
+  private readonly beltBaseGroup = new THREE.Group();
   private rightSideHolster!: THREE.Group;
 
   // Articulated groups
@@ -78,6 +80,7 @@ export class DecadriverModel {
 
   constructor() {
     this.root.add(this.buckleGroup);
+    this.buckleGroup.add(this.beltBaseGroup);
     this.buildMaterials();
     this.buildBeltStraps();
     this.buildInnerRailChassis();
@@ -302,14 +305,14 @@ export class DecadriverModel {
     coreBox.position.set(0, 0, -0.14);
     coreBox.castShadow = true;
     coreBox.receiveShadow = true;
-    this.buckleGroup.add(coreBox);
+    this.beltBaseGroup.add(coreBox);
 
     // Corrugated mechanical accordion ribs on inner chassis (seen in the exposed sliding gap!)
     for (let x = -1.28; x <= 1.28; x += 0.13) {
       if (Math.abs(x) < 0.78) continue;
       const rib = new THREE.Mesh(new THREE.BoxGeometry(0.055, 1.12, 0.06), gunmetalMat);
       rib.position.set(x, 0, 0.05);
-      this.buckleGroup.add(rib);
+      this.beltBaseGroup.add(rib);
     }
 
     // Twin cylindrical precision chrome telescoping rails (strictly behind z=0.08 for zero clash during 90° rotation)
@@ -317,14 +320,14 @@ export class DecadriverModel {
       const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 3.25, 20), chromeMat);
       rod.rotation.z = Math.PI / 2;
       rod.position.set(0, ry, 0.03);
-      this.buckleGroup.add(rod);
+      this.beltBaseGroup.add(rod);
     }
 
     // Signature magenta/red mechanical detent stops visible when opened
     for (const sx of [-1.06, 1.06]) {
       const tab = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.3, 0.08), redTabMat);
       tab.position.set(sx, 0, 0.05);
-      this.buckleGroup.add(tab);
+      this.beltBaseGroup.add(tab);
     }
   }
 
@@ -703,7 +706,7 @@ export class DecadriverModel {
       hoverStrip.position.set(1.99 * side, 0, 0.16);
       group.add(hoverStrip);
 
-      this.buckleGroup.add(group);
+      this.beltBaseGroup.add(group);
     };
 
     buildSide(-1);
@@ -915,21 +918,22 @@ export class DecadriverModel {
       group.add(slit);
     }
 
-    this.buckleGroup.add(group);
+    this.beltBaseGroup.add(group);
   }
 
   /**
    * TV-Accurate K-Touch Side-Holster Mounting!
-   * When K-Touch is mounted onto the front center belt dock, the 1:1 Decadriver buckle detaches
-   * and clips cleanly onto the right-hip side holder on the exact same waist belt!
+   * When K-Touch is mounted onto the front center belt dock, ONLY the detached bare center
+   * Decadriver core buckle (without the side wing handles or rail base) clips onto the right-hip holder!
    */
   public setBuckleHolstered(holstered: boolean) {
     this.rightSideHolster.visible = holstered;
+    this.beltBaseGroup.visible = !holstered;
     if (holstered) {
       this.setOpenAmount(0);
       this.buckleGroup.position.set(2.96, -0.02, -1.56);
       this.buckleGroup.rotation.set(0, 1.18, 0);
-      this.buckleGroup.scale.setScalar(0.54);
+      this.buckleGroup.scale.setScalar(0.64);
     } else {
       this.buckleGroup.position.set(0, 0, 0);
       this.buckleGroup.rotation.set(0, 0, 0);
