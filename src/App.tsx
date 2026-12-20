@@ -109,15 +109,19 @@ export const App: React.FC = () => {
   const [isMobile, setIsMobile] = useState(() => detectCompactTouchLayout());
   const [bookerCollapsed, setBookerCollapsed] = useState(() => detectCompactTouchLayout());
 
+  const prevCompactRef = useRef<boolean>(detectCompactTouchLayout());
+
   useEffect(() => {
     const mqWidth = window.matchMedia('(max-width: 1180px)');
     const mqCoarse = window.matchMedia('(pointer: coarse)');
     const update = () => {
       const compact = detectCompactTouchLayout();
       setIsMobile(compact);
-      if (compact) {
+      // Only auto-collapse RideBooker when transitioning from desktop -> mobile (NEVER on virtual keyboard resize!)
+      if (compact && !prevCompactRef.current) {
         setBookerCollapsed(true);
       }
+      prevCompactRef.current = compact;
       sceneRef.current?.setHasLeftSidebar(!compact);
     };
     update();

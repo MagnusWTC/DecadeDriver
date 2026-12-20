@@ -36,6 +36,26 @@ body,
   color: #f8fafc;
   font-family: 'Rajdhani', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+button,
+input,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+/* Prevent iOS Safari / WKWebView / iPadOS auto-zoom when focusing inputs on any touch or Apple device */
+@media (pointer: coarse), (hover: none) {
+  .booker-search-input {
+    font-size: 16px !important;
+  }
+}
+@supports (-webkit-touch-callout: none) {
+  .booker-search-input {
+    font-size: 16px !important;
+  }
 }
 
 .viewport-3d {

@@ -111,6 +111,7 @@ export const RideBooker: React.FC<RideBookerProps> = ({
   }, [recentCardIds]);
 
   const stripRef = useRef<HTMLDivElement | null>(null);
+  const mobileSearchInputRef = useRef<HTMLInputElement | null>(null);
   const suppressClickUntilRef = useRef(0);
   const [headerDragY, setHeaderDragY] = useState(0);
   const headerSwipeRef = useRef<{
@@ -302,6 +303,24 @@ export const RideBooker: React.FC<RideBookerProps> = ({
     return list;
   }, [cards, deckMode, favoriteSet, recentOrderMap, filter, eraFilter, onlyOriginalVoice, search]);
 
+  useEffect(() => {
+    if (showMobileSearch && !collapsed) {
+      const raf = requestAnimationFrame(() => {
+        mobileSearchInputRef.current?.focus({ preventScroll: true });
+      });
+      return () => cancelAnimationFrame(raf);
+    }
+  }, [showMobileSearch, collapsed]);
+
+  const handleSearchBlur = () => {
+    // Restore viewport scroll cleanly after mobile virtual keyboard closes (prevents iOS/WKWebView offset lock)
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      if (document.documentElement) document.documentElement.scrollTop = 0;
+      if (document.body) document.body.scrollTop = 0;
+    });
+  };
+
   if (isMobile && collapsed) {
     return null;
   }
@@ -378,6 +397,7 @@ export const RideBooker: React.FC<RideBookerProps> = ({
           {/* Top Grab Handle Bar (swipe down to collapse card drawer) */}
           <div
             onTouchStart={(e) => {
+              if ((e.target as HTMLElement).closest('button, input')) return;
               if (e.touches.length === 1) {
                 handleHeaderSwipeStart(e.touches[0].clientX, e.touches[0].clientY);
               }
@@ -393,6 +413,7 @@ export const RideBooker: React.FC<RideBookerProps> = ({
             }}
             onTouchCancel={() => handleHeaderSwipeEnd()}
             onPointerDown={(e) => {
+              if ((e.target as HTMLElement).closest('button, input')) return;
               if (e.pointerType === 'mouse') {
                 (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
                 handleHeaderSwipeStart(e.clientX, e.clientY);
@@ -536,20 +557,35 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                 borderBottom: '1px solid rgba(255,255,255,0.08)'
               }}
             >
-              <Search size={13} style={{ color: '#94a3b8' }} />
+              <Search size={14} style={{ color: '#94a3b8', flexShrink: 0 }} />
               <input
+                ref={mobileSearchInputRef}
+                className="booker-search-input"
                 type="text"
+                inputMode="search"
+                enterKeyHint="search"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="off"
+                spellCheck={false}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
+                onBlur={handleSearchBlur}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.currentTarget.blur();
+                  }
+                }}
                 placeholder="输入骑士名搜索（如 空我 / 时王 / 极狐 / 1号）..."
-                autoFocus
                 style={{
                   flex: 1,
+                  minWidth: 0,
                   background: 'transparent',
                   border: 'none',
                   outline: 'none',
                   color: '#f8fafc',
-                  fontSize: 12,
+                  fontSize: 16,
+                  lineHeight: '22px',
                   userSelect: 'text',
                   WebkitUserSelect: 'text'
                 }}
@@ -881,19 +917,32 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                 padding: '2px 8px'
               }}
             >
-              <Search size={12} style={{ color: '#94a3b8' }} />
+              <Search size={12} style={{ color: '#94a3b8', flexShrink: 0 }} />
               <input
+                className="booker-search-input"
                 type="text"
+                inputMode="search"
+                enterKeyHint="search"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="off"
+                spellCheck={false}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
+                onBlur={handleSearchBlur}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.currentTarget.blur();
+                  }
+                }}
                 placeholder="搜骑士 / 卡片..."
                 style={{
-                  width: 112,
+                  width: 120,
                   background: 'transparent',
                   border: 'none',
                   outline: 'none',
                   color: '#f8fafc',
-                  fontSize: 11,
+                  fontSize: 12,
                   userSelect: 'text',
                   WebkitUserSelect: 'text'
                 }}

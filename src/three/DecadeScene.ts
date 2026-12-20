@@ -113,6 +113,7 @@ export class DecadeScene {
   private camTargetLook = new THREE.Vector3();
   private currentPreset: CameraPreset = 'HERO';
   private hasLeftSidebar = false;
+  private lastResizeWidth = 0;
   private shakeIntensity = 0;
 
   // Pointer & Direct 3D Handle Dragging
@@ -141,6 +142,7 @@ export class DecadeScene {
   private initRenderer() {
     const w = this.container.clientWidth || window.innerWidth;
     const h = this.container.clientHeight || window.innerHeight;
+    this.lastResizeWidth = w;
 
     this.renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -531,6 +533,15 @@ export class DecadeScene {
     if (this.disposed) return;
     const w = this.container.clientWidth || window.innerWidth;
     const h = this.container.clientHeight || window.innerHeight;
+
+    // Ignore pure height-only resize caused by mobile virtual keyboard opening while typing in search!
+    const activeTag = document.activeElement?.tagName;
+    const isTypingInInput = activeTag === 'INPUT' || activeTag === 'TEXTAREA';
+    if (isTypingInInput && Math.abs(w - this.lastResizeWidth) < 2) {
+      return;
+    }
+    this.lastResizeWidth = w;
+
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
