@@ -392,13 +392,15 @@ export const RideBooker: React.FC<RideBookerProps> = ({
       className={`hud-glass${isMobile ? ' mobile-drawer-enter' : ''}`}
       style={{
         position: 'fixed',
-        left: isMobile ? 'max(8px, var(--safe-left))' : 16,
-        right: isMobile ? 'max(8px, var(--safe-right))' : 16,
+        left: isMobile ? (isMobileLandscape ? 'var(--safe-x)' : 8) : 16,
+        right: isMobile ? (isMobileLandscape ? 'var(--safe-x)' : 8) : 16,
         bottom: isMobile
           ? isMobileLandscape
             ? 'max(6px, var(--safe-bottom))'
             : 'max(8px, var(--safe-bottom))'
           : 14,
+        maxWidth: isMobile && isMobileLandscape ? 640 : undefined,
+        margin: isMobile && isMobileLandscape ? '0 auto' : undefined,
         zIndex: 28,
         borderRadius: isMobile ? 14 : 16,
         overflow: 'hidden',

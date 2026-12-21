@@ -319,6 +319,8 @@ export const App: React.FC = () => {
       window.clearTimeout(comboTimerRef.current);
       comboTimerRef.current = null;
     }
+    soundEngine.stopActiveSequence();
+    soundEngine.stopTsukasaQuote();
     setActiveCombo(null);
   }, []);
 
@@ -329,7 +331,15 @@ export const App: React.FC = () => {
       handleStopCombo();
       const myRunId = ++comboRunIdRef.current;
 
-      const runStep = (idx: number) => {
+      const sleep = (ms: number) =>
+        new Promise<void>((resolve) => {
+          comboTimerRef.current = window.setTimeout(() => {
+            comboTimerRef.current = null;
+            resolve();
+          }, ms);
+        });
+
+      const runStep = async (idx: number) => {
         if (myRunId !== comboRunIdRef.current) return;
         if (idx >= script.steps.length) {
           setActiveCombo(null);
@@ -339,34 +349,55 @@ export const App: React.FC = () => {
         setActiveCombo({ script, stepIndex: idx, stepLabel: step.label });
 
         if (step.type === 'BGM') {
-          soundEngine.startBgm(step.trackId);
+          const readyPromise = soundEngine.startBgm(step.trackId);
           const track = soundEngine.getCurrentBgmTrack();
           setBgmPlaying(true);
           setBgmTrackId(track.id);
           showBgmToast(`♪ ${track.title}`, track.subtitle, true);
+          // Wait until the BGM track has actually decoded & started playing before next step
+          await Promise.race([readyPromise, sleep(4000)]);
+          if (myRunId !== comboRunIdRef.current) return;
+          await sleep(Math.max(step.waitMs, 450));
         } else if (step.type === 'EDITION') {
           sceneRef.current?.setEdition(step.edition);
+          // Wait for the full 2.85s Aurora Curtain edition transition before next step
+          await sleep(Math.max(step.waitMs, 2950));
         } else if (step.type === 'CAMERA') {
           setCameraPreset(step.preset);
           sceneRef.current?.setCameraPreset(step.preset);
+          await sleep(step.waitMs);
         } else if (step.type === 'QUOTE') {
           const q = soundEngine.playTsukasaQuoteByIndex(step.quoteIndex);
           showQuoteResult(q);
+          // Wait for the voice quote clip to finish playing completely before advancing!
+          await soundEngine.waitForQuoteFinished(12000);
+          if (myRunId !== comboRunIdRef.current) return;
+          await sleep(280);
         } else if (step.type === 'HENSHIN') {
           const targetCard = RIDER_CARDS.find((c) => c.id === step.cardId);
           if (targetCard) {
             setSelectedCard(targetCard);
             recordRecentCard(targetCard.id);
             sceneRef.current?.insertCard(targetCard, true);
+            // Allow belt open + card slide-in + slam-close (~1.85s) so the henshin audio sequence has started
+            await sleep(1850);
+            if (myRunId !== comboRunIdRef.current) return;
+            // Wait until the ENTIRE transformation / attack SFX sequence (and any follow-up quote) finishes!
+            await soundEngine.waitForSequenceFinished(18000);
+            if (myRunId !== comboRunIdRef.current) return;
+            await soundEngine.waitForQuoteFinished(10000);
+            if (myRunId !== comboRunIdRef.current) return;
+            await sleep(360);
+          } else {
+            await sleep(step.waitMs);
           }
         }
 
-        comboTimerRef.current = window.setTimeout(() => {
-          runStep(idx + 1);
-        }, step.waitMs);
+        if (myRunId !== comboRunIdRef.current) return;
+        void runStep(idx + 1);
       };
 
-      runStep(0);
+      void runStep(0);
     },
     [handleStopCombo, recordRecentCard, showBgmToast, showQuoteResult]
   );
@@ -738,12 +769,18 @@ export const App: React.FC = () => {
           className="hud-glass"
           style={{
             position: 'fixed',
-            top: isMobile ? 'calc(max(8px, var(--safe-top)) + 52px)' : 74,
-            right: isMobile ? 8 : 16,
+            top: isMobile
+              ? isMobileLandscape
+                ? 'calc(max(6px, var(--safe-top)) + 44px)'
+                : 'calc(max(8px, var(--safe-top)) + 52px)'
+              : 74,
+            ...(isMobileLandscape
+              ? { left: '50%', transform: 'translateX(-50%)' }
+              : { right: isMobile ? 8 : 16 }),
             zIndex: 42,
             borderRadius: 12,
             padding: '7px 10px',
-            maxWidth: isMobile ? 'calc(var(--stage-w) - 16px)' : 300,
+            maxWidth: isMobile ? 'min(420px, calc(var(--stage-w) - 16px))' : 300,
             borderColor: `${activeCombo.script.accent}88`,
             boxShadow: `0 0 24px ${activeCombo.script.accent}44`,
             display: 'flex',

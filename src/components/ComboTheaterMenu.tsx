@@ -4,6 +4,7 @@ import { COMBO_SCRIPTS, ComboScript } from '../data/combos';
 
 interface ComboTheaterMenuProps {
   isMobile: boolean;
+  isMobileLandscape?: boolean;
   open: boolean;
   activeComboId: string | null;
   onClose: () => void;
@@ -13,6 +14,7 @@ interface ComboTheaterMenuProps {
 
 export const ComboTheaterMenu: React.FC<ComboTheaterMenuProps> = ({
   isMobile,
+  isMobileLandscape = false,
   open,
   activeComboId,
   onClose,
@@ -36,9 +38,17 @@ export const ComboTheaterMenu: React.FC<ComboTheaterMenuProps> = ({
         className="hud-glass"
         style={{
           position: 'fixed',
-          top: isMobile ? 'calc(max(8px, var(--safe-top)) + 48px)' : 64,
-          right: isMobile ? 8 : 16,
-          width: isMobile ? 'min(310px, calc(100vw - 16px))' : 332,
+          top: isMobile
+            ? isMobileLandscape
+              ? 'calc(max(6px, var(--safe-top)) + 44px)'
+              : 'calc(max(8px, var(--safe-top)) + 48px)'
+            : 64,
+          ...(isMobileLandscape
+            ? { left: '50%', transform: 'translateX(-50%)' }
+            : { right: isMobile ? 8 : 16 }),
+          width: isMobile ? 'min(340px, calc(var(--stage-w) - 20px))' : 332,
+          maxHeight: isMobileLandscape ? 'calc(var(--stage-h) - 62px)' : undefined,
+          overflowY: isMobileLandscape ? 'auto' : undefined,
           borderRadius: 14,
           padding: 8,
           zIndex: 60,

@@ -117,9 +117,15 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
           className="hud-glass"
           style={{
             position: 'fixed',
-            top: isMobile ? 'calc(max(8px, var(--safe-top)) + 48px)' : 64,
-            right: isMobile ? 8 : 16,
-            width: isMobile ? 236 : 250,
+            top: isMobile
+              ? isMobileLandscape
+                ? 'calc(max(6px, var(--safe-top)) + 44px)'
+                : 'calc(max(8px, var(--safe-top)) + 48px)'
+              : 64,
+            ...(isMobileLandscape
+              ? { left: '50%', transform: 'translateX(-50%)' }
+              : { right: isMobile ? 8 : 16 }),
+            width: isMobile ? 248 : 250,
             borderRadius: 12,
             padding: 6,
             zIndex: 60,
@@ -262,16 +268,17 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
         style={{
           position: 'fixed',
           top: isMobileLandscape ? 'max(6px, var(--safe-top))' : 'max(8px, var(--safe-top))',
-          left: 'max(8px, var(--safe-left))',
-          right: 'max(8px, var(--safe-right))',
+          left: isMobileLandscape ? 'var(--safe-x)' : 8,
+          right: isMobileLandscape ? 'var(--safe-x)' : 8,
           zIndex: 30,
           display: 'flex',
           flexDirection: 'column',
+          alignItems: 'center',
           gap: 6,
           pointerEvents: 'none'
         }}
       >
-        {/* Single sleek top bar: never overflows, centered on tablets/landscape, never blocks the 3D belt */}
+        {/* Single sleek top bar: pixel-centered on landscape & tablets, never blocks the 3D belt */}
         <div
           className="hud-glass"
           style={{
@@ -283,7 +290,7 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
             padding: isMobileLandscape ? '4px 7px' : '5px 7px',
             borderRadius: 12,
             width: '100%',
-            maxWidth: isMobileLandscape ? 680 : 640,
+            maxWidth: isMobileLandscape ? 640 : 640,
             margin: '0 auto'
           }}
         >
@@ -409,9 +416,11 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
               className="hud-glass"
               style={{
                 position: 'fixed',
-                top: 'calc(max(8px, var(--safe-top)) + 48px)',
-                left: 8,
-                right: 8,
+                top: isMobileLandscape
+                  ? 'calc(max(6px, var(--safe-top)) + 44px)'
+                  : 'calc(max(8px, var(--safe-top)) + 48px)',
+                left: isMobileLandscape ? 'var(--safe-x)' : 8,
+                right: isMobileLandscape ? 'var(--safe-x)' : 8,
                 maxWidth: 460,
                 margin: '0 auto',
                 zIndex: 58,
@@ -910,6 +919,7 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
       {renderBgmMenu()}
       <ComboTheaterMenu
         isMobile={isMobile}
+        isMobileLandscape={isMobileLandscape}
         open={comboMenuOpen}
         activeComboId={activeComboId}
         onClose={() => setComboMenuOpen(false)}

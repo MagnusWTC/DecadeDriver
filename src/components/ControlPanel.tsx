@@ -244,12 +244,13 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
         onTouchCancel={() => handleDockSwipeEnd()}
         style={{
           position: 'fixed',
-          left: 'max(8px, var(--safe-left))',
-          right: 'max(8px, var(--safe-right))',
+          left: isMobileLandscape ? 'var(--safe-x)' : 8,
+          right: isMobileLandscape ? 'var(--safe-x)' : 8,
           bottom: isMobileLandscape ? 'max(6px, var(--safe-bottom))' : 'max(10px, var(--safe-bottom))',
           zIndex: 26,
           display: 'flex',
           flexDirection: 'column',
+          alignItems: 'center',
           gap: isMobileLandscape ? 4 : 6,
           pointerEvents: 'none',
           transform: dockSwipeY !== 0 ? `translateY(${dockSwipeY}px)` : undefined,
@@ -317,7 +318,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
             padding: canSwipeOpenBooker ? '5px 6px 6px' : 6,
             borderRadius: 14,
             width: '100%',
-            maxWidth: 560,
+            maxWidth: isMobileLandscape ? 520 : 560,
             margin: '0 auto',
             borderColor:
               dockSwipeY < -10 ? 'rgba(255, 31, 122, 0.65)' : undefined

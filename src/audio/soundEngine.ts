@@ -93,8 +93,12 @@ class DecadeSoundEngine {
   private bgmSource: AudioBufferSourceNode | null = null;
   private quoteSource: AudioBufferSourceNode | null = null;
   private sequenceToken = 0;
+  private sequenceBusy = false;
+  private sequenceIdleWaiters: (() => void)[] = [];
   private bgmToken = 0;
   private quoteToken = 0;
+  private quoteBusy = false;
+  private quoteIdleWaiters: (() => void)[] = [];
   private duckRestoreTimer: number | null = null;
   private isDucked = false;
 
@@ -400,6 +404,65 @@ class DecadeSoundEngine {
     }
   }
 
+  private flushSequenceWaiters() {
+    this.sequenceBusy = false;
+    if (this.sequenceIdleWaiters.length === 0) return;
+    const list = this.sequenceIdleWaiters.splice(0);
+    list.forEach((fn) => fn());
+  }
+
+  private flushQuoteWaiters() {
+    this.quoteBusy = false;
+    if (this.quoteIdleWaiters.length === 0) return;
+    const list = this.quoteIdleWaiters.splice(0);
+    list.forEach((fn) => fn());
+  }
+
+  /** Resolves when the currently playing/loading Tsukasa voice quote finishes playing. */
+  public waitForQuoteFinished(maxWaitMs = 12000): Promise<void> {
+    if (!this.quoteBusy && this.quoteSource === null) {
+      return Promise.resolve();
+    }
+    return new Promise((resolve) => {
+      let settled = false;
+      const done = () => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timer);
+        resolve();
+      };
+      const timer = window.setTimeout(done, maxWaitMs);
+      this.quoteIdleWaiters.push(done);
+    });
+  }
+
+  /** Resolves when the active card/henshin audio sequence finishes playing completely. */
+  public waitForSequenceFinished(maxWaitMs = 16000): Promise<void> {
+    if (!this.sequenceBusy && this.activeSequenceSources.length === 0) {
+      return Promise.resolve();
+    }
+    return new Promise((resolve) => {
+      let settled = false;
+      const done = () => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timer);
+        resolve();
+      };
+      const timer = window.setTimeout(done, maxWaitMs);
+      this.sequenceIdleWaiters.push(done);
+    });
+  }
+
+  public isAudioEffectActive(): boolean {
+    return (
+      this.sequenceBusy ||
+      this.activeSequenceSources.length > 0 ||
+      this.quoteBusy ||
+      this.quoteSource !== null
+    );
+  }
+
   public stopActiveSequence() {
     this.sequenceToken++;
     for (const src of this.activeSequenceSources) {
@@ -410,6 +473,7 @@ class DecadeSoundEngine {
       }
     }
     this.activeSequenceSources = [];
+    this.flushSequenceWaiters();
     this.updateBgmDucking();
   }
 
@@ -420,9 +484,11 @@ class DecadeSoundEngine {
   private async playSequence(steps: SequenceStep[], onEnded?: () => void) {
     this.stopActiveSequence();
     const token = this.sequenceToken;
+    this.sequenceBusy = true;
 
     const ctx = this.ensureContext();
     if (!ctx || !this.masterGain) {
+      this.flushSequenceWaiters();
       if (onEnded) window.setTimeout(() => { if (token === this.sequenceToken) onEnded(); }, 1800);
       return;
     }
@@ -463,6 +529,7 @@ class DecadeSoundEngine {
         if (pos >= 0) this.activeSequenceSources.splice(pos, 1);
         this.updateBgmDucking();
         if (src === lastScheduledSrc && token === this.sequenceToken) {
+          this.flushSequenceWaiters();
           onEnded?.();
         }
       };
@@ -479,6 +546,7 @@ class DecadeSoundEngine {
     });
 
     if (!scheduledAny) {
+      this.flushSequenceWaiters();
       this.updateBgmDucking();
       if (onEnded) window.setTimeout(() => { if (token === this.sequenceToken) onEnded(); }, 1200);
     }
@@ -802,7 +870,7 @@ class DecadeSoundEngine {
     return { playing: true, track: this.getCurrentBgmTrack() };
   }
 
-  public startBgm(trackId?: BgmTrackId) {
+  public startBgm(trackId?: BgmTrackId): Promise<void> {
     if (trackId) {
       this.currentBgmTrackId = trackId;
     }
@@ -810,14 +878,14 @@ class DecadeSoundEngine {
 
     this.stopBgm();
     const ctx = this.ensureContext();
-    if (!ctx || !this.bgmGain) return;
+    if (!ctx || !this.bgmGain) return Promise.resolve();
 
     this.bgmPlaying = true;
     const myBgmToken = ++this.bgmToken;
     const initialGain = this.isDucked ? track.gain * 0.28 : track.gain;
     this.bgmGain.gain.setTargetAtTime(initialGain, ctx.currentTime, 0.04);
 
-    void this.loadBuffer(track.file).then((buf) => {
+    return this.loadBuffer(track.file).then((buf) => {
       if (!buf || !this.bgmPlaying || myBgmToken !== this.bgmToken || !this.ctx || !this.bgmGain) {
         return;
       }
@@ -855,6 +923,7 @@ class DecadeSoundEngine {
       }
       this.quoteSource = null;
     }
+    this.flushQuoteWaiters();
     this.updateBgmDucking();
   }
 
@@ -867,6 +936,7 @@ class DecadeSoundEngine {
 
     const ctx = this.ensureContext();
     if (ctx && this.masterGain) {
+      this.quoteBusy = true;
       this.updateBgmDucking(true);
       // Preload next quote in the background so rapid cycling feels instant
       const nextQuote = TSUKASA_QUOTES[(idx + 1) % TSUKASA_QUOTES.length];
@@ -874,6 +944,7 @@ class DecadeSoundEngine {
 
       void this.loadBuffer(quote.file).then((buf) => {
         if (!buf || myQuoteToken !== this.quoteToken || !this.ctx || !this.masterGain) {
+          if (myQuoteToken === this.quoteToken) this.flushQuoteWaiters();
           this.updateBgmDucking();
           return;
         }
@@ -888,6 +959,9 @@ class DecadeSoundEngine {
         src.onended = () => {
           if (this.quoteSource === src) {
             this.quoteSource = null;
+          }
+          if (myQuoteToken === this.quoteToken) {
+            this.flushQuoteWaiters();
           }
           this.updateBgmDucking();
         };
