@@ -19,7 +19,8 @@ import {
   X,
   BookOpen,
   Sword,
-  Crosshair
+  Crosshair,
+  RotateCw
 } from 'lucide-react';
 import { CameraPreset, DeviceMode } from '../types/rider';
 import { RideBookerMode } from '../three/RideBooker3D';
@@ -29,6 +30,8 @@ import { ComboTheaterMenu } from './ComboTheaterMenu';
 
 interface HudTopBarProps {
   isMobile: boolean;
+  isMobileLandscape?: boolean;
+  onToggleOrientation?: () => void;
   deviceMode: DeviceMode;
   onDeviceModeChange: (mode: DeviceMode) => void;
   rideBookerMode?: RideBookerMode;
@@ -65,6 +68,8 @@ const CAMERA_OPTIONS: { id: CameraPreset; label: string; short: string }[] = [
 
 export const HudTopBar: React.FC<HudTopBarProps> = ({
   isMobile,
+  isMobileLandscape = false,
+  onToggleOrientation,
   deviceMode,
   onDeviceModeChange,
   rideBookerMode = 'HOLSTERED',
@@ -256,9 +261,9 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
       <header
         style={{
           position: 'fixed',
-          top: 'max(8px, var(--safe-top))',
-          left: 8,
-          right: 8,
+          top: isMobileLandscape ? 'max(6px, var(--safe-top))' : 'max(8px, var(--safe-top))',
+          left: 'max(8px, var(--safe-left))',
+          right: 'max(8px, var(--safe-right))',
           zIndex: 30,
           display: 'flex',
           flexDirection: 'column',
@@ -266,7 +271,7 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
           pointerEvents: 'none'
         }}
       >
-        {/* Single sleek top bar: never overflows, centered on tablets, never blocks the 3D belt */}
+        {/* Single sleek top bar: never overflows, centered on tablets/landscape, never blocks the 3D belt */}
         <div
           className="hud-glass"
           style={{
@@ -274,11 +279,11 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: 6,
-            padding: '5px 7px',
+            gap: isMobileLandscape ? 6 : 5,
+            padding: isMobileLandscape ? '4px 7px' : '5px 7px',
             borderRadius: 12,
             width: '100%',
-            maxWidth: 640,
+            maxWidth: isMobileLandscape ? 680 : 640,
             margin: '0 auto'
           }}
         >
@@ -327,8 +332,25 @@ export const HudTopBar: React.FC<HudTopBarProps> = ({
             })}
           </div>
 
-          {/* Right: 3 clean essential icons (BGM / Tools Menu / Pure Mode) */}
+          {/* Right: Orientation Toggle (横屏/竖屏) + BGM / Tools Menu / Pure Mode */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
+            {onToggleOrientation && (
+              <button
+                className={`btn-tactile ${isMobileLandscape ? 'btn-cyan' : ''}`}
+                onClick={onToggleOrientation}
+                aria-label={isMobileLandscape ? '切换竖屏' : '切换横屏'}
+                title={isMobileLandscape ? '切换竖屏' : '切换横屏'}
+                style={{
+                  padding: '6px 7px',
+                  fontSize: 11,
+                  gap: 3,
+                  whiteSpace: 'nowrap'
+                }}
+              >
+                <RotateCw size={12} />
+                <span>{isMobileLandscape ? '竖屏' : '横屏'}</span>
+              </button>
+            )}
             <button
               className={`btn-tactile ${bgmPlaying ? 'btn-magenta' : ''}`}
               onClick={() => {

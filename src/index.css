@@ -62,6 +62,33 @@ input,
   touch-action: none;
 }
 
+.app-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  --stage-w: 100vw;
+  --stage-h: 100dvh;
+}
+
+/* Universal CSS 90° clockwise landscape fallback for iOS Safari / Bilibili WKWebView / non-fullscreen mobile */
+.app-stage.forced-landscape {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100dvh;
+  height: 100vw;
+  transform: translate(-50%, -50%) rotate(90deg);
+  transform-origin: center center;
+  --stage-w: 100dvh;
+  --stage-h: 100vw;
+  /* Remap physical safe areas after 90° clockwise rotation */
+  --safe-top: max(env(safe-area-inset-left, 0px), var(--toy-safe-left, 0px));
+  --safe-right: max(env(safe-area-inset-top, 0px), var(--toy-safe-top, 0px));
+  --safe-bottom: max(env(safe-area-inset-right, 0px), var(--toy-safe-right, 0px));
+  --safe-left: max(env(safe-area-inset-bottom, 0px), var(--toy-safe-bottom, 0px));
+}
+
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;

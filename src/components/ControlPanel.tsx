@@ -16,6 +16,7 @@ import { DeviceMode, DriverPhase, RiderCard } from '../types/rider';
 import { RideBookerMode } from '../three/RideBooker3D';
 import { soundEngine } from '../audio/soundEngine';
 import { haptics } from '../utils/haptics';
+import { clientToStagePoint } from '../utils/orientation';
 
 export interface KTouchUiState {
   litCount: number;
@@ -26,6 +27,8 @@ export interface KTouchUiState {
 
 interface ControlPanelProps {
   isMobile: boolean;
+  isMobileLandscape?: boolean;
+  forcedLandscape?: boolean;
   bookerCollapsed: boolean;
   onToggleBooker?: () => void;
   deviceMode: DeviceMode;
@@ -57,6 +60,8 @@ const PHASE_BADGES: Record<DriverPhase, { label: string; short: string; color: s
 
 export const ControlPanel: React.FC<ControlPanelProps> = ({
   isMobile,
+  isMobileLandscape = false,
+  forcedLandscape = false,
   bookerCollapsed,
   onToggleBooker,
   deviceMode,
@@ -147,9 +152,10 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
 
     const handleDockSwipeStart = (clientX: number, clientY: number) => {
       if (!canSwipeOpenBooker) return;
+      const pt = clientToStagePoint(clientX, clientY, forcedLandscape);
       dockSwipeRef.current = {
-        startX: clientX,
-        startY: clientY,
+        startX: pt.x,
+        startY: pt.y,
         startTime: performance.now(),
         active: false,
         triggered: false
@@ -159,8 +165,9 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
     const handleDockSwipeMove = (clientX: number, clientY: number) => {
       const s = dockSwipeRef.current;
       if (!s || s.triggered || !canSwipeOpenBooker) return;
-      const dx = clientX - s.startX;
-      const dy = clientY - s.startY;
+      const pt = clientToStagePoint(clientX, clientY, forcedLandscape);
+      const dx = pt.x - s.startX;
+      const dy = pt.y - s.startY;
       // Only activate on deliberate upward drag (dy < 0)
       if (!s.active) {
         if (Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy)) {
@@ -188,14 +195,17 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
       }
     };
 
-    const handleDockSwipeEnd = (clientY?: number) => {
+    const handleDockSwipeEnd = (clientX?: number, clientY?: number) => {
       const s = dockSwipeRef.current;
       dockSwipeRef.current = null;
       if (!s || s.triggered || !canSwipeOpenBooker) {
         setDockSwipeY(0);
         return;
       }
-      const dy = typeof clientY === 'number' ? clientY - s.startY : dockSwipeY;
+      const dy =
+        typeof clientX === 'number' && typeof clientY === 'number'
+          ? clientToStagePoint(clientX, clientY, forcedLandscape).y - s.startY
+          : dockSwipeY;
       const elapsed = Math.max(1, performance.now() - s.startTime);
       const velocity = -dy / elapsed; // px/ms upward
       const shouldOpen = s.active && (dy <= -24 || (dy <= -16 && velocity >= 0.25));
@@ -229,18 +239,18 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
         }}
         onTouchEnd={(e) => {
           const t = e.changedTouches[0];
-          handleDockSwipeEnd(t ? t.clientY : undefined);
+          handleDockSwipeEnd(t ? t.clientX : undefined, t ? t.clientY : undefined);
         }}
         onTouchCancel={() => handleDockSwipeEnd()}
         style={{
           position: 'fixed',
-          left: 8,
-          right: 8,
-          bottom: 'max(10px, var(--safe-bottom))',
+          left: 'max(8px, var(--safe-left))',
+          right: 'max(8px, var(--safe-right))',
+          bottom: isMobileLandscape ? 'max(6px, var(--safe-bottom))' : 'max(10px, var(--safe-bottom))',
           zIndex: 26,
           display: 'flex',
           flexDirection: 'column',
-          gap: 6,
+          gap: isMobileLandscape ? 4 : 6,
           pointerEvents: 'none',
           transform: dockSwipeY !== 0 ? `translateY(${dockSwipeY}px)` : undefined,
           transition: dockSwipeY !== 0 ? 'none' : 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)'
@@ -332,7 +342,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
               }}
               onPointerUp={(e) => {
                 if (e.pointerType === 'mouse' && dockSwipeRef.current) {
-                  handleDockSwipeEnd(e.clientY);
+                  handleDockSwipeEnd(e.clientX, e.clientY);
                 }
               }}
               style={{

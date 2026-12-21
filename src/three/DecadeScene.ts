@@ -26,6 +26,7 @@ import { KTouchKeySpec } from '../data/ktouch';
 import { getCardBackTexture, getCardFrontTexture } from '../textures/cardTexture';
 import { soundEngine } from '../audio/soundEngine';
 import { haptics } from '../utils/haptics';
+import { adaptPointerEventForStage, clientToStagePoint } from '../utils/orientation';
 
 export interface SceneCallbacks {
   onPhaseChange: (phase: DriverPhase) => void;
@@ -113,6 +114,7 @@ export class DecadeScene {
   private camTargetLook = new THREE.Vector3();
   private currentPreset: CameraPreset = 'HERO';
   private hasLeftSidebar = false;
+  private forcedLandscape = false;
   private lastResizeWidth = 0;
   private shakeIntensity = 0;
 
@@ -177,7 +179,8 @@ export class DecadeScene {
     const initialCam = this.computeResponsiveCamera('HERO', w, h);
     this.camera.position.copy(initialCam.pos);
 
-    this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    const orbitDom = this.createOrbitDomProxy(this.renderer.domElement);
+    this.controls = new OrbitControls(this.camera, orbitDom);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.065;
     this.controls.minDistance = 2.4;
@@ -280,7 +283,78 @@ export class DecadeScene {
     window.addEventListener('resize', this.onResize);
   }
 
+  /**
+   * Transparent DOM proxy for OrbitControls so pointer coordinates automatically transform
+   * into stage-local coordinates whenever CSS forced-landscape mode is active.
+   */
+  private createOrbitDomProxy(dom: HTMLCanvasElement): HTMLElement {
+    const listenerMap = new WeakMap<EventListenerOrEventListenerObject, EventListener>();
+    const getForced = () => this.forcedLandscape;
+
+    return new Proxy(dom, {
+      get(target, prop) {
+        if (prop === 'addEventListener') {
+          return (
+            type: string,
+            listener: EventListenerOrEventListenerObject | null,
+            options?: boolean | AddEventListenerOptions
+          ) => {
+            if (!listener) return;
+            if (
+              type === 'pointerdown' ||
+              type === 'pointermove' ||
+              type === 'pointerup' ||
+              type === 'pointercancel'
+            ) {
+              const wrapped: EventListener = (evt) => {
+                const adapted = getForced()
+                  ? adaptPointerEventForStage(evt as PointerEvent, true)
+                  : evt;
+                if (typeof listener === 'function') {
+                  listener.call(target, adapted);
+                } else {
+                  listener.handleEvent(adapted);
+                }
+              };
+              listenerMap.set(listener, wrapped);
+              target.addEventListener(type, wrapped, options);
+              return;
+            }
+            target.addEventListener(type, listener, options);
+          };
+        }
+        if (prop === 'removeEventListener') {
+          return (
+            type: string,
+            listener: EventListenerOrEventListenerObject | null,
+            options?: boolean | EventListenerOptions
+          ) => {
+            if (!listener) return;
+            const wrapped = listenerMap.get(listener);
+            target.removeEventListener(type, wrapped ?? listener, options);
+          };
+        }
+        const val = Reflect.get(target, prop, target);
+        return typeof val === 'function' ? val.bind(target) : val;
+      }
+    });
+  }
+
+  public setForcedLandscape(forced: boolean) {
+    if (this.forcedLandscape === forced) return;
+    this.forcedLandscape = forced;
+    this.resizeRenderer(true);
+  }
+
   private updatePointerNDC(e: PointerEvent) {
+    if (this.forcedLandscape) {
+      const pt = clientToStagePoint(e.clientX, e.clientY, true);
+      const w = this.container.clientWidth || pt.stageWidth;
+      const h = this.container.clientHeight || pt.stageHeight;
+      this.pointer.x = (pt.x / Math.max(1, w)) * 2 - 1;
+      this.pointer.y = -(pt.y / Math.max(1, h)) * 2 + 1;
+      return;
+    }
     const rect = this.renderer.domElement.getBoundingClientRect();
     this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -306,7 +380,8 @@ export class DecadeScene {
 
     // Handle active direct 3D handle drag!
     if (this.draggingHandle) {
-      const dxPx = e.clientX - this.dragStartX;
+      const stagePt = clientToStagePoint(e.clientX, e.clientY, this.forcedLandscape);
+      const dxPx = stagePt.x - this.dragStartX;
       if (Math.abs(dxPx) > 4) this.dragMoved = true;
 
       // Pulling LEFT handle leftward (-dx) opens; pulling RIGHT handle rightward (+dx) opens!
@@ -389,8 +464,9 @@ export class DecadeScene {
 
     if (type === 'HANDLE') {
       const side = hit.userData.side as 'LEFT' | 'RIGHT';
+      const stagePt = clientToStagePoint(e.clientX, e.clientY, this.forcedLandscape);
       this.draggingHandle = side;
-      this.dragStartX = e.clientX;
+      this.dragStartX = stagePt.x;
       this.dragStartOpen = this.currentOpen;
       this.dragMoved = false;
       this.controls.enabled = false;
@@ -530,6 +606,10 @@ export class DecadeScene {
   }
 
   private onResize = () => {
+    this.resizeRenderer(false);
+  };
+
+  private resizeRenderer(force: boolean) {
     if (this.disposed) return;
     const w = this.container.clientWidth || window.innerWidth;
     const h = this.container.clientHeight || window.innerHeight;
@@ -537,7 +617,7 @@ export class DecadeScene {
     // Ignore pure height-only resize caused by mobile virtual keyboard opening while typing in search!
     const activeTag = document.activeElement?.tagName;
     const isTypingInInput = activeTag === 'INPUT' || activeTag === 'TEXTAREA';
-    if (isTypingInInput && Math.abs(w - this.lastResizeWidth) < 2) {
+    if (!force && isTypingInInput && Math.abs(w - this.lastResizeWidth) < 2) {
       return;
     }
     this.lastResizeWidth = w;
@@ -552,7 +632,7 @@ export class DecadeScene {
     this.camTargetPos.copy(next.pos);
     this.camTargetLook.copy(next.target);
     this.camLerpActive = true;
-  };
+  }
 
   // ==================== PUBLIC DRIVER ACTIONS ====================
 
@@ -1000,7 +1080,6 @@ export class DecadeScene {
    * into 2D screen coordinates + pixel card width, so mobile swipe-up animations hand off seamlessly to the 3D mesh!
    */
   public getCardSlotEntryScreenPos(): { x: number; y: number; cardWidthPx: number } {
-    const rect = this.renderer.domElement.getBoundingClientRect();
     this.driver.root.updateMatrixWorld(true);
     this.camera.updateMatrixWorld(true);
 
@@ -1010,6 +1089,12 @@ export class DecadeScene {
 
     const ndcCenter = entryWorld.clone().project(this.camera);
     const ndcRight = rightEdgeWorld.clone().project(this.camera);
+
+    const w = this.container.clientWidth || window.innerWidth;
+    const h = this.container.clientHeight || window.innerHeight;
+    const rect = this.forcedLandscape
+      ? { left: 0, top: 0, width: w, height: h }
+      : this.renderer.domElement.getBoundingClientRect();
 
     const x = rect.left + ((ndcCenter.x + 1) * 0.5) * rect.width;
     const y = rect.top + ((-ndcCenter.y + 1) * 0.5) * rect.height;

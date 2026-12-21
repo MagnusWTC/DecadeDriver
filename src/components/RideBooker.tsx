@@ -16,6 +16,7 @@ import { CATEGORY_LABELS, ERA_LABELS } from '../data/cards';
 import { getCardFrontDataUrl, prefetchCardTexture } from '../textures/cardTexture';
 import { soundEngine } from '../audio/soundEngine';
 import { haptics } from '../utils/haptics';
+import { clientToStagePoint, elementToStageRect, StageRect } from '../utils/orientation';
 
 export interface MobileSwipePreview {
   card: RiderCard;
@@ -39,6 +40,8 @@ export interface MobileSwipeCommit {
 
 interface RideBookerProps {
   isMobile: boolean;
+  isMobileLandscape?: boolean;
+  forcedLandscape?: boolean;
   collapsed: boolean;
   onToggleCollapsed: () => void;
   cards: RiderCard[];
@@ -78,6 +81,8 @@ const ERA_TABS: ('ALL' | CardEra)[] = [
 
 export const RideBooker: React.FC<RideBookerProps> = ({
   isMobile,
+  isMobileLandscape = false,
+  forcedLandscape = false,
   collapsed,
   onToggleCollapsed,
   cards,
@@ -128,13 +133,16 @@ export const RideBooker: React.FC<RideBookerProps> = ({
     startX: number;
     startY: number;
     startTime: number;
-    rect: DOMRect;
+    rect: StageRect;
     mode: 'PENDING' | 'SCROLL' | 'SWIPE_UP';
     lastX: number;
     lastY: number;
     lastDy: number;
     ready: boolean;
   } | null>(null);
+
+  const forcedLandscapeRef = useRef(forcedLandscape);
+  forcedLandscapeRef.current = forcedLandscape;
 
   const callbacksRef = useRef({ onSelectCard, onMobileSwipeMove, onMobileSwipeCommit });
   callbacksRef.current = { onSelectCard, onMobileSwipeMove, onMobileSwipeCommit };
@@ -150,8 +158,9 @@ export const RideBooker: React.FC<RideBookerProps> = ({
       const s = swipeRef.current;
       if (!s) return;
 
-      const dx = clientX - s.startX;
-      const dy = clientY - s.startY;
+      const pt = clientToStagePoint(clientX, clientY, forcedLandscapeRef.current);
+      const dx = pt.x - s.startX;
+      const dy = pt.y - s.startY;
 
       if (s.mode === 'PENDING') {
         if (Math.hypot(dx, dy) < 8) return;
@@ -327,9 +336,10 @@ export const RideBooker: React.FC<RideBookerProps> = ({
 
   const handleHeaderSwipeStart = (clientX: number, clientY: number) => {
     if (!isMobile || collapsed) return;
+    const pt = clientToStagePoint(clientX, clientY, forcedLandscape);
     headerSwipeRef.current = {
-      startX: clientX,
-      startY: clientY,
+      startX: pt.x,
+      startY: pt.y,
       startTime: performance.now(),
       active: false
     };
@@ -338,8 +348,9 @@ export const RideBooker: React.FC<RideBookerProps> = ({
   const handleHeaderSwipeMove = (clientX: number, clientY: number) => {
     const s = headerSwipeRef.current;
     if (!s) return;
-    const dx = clientX - s.startX;
-    const dy = clientY - s.startY;
+    const pt = clientToStagePoint(clientX, clientY, forcedLandscape);
+    const dx = pt.x - s.startX;
+    const dy = pt.y - s.startY;
     if (!s.active) {
       if (Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy)) {
         headerSwipeRef.current = null;
@@ -355,14 +366,17 @@ export const RideBooker: React.FC<RideBookerProps> = ({
     setHeaderDragY(Math.max(0, Math.min(90, dy)));
   };
 
-  const handleHeaderSwipeEnd = (clientY?: number) => {
+  const handleHeaderSwipeEnd = (clientX?: number, clientY?: number) => {
     const s = headerSwipeRef.current;
     headerSwipeRef.current = null;
     if (!s) {
       setHeaderDragY(0);
       return;
     }
-    const dy = typeof clientY === 'number' ? clientY - s.startY : headerDragY;
+    const dy =
+      typeof clientX === 'number' && typeof clientY === 'number'
+        ? clientToStagePoint(clientX, clientY, forcedLandscape).y - s.startY
+        : headerDragY;
     const elapsed = Math.max(1, performance.now() - s.startTime);
     const velocity = dy / elapsed;
     const shouldClose = s.active && (dy >= 34 || (dy >= 20 && velocity >= 0.25));
@@ -378,9 +392,13 @@ export const RideBooker: React.FC<RideBookerProps> = ({
       className={`hud-glass${isMobile ? ' mobile-drawer-enter' : ''}`}
       style={{
         position: 'fixed',
-        left: isMobile ? 8 : 16,
-        right: isMobile ? 8 : 16,
-        bottom: isMobile ? 'max(8px, var(--safe-bottom))' : 14,
+        left: isMobile ? 'max(8px, var(--safe-left))' : 16,
+        right: isMobile ? 'max(8px, var(--safe-right))' : 16,
+        bottom: isMobile
+          ? isMobileLandscape
+            ? 'max(6px, var(--safe-bottom))'
+            : 'max(8px, var(--safe-bottom))'
+          : 14,
         zIndex: 28,
         borderRadius: isMobile ? 14 : 16,
         overflow: 'hidden',
@@ -409,7 +427,7 @@ export const RideBooker: React.FC<RideBookerProps> = ({
             }}
             onTouchEnd={(e) => {
               const t = e.changedTouches[0];
-              handleHeaderSwipeEnd(t ? t.clientY : undefined);
+              handleHeaderSwipeEnd(t ? t.clientX : undefined, t ? t.clientY : undefined);
             }}
             onTouchCancel={() => handleHeaderSwipeEnd()}
             onPointerDown={(e) => {
@@ -426,7 +444,7 @@ export const RideBooker: React.FC<RideBookerProps> = ({
             }}
             onPointerUp={(e) => {
               if (e.pointerType === 'mouse' && headerSwipeRef.current) {
-                handleHeaderSwipeEnd(e.clientY);
+                handleHeaderSwipeEnd(e.clientX, e.clientY);
               }
             }}
             style={{
@@ -1013,9 +1031,13 @@ export const RideBooker: React.FC<RideBookerProps> = ({
             overflowX: 'auto',
             WebkitOverflowScrolling: 'touch',
             touchAction: 'pan-x',
-            padding: isMobile ? '9px 10px 10px 10px' : '12px 16px 10px 16px',
+            padding: isMobile
+              ? isMobileLandscape
+                ? '6px 10px 6px 10px'
+                : '9px 10px 10px 10px'
+              : '12px 16px 10px 16px',
             alignItems: 'center',
-            minHeight: isMobile ? 136 : 162
+            minHeight: isMobile ? (isMobileLandscape ? 104 : 136) : 162
           }}
         >
           {visibleCards.length === 0 ? (
@@ -1052,15 +1074,16 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                     soundEngine.prefetchCard(card);
                     prefetchCardTexture(card);
                     const touch = e.touches[0];
+                    const pt = clientToStagePoint(touch.clientX, touch.clientY, forcedLandscape);
                     const imgBox = (e.currentTarget.firstElementChild as HTMLElement | null) ?? e.currentTarget;
-                    const rect = imgBox.getBoundingClientRect();
+                    const rect = elementToStageRect(imgBox, forcedLandscape);
                     swipeRef.current = {
                       card,
                       imgUrl,
                       source: 'touch',
                       pointerId: -1,
-                      startX: touch.clientX,
-                      startY: touch.clientY,
+                      startX: pt.x,
+                      startY: pt.y,
                       startTime: performance.now(),
                       rect,
                       mode: 'PENDING',
@@ -1073,15 +1096,16 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                   onPointerDown={(e) => {
                     if (e.pointerType === 'touch') return;
                     if (!isMobile || e.button !== 0) return;
+                    const pt = clientToStagePoint(e.clientX, e.clientY, forcedLandscape);
                     const imgBox = (e.currentTarget.firstElementChild as HTMLElement | null) ?? e.currentTarget;
-                    const rect = imgBox.getBoundingClientRect();
+                    const rect = elementToStageRect(imgBox, forcedLandscape);
                     swipeRef.current = {
                       card,
                       imgUrl,
                       source: 'pointer',
                       pointerId: e.pointerId,
-                      startX: e.clientX,
-                      startY: e.clientY,
+                      startX: pt.x,
+                      startY: pt.y,
                       startTime: performance.now(),
                       rect,
                       mode: 'PENDING',
@@ -1110,7 +1134,7 @@ export const RideBooker: React.FC<RideBookerProps> = ({
                   title={`${card.voicePrefix} · ${card.nameCn} (${card.nameEn})`}
                   style={{
                     flexShrink: 0,
-                    width: isMobile ? 76 : 92,
+                    width: isMobile ? (isMobileLandscape ? 60 : 76) : 92,
                     cursor: 'grab',
                     touchAction: 'pan-x',
                     borderRadius: 9,

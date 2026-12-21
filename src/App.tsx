@@ -15,6 +15,11 @@ import { CardInspectorModal } from './components/CardInspectorModal';
 import { CameraPhotoModal } from './components/CameraPhotoModal';
 import { BootLoader } from './components/BootLoader';
 import { haptics } from './utils/haptics';
+import {
+  OrientationPreference,
+  tryLockNativeOrientation,
+  tryUnlockNativeOrientation
+} from './utils/orientation';
 
 const STORAGE_FAV_KEY = 'decade_fav_cards_v1';
 const STORAGE_RECENT_KEY = 'decade_recent_cards_v1';
@@ -108,13 +113,26 @@ export const App: React.FC = () => {
   const [hudHidden, setHudHidden] = useState(false);
   const [isMobile, setIsMobile] = useState(() => detectCompactTouchLayout());
   const [bookerCollapsed, setBookerCollapsed] = useState(() => detectCompactTouchLayout());
+  const [orientationPref, setOrientationPref] = useState<OrientationPreference>('AUTO');
+  const [viewportSize, setViewportSize] = useState(() => ({
+    w: typeof window !== 'undefined' ? window.innerWidth : 390,
+    h: typeof window !== 'undefined' ? window.innerHeight : 844
+  }));
 
   const prevCompactRef = useRef<boolean>(detectCompactTouchLayout());
+
+  const forcedLandscape =
+    isMobile && orientationPref === 'LANDSCAPE' && viewportSize.w < viewportSize.h;
+  const isMobileLandscape =
+    isMobile && (forcedLandscape || viewportSize.w > viewportSize.h);
 
   useEffect(() => {
     const mqWidth = window.matchMedia('(max-width: 1180px)');
     const mqCoarse = window.matchMedia('(pointer: coarse)');
     const update = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      setViewportSize({ w, h });
       const compact = detectCompactTouchLayout();
       setIsMobile(compact);
       // Only auto-collapse RideBooker when transitioning from desktop -> mobile (NEVER on virtual keyboard resize!)
@@ -128,12 +146,34 @@ export const App: React.FC = () => {
     mqWidth.addEventListener('change', update);
     mqCoarse.addEventListener('change', update);
     window.addEventListener('resize', update);
+    window.addEventListener('orientationchange', update);
     return () => {
       mqWidth.removeEventListener('change', update);
       mqCoarse.removeEventListener('change', update);
       window.removeEventListener('resize', update);
+      window.removeEventListener('orientationchange', update);
     };
   }, []);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      sceneRef.current?.setForcedLandscape(forcedLandscape);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [forcedLandscape]);
+
+  const handleToggleOrientation = useCallback(() => {
+    haptics.tap();
+    if (isMobileLandscape) {
+      setOrientationPref('PORTRAIT');
+      void tryLockNativeOrientation('PORTRAIT').then((locked) => {
+        if (!locked) tryUnlockNativeOrientation();
+      });
+    } else {
+      setOrientationPref('LANDSCAPE');
+      void tryLockNativeOrientation('LANDSCAPE');
+    }
+  }, [isMobileLandscape]);
 
   const [draggingCard, setDraggingCard] = useState<RiderCard | null>(null);
   const [dragHoveringViewport, setDragHoveringViewport] = useState(false);
@@ -594,7 +634,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div style={{ position: 'relative', width: '100vw', height: '100dvh', overflow: 'hidden' }}>
+    <div className={`app-stage${forcedLandscape ? ' forced-landscape' : ''}`}>
       {/* Full-Viewport Interactive 3D Three.js Canvas */}
       <div
         ref={viewportRef}
@@ -664,6 +704,8 @@ export const App: React.FC = () => {
       {/* Top HUD Bar */}
       <HudTopBar
         isMobile={isMobile}
+        isMobileLandscape={isMobileLandscape}
+        onToggleOrientation={handleToggleOrientation}
         deviceMode={deviceMode}
         onDeviceModeChange={handleDeviceModeChange}
         rideBookerMode={rideBookerMode}
@@ -701,7 +743,7 @@ export const App: React.FC = () => {
             zIndex: 42,
             borderRadius: 12,
             padding: '7px 10px',
-            maxWidth: isMobile ? 'calc(100vw - 16px)' : 300,
+            maxWidth: isMobile ? 'calc(var(--stage-w) - 16px)' : 300,
             borderColor: `${activeCombo.script.accent}88`,
             boxShadow: `0 0 24px ${activeCombo.script.accent}44`,
             display: 'flex',
@@ -884,7 +926,7 @@ export const App: React.FC = () => {
             borderRadius: 999,
             borderColor: bgmToast.playing ? 'rgba(255, 31, 122, 0.65)' : 'rgba(148, 163, 184, 0.4)',
             textAlign: 'center',
-            maxWidth: '90vw'
+            maxWidth: 'calc(var(--stage-w) * 0.9)'
           }}
         >
           <div style={{ fontSize: isMobile ? 12 : 13, fontWeight: 800, color: '#ffffff' }}>
@@ -910,7 +952,7 @@ export const App: React.FC = () => {
             pointerEvents: 'none',
             textAlign: 'center',
             padding: isMobile ? '7px 14px' : '10px 30px',
-            maxWidth: '92vw',
+            maxWidth: 'calc(var(--stage-w) * 0.92)',
             borderRadius: 12,
             background: 'rgba(8, 9, 16, 0.86)',
             backdropFilter: 'blur(10px)',
@@ -963,7 +1005,7 @@ export const App: React.FC = () => {
             borderRadius: 12,
             borderColor: 'rgba(255, 31, 122, 0.55)',
             textAlign: 'center',
-            maxWidth: '92vw'
+            maxWidth: 'calc(var(--stage-w) * 0.92)'
           }}
         >
           <div style={{ fontSize: isMobile ? 13 : 15, fontWeight: 800, color: '#ffffff' }}>
@@ -980,6 +1022,8 @@ export const App: React.FC = () => {
         <>
           <ControlPanel
             isMobile={isMobile}
+            isMobileLandscape={isMobileLandscape}
+            forcedLandscape={forcedLandscape}
             bookerCollapsed={bookerCollapsed}
             onToggleBooker={() => setBookerCollapsed((c) => !c)}
             deviceMode={deviceMode}
@@ -1001,6 +1045,8 @@ export const App: React.FC = () => {
 
           <RideBooker
             isMobile={isMobile}
+            isMobileLandscape={isMobileLandscape}
+            forcedLandscape={forcedLandscape}
             collapsed={bookerCollapsed}
             onToggleCollapsed={() => setBookerCollapsed((c) => !c)}
             cards={RIDER_CARDS}
